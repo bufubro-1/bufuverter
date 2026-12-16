@@ -123,3 +123,25 @@ test('PDF Organizer adds pages from another PDF', async ({ page }) => {
   expect(widths).toEqual([612, 612, 612, 500, 612]);
   await expectPdfText(page, output, 'From the other file');
 });
+
+test('Fill PDF Form writes values that survive a reload', async ({ page }) => {
+  await page.goto('/en/tools/pdf-fill-form/');
+  await page.getByRole('button', { name: 'Load Sample Form', exact: true }).first().click();
+  const name = page.getByLabel('applicant_name');
+  await expect(name).toHaveValue('Ada Lovelace');
+  await name.fill('Çağrı Işık');
+  await page.getByLabel('local_confirm').check();
+  const filled = await downloadFrom(page, 'Download PDF');
+
+  await page.reload();
+  await choosePdf(page, pdfFile('filled.pdf', filled));
+  await expect(name).toHaveValue('Çağrı Işık');
+  await expect(page.getByLabel('local_confirm')).toBeChecked();
+
+  await page.getByLabel('Flatten after filling').check();
+  const flat = await downloadFrom(page, 'Download PDF');
+  if (process.env.KEEP_OUTPUT) fs.writeFileSync(`${process.env.KEEP_OUTPUT}/form.pdf`, filled);
+  await choosePdf(page, pdfFile('flat.pdf', flat));
+  await expect(page.getByText('This PDF has no fillable fields.')).toBeVisible();
+  await expectPdfText(page, flat, 'Çağrı Işık');
+});

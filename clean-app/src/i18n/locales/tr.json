@@ -1781,6 +1781,10 @@
       "aka": "Tek veya Çift Sayfaları Ayırma",
       "shortDesc": "Tek ve çift numaralı sayfaları ayrı dosyalara ayırın."
     },
+    "pdf-fill-form": {
+      "aka": "PDF Form Doldurma",
+      "shortDesc": "PDF formundaki yazı, onay ve liste alanlarını doldurup indirin."
+    },
     "pdf-flatten": {
       "aka": "PDF Form ve Katmanlarını Düzleştirme",
       "shortDesc": "Form alanlarını sabitleyin veya sayfaları görsele dönüştürün."

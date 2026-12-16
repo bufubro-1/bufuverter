@@ -283,6 +283,7 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
     { slug: 'pdf-merge', category: 'pdf', reason: 'Merge PDFs' },
     { slug: 'pdf-split', category: 'pdf', reason: 'Split PDF pages' },
     { slug: 'pdf-compress', category: 'pdf', reason: 'Compress PDF' },
+    { slug: 'pdf-fill-form', category: 'pdf', reason: 'Fill a PDF form' },
     { slug: 'pdf-to-word', category: 'pdf', reason: 'Convert PDF to Word' },
     { slug: 'pdf-to-text', category: 'pdf', reason: 'Extract text from PDF' }
   ],

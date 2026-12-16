@@ -1,6 +1,6 @@
 # Bufuverter
 
-461 file, text and developer tools that run entirely in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline.
+462 file, text and developer tools that run entirely in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline.
 
 ![Bufuverter home page](docs/screenshot.png)
 
@@ -9,7 +9,7 @@
 | Category | Tools | Examples |
 | --- | ---: | --- |
 | Images | 98 | Convert, compress, resize, crop, annotate, redact |
-| PDF | 65 | Merge, split, compress, sign, redact, convert to and from Word, Excel and Markdown |
+| PDF | 66 | Merge, split, compress, fill forms, sign, redact, convert to and from Word, Excel and Markdown |
 | Data | 25 | Format, validate and convert JSON, CSV and TSV |
 | Developer | 106 | Encoders, formatters, regex tester, JWT tools, playgrounds |
 | Text | 63 | Case conversion, word count, diff, Markdown |
