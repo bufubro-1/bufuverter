@@ -28,6 +28,7 @@ function FormField({ widget, value, pageHeight, onChange }: {
       width: `${rect.width * 100}%`,
       height: `${rect.height * 100}%`,
       padding: '0 2px',
+      colorScheme: 'light', // The page under it is white in the dark theme too.
       fontSize: widget.multiline || widget.multiSelect ? 12 : Math.max(8, Math.min(16, rect.height * pageHeight * 0.65))
     }
   };

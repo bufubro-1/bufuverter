@@ -299,14 +299,14 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
       {!pdf.bytes ? (
         <EmptyPdfDropPrompt onPickFile={pdf.loadFromFile} onLoadSample={() => void pdf.loadSample('general')} title={meta.emptyTitle} />
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-[1fr_340px] gap-4 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-4 items-start">
           <div className="space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[var(--surface)] jk-surface text-xs">
               <span className="font-extrabold">Live Preview · Page {pdf.pageIndex + 1} / {pdf.numPages}</span>
               <span className="jk-pill bg-[var(--bg-subtle)]">{previewBusy ? 'Rendering…' : 'Synced to PDF bytes'}</span>
             </div>
-            <div className="p-4 bg-[var(--bg-subtle)] jk-surface overflow-auto flex justify-center">
-              <div data-testid="pdf-stamp-stage" className="relative inline-block border border-[var(--line)]">
+            <div className="p-4 bg-[var(--bg-subtle)] jk-surface overflow-auto">
+              <div data-testid="pdf-stamp-stage" className="relative w-fit mx-auto border border-[var(--line)]">
                 <PdfPageCanvas pdfBytes={previewBytes ?? pdf.bytes} pageNumber={pdf.pageIndex + 1} scale={1.15} testId="pdf-stamp-canvas" />
               </div>
             </div>
