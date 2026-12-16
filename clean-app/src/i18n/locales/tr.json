@@ -1849,6 +1849,10 @@
       "aka": "PDF'teki Görselleri Çıkarma",
       "shortDesc": "PDF'e gömülü görselleri tek tek veya ZIP olarak indirin."
     },
+    "pdf-scan": {
+      "aka": "Belge Tarama",
+      "shortDesc": "Kâğıt sayfaların fotoğraflarını düzeltip PDF yapın. Telefon kamerasıyla da çalışır."
+    },
     "pdf-screenshot": {
       "aka": "PDF Sayfa Görüntüsü",
       "shortDesc": "Sayfaların 1x, 2x veya 3x görüntüsünü alın."

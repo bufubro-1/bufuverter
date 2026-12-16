@@ -14,7 +14,7 @@ describe('Bufuverter catalog', () => {
   it('registers every routed tool, and only those, inside the chosen categories', () => {
     const routed = routes.filter((r) => r.startsWith('/tools/')).map((r) => r.slice('/tools/'.length, -1));
     expect(getAllTools().map((t) => t.slug).sort()).toEqual([...routed].sort());
-    expect(routed).toHaveLength(462);
+    expect(routed).toHaveLength(463);
     for (const tool of getAllTools()) {
       for (const cat of [tool.category, ...(tool.secondaryCategories ?? [])]) {
         expect(CATEGORIES, tool.slug).toContain(cat);

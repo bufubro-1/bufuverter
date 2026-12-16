@@ -145,3 +145,37 @@ test('Fill PDF Form writes values that survive a reload', async ({ page }) => {
   await expect(page.getByText('This PDF has no fillable fields.')).toBeVisible();
   await expectPdfText(page, flat, 'Çağrı Işık');
 });
+
+test('Scan to PDF straightens photos on a phone-sized screen', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 740 });
+  await page.goto('/en/tools/pdf-scan/');
+  const png = await samplePng(page);
+  await page.getByLabel('Choose page images').setInputFiles([
+    { name: 'one.png', mimeType: 'image/png', buffer: png },
+    { name: 'two.png', mimeType: 'image/png', buffer: png }
+  ]);
+  await expect(page.getByRole('list', { name: 'Pages' }).getByRole('listitem')).toHaveCount(2);
+
+  const corner = page.getByRole('button', { name: 'Top left corner' });
+  await corner.focus();
+  for (let i = 0; i < 5; i++) await corner.press('ArrowRight');
+  await expect(corner).toHaveCSS('left', /^1[0-9]/);
+  const box = (await corner.boundingBox())!;
+  await page.mouse.move(box.x + 22, box.y + 22);
+  await page.mouse.down();
+  await page.mouse.move(box.x + 52, box.y + 42);
+  await page.mouse.up();
+  const moved = (await corner.boundingBox())!;
+  expect(Math.round(moved.x - box.x)).toBe(30);
+  expect(Math.round(moved.y - box.y)).toBe(20);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBe(0);
+
+  await page.getByRole('button', { name: 'Black & white', exact: true }).click();
+  await page.getByRole('button', { name: 'Build PDF', exact: true }).click();
+  const doc = await PDFDocument.load(await downloadFrom(page, 'Download PDF'));
+  expect(doc.getPageCount()).toBe(2);
+
+  await page.getByLabel('Choose page images').setInputFiles({ name: 'broken.jpg', mimeType: 'image/jpeg', buffer: Buffer.from('nope') });
+  await page.getByRole('button', { name: 'Build PDF', exact: true }).click();
+  await expect(page.getByRole('alert')).toContainText('broken.jpg');
+});
