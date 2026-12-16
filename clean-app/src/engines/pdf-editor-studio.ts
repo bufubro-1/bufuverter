@@ -9,6 +9,7 @@ import {
 import * as pdfjsLib from 'pdfjs-dist';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { resolveAssetUrl } from '../utils/assets';
+import { embedPdfFont, toPdfText, type PdfFontName } from './pdf-fonts';
 
 // ---------------------------------------------------------------------------
 // 1. PDF.js Offline Configuration & Document Loader
@@ -78,15 +79,8 @@ export function hexToRgb01(hex: string): { r: number; g: number; b: number } {
   };
 }
 
-export function safeWinAnsiText(input: string): string {
-  return input
-    .replace(/[\u2018\u2019]/g, "'")
-    .replace(/[\u201C\u201D]/g, '"')
-    .replace(/\u2013/g, '-')
-    .replace(/\u2014/g, '--')
-    .replace(/\u2022/g, '*')
-    .replace(/\u2026/g, '...')
-    .replace(/[^\x20-\xFF]/g, '?');
+function stampText(input: string, font: PDFFont): string {
+  return toPdfText(input, font).replace(/\n+/g, ' ');
 }
 
 export function parsePageRanges(expr: string, totalPages: number): number[] {
@@ -310,7 +304,10 @@ export async function findTextRedactionMatches(
 ): Promise<RedactionRect[]> {
   const needleRaw = query.trim();
   if (!needleRaw) return [];
-  const needle = opts.caseSensitive ? needleRaw : needleRaw.toLowerCase();
+  // "İ".toLowerCase() is two characters long, which would shift every box after it.
+  const fold = (text: string) =>
+    opts.caseSensitive ? text : text.replace(/[İIı]/g, 'i').toLowerCase();
+  const needle = fold(needleRaw);
   const color = opts.color ?? 'black';
 
   const pdfDoc = await loadPdfJsDocument(pdfBytes);
@@ -330,7 +327,7 @@ export async function findTextRedactionMatches(
           height?: number;
         };
         if (!item?.str || !item.transform) continue;
-        const hay = opts.caseSensitive ? item.str : item.str.toLowerCase();
+        const hay = fold(item.str);
         let searchFrom = 0;
         while (searchFrom < hay.length) {
           const matchIdx = hay.indexOf(needle, searchFrom);
@@ -704,14 +701,7 @@ export async function bakePdfAnnotations(
     effectivePlan.map((p) => p.sourcePageIndex)
   );
 
-  const fonts: Record<string, PDFFont> = {
-    sans: await outDoc.embedFont(StandardFonts.Helvetica),
-    'sans-bold': await outDoc.embedFont(StandardFonts.HelveticaBold),
-    serif: await outDoc.embedFont(StandardFonts.TimesRoman),
-    'serif-bold': await outDoc.embedFont(StandardFonts.TimesRomanBold),
-    mono: await outDoc.embedFont(StandardFonts.Courier),
-    'mono-bold': await outDoc.embedFont(StandardFonts.CourierBold)
-  };
+  const fonts: Partial<Record<PdfFontName, PDFFont>> = {};
 
   for (let i = 0; i < copiedPages.length; i++) {
     const page = copiedPages[i];
@@ -733,9 +723,9 @@ export async function bakePdfAnnotations(
     const visualH = isSwapped ? pageW : pageH;
 
     if (item.type === 'text') {
-      const fontKey = `${item.fontFamily ?? 'sans'}${item.bold ? '-bold' : ''}`;
-      const font = fonts[fontKey] ?? fonts.sans;
-      const text = safeWinAnsiText(item.text);
+      const fontKey = `${item.fontFamily ?? 'sans'}${item.bold ? '-bold' : ''}` as const;
+      const font = (fonts[fontKey] ??= await embedPdfFont(outDoc, fontKey));
+      const text = stampText(item.text, font);
       if (!text.trim()) continue;
       const size = clamp(item.fontSize, 6, 96);
       const c = hexToRgb01(item.color);
@@ -927,8 +917,8 @@ export async function applyWatermarkToPdf(
   opts: WatermarkOptions
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
-  const text = safeWinAnsiText(opts.text.trim() || 'CONFIDENTIAL');
+  const font = await embedPdfFont(doc, 'sans-bold');
+  const text = stampText(opts.text.trim() || 'CONFIDENTIAL', font);
   const layout = opts.layout ?? 'diagonal';
   const opacity = clamp(opts.opacity ?? 0.25, 0.05, 1);
   const c = hexToRgb01(opts.color ?? '#cc2222');
@@ -998,7 +988,7 @@ export async function applyPageNumbersToPdf(
   opts: PageNumberOptions = {}
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
-  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const font = await embedPdfFont(doc, 'sans');
   const total = doc.getPageCount();
   const startNumber = Math.max(1, Math.floor(opts.startNumber ?? 1));
   const style = opts.numberStyle ?? 'arabic';
@@ -1036,7 +1026,7 @@ export async function applyPageNumbersToPdf(
       text = `Page ${currentLabel} of ${totalLabel}`;
     }
 
-    const safe = safeWinAnsiText(text);
+    const safe = stampText(text, font);
     const textW = font.widthOfTextAtSize(safe, fontSize);
     const { x, y } = computeStampCoords(position, width, height, textW, fontSize, marginX, marginY);
 
@@ -1074,7 +1064,7 @@ export async function applyHeaderFooterToPdf(
   opts: HeaderFooterOptions
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
-  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const font = await embedPdfFont(doc, 'sans');
   const total = doc.getPageCount();
   const fontSize = clamp(opts.fontSize ?? 10, 7, 28);
   const c = hexToRgb01(opts.color ?? '#222222');
@@ -1085,12 +1075,13 @@ export async function applyHeaderFooterToPdf(
 
   const resolveTokens = (tpl: string | undefined, pageNum: number): string => {
     if (!tpl) return '';
-    return safeWinAnsiText(
+    return stampText(
       tpl
         .replace(/\{page\}|\{n\}/gi, String(pageNum))
         .replace(/\{total\}/gi, String(total))
         .replace(/\{date\}/gi, dateStr)
-        .replace(/\{title\}/gi, docTitle)
+        .replace(/\{title\}/gi, docTitle),
+      font
     );
   };
 
@@ -1182,7 +1173,7 @@ export async function applyBatesNumberingToPdf(
   opts: BatesOptions = {}
 ): Promise<BatesResult> {
   const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
-  const font = await doc.embedFont(StandardFonts.CourierBold);
+  const font = await embedPdfFont(doc, 'mono-bold');
   const prefix = opts.prefix ?? 'EXHIBIT-';
   const digits = clamp(opts.digits ?? 4, 1, 10);
   const startNumber = Math.max(0, Math.floor(opts.startNumber ?? 1));
@@ -1202,7 +1193,7 @@ export async function applyBatesNumberingToPdf(
   for (const pageNum of targetPages) {
     const page = doc.getPage(pageNum - 1);
     const { width, height } = page.getSize();
-    const code = safeWinAnsiText(formatBatesNumber(seq, prefix, digits, suffix));
+    const code = stampText(formatBatesNumber(seq, prefix, digits, suffix), font);
     if (!firstCode) firstCode = code;
     lastCode = code;
     seq++;
@@ -1277,13 +1268,13 @@ export async function applyDateStampToPdf(
   opts: AddDateOptions = {}
 ): Promise<{ bytes: Uint8Array; stampText: string; stampedPages: number }> {
   const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
-  const font = await doc.embedFont(StandardFonts.HelveticaBold);
+  const font = await embedPdfFont(doc, 'sans-bold');
   const dateText = formatStampDate(
     opts.dateValue || new Date().toISOString().slice(0, 10),
     opts.format ?? 'YYYY-MM-DD',
     opts.customDateText
   );
-  const stampText = safeWinAnsiText(`${opts.prefixLabel ?? ''}${dateText}`.trim());
+  const label = stampText(`${opts.prefixLabel ?? ''}${dateText}`.trim(), font);
   const position = opts.position ?? 'top-right';
   const fontSize = clamp(opts.fontSize ?? 11, 7, 36);
   const c = hexToRgb01(opts.color ?? '#111111');
@@ -1296,7 +1287,7 @@ export async function applyDateStampToPdf(
   for (const pageNum of targetPages) {
     const page = doc.getPage(pageNum - 1);
     const { width, height } = page.getSize();
-    const textW = font.widthOfTextAtSize(stampText, fontSize);
+    const textW = font.widthOfTextAtSize(label, fontSize);
     const { x, y } = computeStampCoords(
       position,
       width,
@@ -1318,7 +1309,7 @@ export async function applyDateStampToPdf(
       });
     }
 
-    page.drawText(stampText, {
+    page.drawText(label, {
       x,
       y,
       size: fontSize,
@@ -1329,7 +1320,7 @@ export async function applyDateStampToPdf(
 
   return {
     bytes: await doc.save(),
-    stampText,
+    stampText: label,
     stampedPages: targetPages.length
   };
 }

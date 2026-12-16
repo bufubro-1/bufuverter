@@ -17,7 +17,6 @@ import {
   hexToRgb01,
   normToPdfPoint,
   parsePageRanges,
-  safeWinAnsiText,
   toRoman,
   type PageRasterizer
 } from '../../src/engines/pdf-editor-studio';
@@ -62,13 +61,12 @@ describe('M9.4 catalog and i18n registration', () => {
 });
 
 describe('pdf-editor-studio engine', () => {
-  it('handles Roman numerals, color parsing, page ranges, WinAnsi safety, and rotation coordinates', () => {
+  it('handles Roman numerals, color parsing, page ranges, and rotation coordinates', () => {
     expect(toRoman(4, true)).toBe('IV');
     expect(toRoman(14, false)).toBe('xiv');
     expect(parsePageRanges('all', 4)).toEqual([1, 2, 3, 4]);
     expect(parsePageRanges('1, 3-4', 5)).toEqual([1, 3, 4]);
     expect(hexToRgb01('#ff0000')).toEqual({ r: 1, g: 0, b: 0 });
-    expect(safeWinAnsiText('“Hi” — • 🚀')).toBe('"Hi" -- * ??');
     expect(normToPdfPoint(0.5, 0.25, 600, 800, 0)).toEqual({ x: 300, y: 600 });
     expect(normToPdfPoint(0, 0, 600, 800, 180)).toEqual({ x: 600, y: 0 });
   });

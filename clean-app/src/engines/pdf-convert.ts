@@ -6,6 +6,7 @@ import { marked, type Token, type Tokens } from 'marked';
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
 import { resolveAssetUrl } from '../utils/assets';
+import { embedPdfFont, toPdfText } from './pdf-fonts';
 
 // ---------------------------------------------------------------------------
 // 1. PDF.js Offline Configuration & Shared Helpers
@@ -78,66 +79,16 @@ export function parsePageRangeSpec(spec: string, totalPages: number): number[] {
 }
 
 // ---------------------------------------------------------------------------
-// 2. WinAnsi Normalization & Text Wrapping for pdf-lib StandardFonts
+// 2. Text Wrapping
 // ---------------------------------------------------------------------------
 
-const WIN_ANSI_EXTENDED = new Set<number>([
-  0x20ac, 0x201a, 0x0192, 0x201e, 0x2026, 0x2020, 0x2021, 0x02c6, 0x2030, 0x0160,
-  0x2039, 0x0152, 0x017d, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022, 0x2013, 0x2014,
-  0x02dc, 0x2122, 0x0161, 0x203a, 0x0153, 0x017e, 0x0178
-]);
-
-export function normalizeWinAnsiText(input: string): string {
-  const mapped = input
-    .replace(/\r\n?/g, '\n')
-    .replace(/\t/g, '    ')
-    .replace(/[\u200B-\u200D\uFEFF\u2060]/g, '')
-    .replace(/[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g, ' ')
-    .replace(/[\u2018\u2019\u201A]/g, "'")
-    .replace(/[\u201C\u201D\u201E]/g, '"')
-    .replace(/\u2013|\u2212/g, '-')
-    .replace(/\u2014/g, '--')
-    .replace(/\u2026/g, '...')
-    .replace(/\u2192/g, '->')
-    .replace(/\u2190/g, '<-')
-    .replace(/\u2194/g, '<->')
-    .replace(/\u2264/g, '<=')
-    .replace(/\u2265/g, '>=')
-    .replace(/\u2260/g, '!=')
-    .replace(/\u2248/g, '~=')
-    .replace(/\u00D7/g, 'x')
-    .replace(/\u00F7/g, '/')
-    .replace(/[\u2713\u2714]/g, '[x]')
-    .replace(/\u2022/g, '*');
-
-  let out = '';
-  for (let i = 0; i < mapped.length; i++) {
-    const code = mapped.charCodeAt(i);
-    if (
-      code === 0x0a ||
-      (code >= 0x20 && code <= 0x7e) ||
-      (code >= 0xa0 && code <= 0xff) ||
-      WIN_ANSI_EXTENDED.has(code)
-    ) {
-      out += mapped[i];
-    } else if (code >= 0xd800 && code <= 0xdbff) {
-      // Surrogate pair (emoji/supplemental plane) -> replace once & skip low surrogate
-      i++;
-      out += '?';
-    } else {
-      out += '?';
-    }
-  }
-  return out;
-}
-
-export function wrapWinAnsiLine(
+export function wrapPdfLine(
   text: string,
   font: PDFFont,
   fontSize: number,
   maxWidth: number
 ): string[] {
-  const clean = normalizeWinAnsiText(text).replace(/\n+/g, ' ');
+  const clean = toPdfText(text, font).replace(/\n+/g, ' ');
   if (!clean.trim()) return [''];
   const words = clean.split(/(\s+)/).filter((w) => w.length > 0);
   const lines: string[] = [];
@@ -1279,9 +1230,9 @@ function wrapStyledSpans(
 ): PositionedSpanSegment[][] {
   const words: Array<{ text: string; font: PDFFont; isCode: boolean }> = [];
   for (const span of spans) {
-    const clean = normalizeWinAnsiText(span.text).replace(/\n+/g, ' ');
-    if (!clean) continue;
     const font = pickFont(span);
+    const clean = toPdfText(span.text, font).replace(/\n+/g, ' ');
+    if (!clean) continue;
     const parts = clean.split(/(\s+)/).filter((p) => p.length > 0);
     for (const part of parts) {
       words.push({ text: part, font, isCode: Boolean(span.code) });
@@ -1314,31 +1265,16 @@ export async function renderBlocksToPdfBytes(
   opts: DocumentPdfOptions = {}
 ): Promise<{ pdfBytes: Uint8Array; pageCount: number }> {
   const pdfDoc = await PDFDocument.create();
-  if (opts.title) pdfDoc.setTitle(normalizeWinAnsiText(opts.title));
+  if (opts.title) pdfDoc.setTitle(opts.title);
 
-  const family = opts.fontFamily ?? 'helvetica';
-  const fontReg = await pdfDoc.embedFont(
-    family === 'times'
-      ? StandardFonts.TimesRoman
-      : family === 'courier'
-        ? StandardFonts.Courier
-        : StandardFonts.Helvetica
-  );
-  const fontBold = await pdfDoc.embedFont(
-    family === 'times'
-      ? StandardFonts.TimesRomanBold
-      : family === 'courier'
-        ? StandardFonts.CourierBold
-        : StandardFonts.HelveticaBold
-  );
-  const fontItalic = await pdfDoc.embedFont(
-    family === 'times'
-      ? StandardFonts.TimesRomanItalic
-      : family === 'courier'
-        ? StandardFonts.CourierOblique
-        : StandardFonts.HelveticaOblique
-  );
-  const fontCode = await pdfDoc.embedFont(StandardFonts.Courier);
+  const family = ({ helvetica: 'sans', times: 'serif', courier: 'mono' } as const)[
+    opts.fontFamily ?? 'helvetica'
+  ];
+  const fontReg = await embedPdfFont(pdfDoc, family);
+  const fontBold = await embedPdfFont(pdfDoc, `${family}-bold`);
+  // Noto Sans Mono has no italic.
+  const fontItalic = family === 'mono' ? fontReg : await embedPdfFont(pdfDoc, `${family}-italic`);
+  const fontCode = family === 'mono' ? fontReg : await embedPdfFont(pdfDoc, 'mono');
 
   const pickFont = (s: TextSpan): PDFFont => {
     if (s.code) return fontCode;
@@ -1390,7 +1326,7 @@ export async function renderBlocksToPdfBytes(
         4: baseSize + 1
       };
       const hSize = sizes[block.level];
-      const hLines = wrapWinAnsiLine(block.text, fontBold, hSize, contentW);
+      const hLines = wrapPdfLine(block.text, fontBold, hSize, contentW);
       const step = hSize * 1.3;
       ensureSpace(hLines.length * step + 14);
       y -= block.level === 1 ? 6 : 10;
@@ -1414,10 +1350,10 @@ export async function renderBlocksToPdfBytes(
     if (block.type === 'code') {
       const codeSize = Math.max(8, baseSize - 1.5);
       const step = codeSize * 1.35;
-      const rawLines = normalizeWinAnsiText(block.text).split('\n');
+      const rawLines = toPdfText(block.text, fontCode).split('\n');
       const wrapped: string[] = [];
       for (const rl of rawLines) {
-        wrapped.push(...wrapWinAnsiLine(rl, fontCode, codeSize, contentW - 20));
+        wrapped.push(...wrapPdfLine(rl, fontCode, codeSize, contentW - 20));
       }
       const boxH = wrapped.length * step + 14;
       ensureSpace(Math.min(boxH, 140));
@@ -1887,8 +1823,8 @@ export async function convertPptxToPdf(
 ): Promise<{ pdfBytes: Uint8Array; slides: PptxSlideData[]; pageCount: number }> {
   const slides = parsePptxSlides(pptxBytes);
   const pdfDoc = await PDFDocument.create();
-  const fontReg = await pdfDoc.embedFont(StandardFonts.Helvetica);
-  const fontBold = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const fontReg = await embedPdfFont(pdfDoc, 'sans');
+  const fontBold = await embedPdfFont(pdfDoc, 'sans-bold');
 
   const slideW = 960;
   const slideH = 540;
@@ -1917,7 +1853,7 @@ export async function convertPptxToPdf(
     let y = slideH - 58;
 
     // Slide title
-    const titleLines = wrapWinAnsiLine(slide.title, fontBold, 28, slideW - marginX * 2 - 90);
+    const titleLines = wrapPdfLine(slide.title, fontBold, 28, slideW - marginX * 2 - 90);
     for (const tl of titleLines) {
       page.drawText(tl, { x: marginX, y, size: 28, font: fontBold, color: ink });
       y -= 34;
@@ -1936,8 +1872,8 @@ export async function convertPptxToPdf(
     for (const para of slide.bodyParagraphs) {
       if (y < minBodyY) break;
       const indent = para.level * 22;
-      const prefix = para.isBullet ? '* ' : '';
-      const lines = wrapWinAnsiLine(
+      const prefix = para.isBullet ? '• ' : '';
+      const lines = wrapPdfLine(
         prefix + para.text,
         fontReg,
         17,
@@ -1975,7 +1911,7 @@ export async function convertPptxToPdf(
         font: fontBold,
         color: muted
       });
-      const noteLines = wrapWinAnsiLine(slide.notes, fontReg, 11, slideW - marginX * 2 - 24).slice(0, 3);
+      const noteLines = wrapPdfLine(slide.notes, fontReg, 11, slideW - marginX * 2 - 24).slice(0, 3);
       noteLines.forEach((nl, nIdx) => {
         page.drawText(nl, {
           x: marginX + 12,
@@ -2203,7 +2139,7 @@ Every line in this document is wrapped and paginated locally inside your browser
 Key Features:
 - Instant A4 or US Letter layout
 - Selectable Helvetica, Times, or Courier typography
-- Automatic WinAnsi character normalization and page numbering`,
+- Automatic page numbering`,
   markdown: `# Bufuverter Markdown to PDF
 
 Convert **Markdown** documents into cleanly typeset multi-page PDFs *entirely offline*.
