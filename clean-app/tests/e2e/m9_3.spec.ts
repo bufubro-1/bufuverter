@@ -62,6 +62,18 @@ test('M9.3 serves pdf inspect/crypto/viewer routes HTTP 200 and runs interactive
   await page.getByRole('button', { name: 'Encrypt & Protect PDF', exact: true }).click();
   await expect(page.getByText('Encrypted (RC4-128)', { exact: true })).toBeVisible();
 
+  // 2b. Attach a file to a PDF
+  await page.goto('/en/tools/pdf-attachments/');
+  await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
+  await page.locator('label', { hasText: 'Attach File to PDF' }).locator('input').setInputFiles({
+    name: 'ek.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('ek dosya')
+  });
+  await expect(page.getByText('ek.txt', { exact: true })).toBeVisible();
+  await page.waitForTimeout(300);
+  await expect(page.getByText('ek.txt', { exact: true })).toBeVisible();
+
   // 3. Unlock PDF
   await page.goto('/en/tools/pdf-unlock/');
   await page.getByRole('button', { name: 'Load Sample Encrypted PDF', exact: true }).first().click();

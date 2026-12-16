@@ -1,17 +1,11 @@
-# Yayımlanmış port yok: siteye yalnızca Cloudflare Tunnel üzerinden ulaşılır.
+# Yalnızca bu makineden ulaşılır; dışarıya Pi'deki mevcut Cloudflare Tunnel açar.
 services:
   web:
     image: caddy:2.11.9-alpine
+    container_name: bufuverter
     restart: unless-stopped
+    ports:
+      - 127.0.0.1:8088:8080
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - ./clean-app/dist-web:/srv:ro
-
-  tunnel:
-    image: cloudflare/cloudflared:2026.12.0
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN:?.env dosyasına TUNNEL_TOKEN yazın}
-    depends_on:
-      - web
+      - ./dist-web:/srv:ro

@@ -23,25 +23,31 @@ Ardından <http://localhost:8080> adresini açın.
 
 ## Raspberry Pi'de yayın
 
-Sıra önemli: önce erişim listesi, sonra adres.
+Pi'de panelden yönetilen bir Cloudflare Tunnel'ın (`cloudflared`, host ağında) çalıştığı varsayılır. Sıra önemli: önce giriş ekranı, sonra adres.
 
-1. **Access uygulaması** (Cloudflare Zero Trust > Access > Applications): Self-hosted, adres `araclar.<domain>`. Tek kural: Allow, Emails, izinli adresler. Giriş yöntemi: One-time PIN.
-2. **Tünel** (Networks > Tunnels): yeni bir tünel oluşturun, jetonu kopyalayın.
-3. Pi'de bu klasörde `.env.example` dosyasını `.env` adıyla kopyalayıp jetonu içine yazın.
-4. `clean-app/dist-web/`, `compose.yaml` ve `Caddyfile` Pi'de aynı düzende durmalı. Başlatın:
+1. **Dosyalar:** `compose.yaml`, `Caddyfile` ve derlenmiş `dist-web/` Pi'de aynı klasörde durur. Orada başlatın:
 
    ```bash
    docker compose up -d
    ```
 
-5. **Yayın adresi** (tünel > Public Hostname): `araclar.<domain>` → `http://web:8080`. Ek ayarlarda **Protect with Access** seçeneğini açın.
-6. Aynı adres için Web Analytics ve Rocket Loader kapalı olsun; ikisi de sayfaya betik ekler.
+   Site yalnızca Pi'nin içinden, `http://localhost:8088` adresinden açılır.
+
+2. **Giriş ekranı** (Zero Trust > Access > Applications): Self-hosted uygulama, adres `<altalan>.<domain>`. Tek kural: Allow, Emails, izinli adresler. Giriş yöntemi: One-time PIN.
+3. **Adres** (Networking > Tunnels > tüneliniz > Routes > Add route > Published application): `<altalan>.<domain>` → `http://localhost:8088`. Additional application settings altında **Protect with Access** açık olsun.
+4. Bu adreste Web Analytics ve Rocket Loader kapalı olsun; ikisi de sayfaya betik ekler.
 
 Gizli pencerede adresi açın: araçlar değil, giriş ekranı gelmeli.
 
 ## Güncelleme
 
-Yeniden derleyin ve `dist-web/` klasörünü Pi'ye kopyalayın. Ardından Pi'de `docker compose restart web` çalıştırın; klasör silinip yeniden oluşturulduysa sunucu eskisini göstermeyi sürdürür. Yeni sürüm, cihazdaki açık Bufuverter sekmeleri kapatılınca etkinleşir.
+Yeniden derleyin, sonra dosyaları Pi'ye gönderin (sunucuyu yeniden başlatmak gerekmez):
+
+```bash
+rsync -a --delete clean-app/dist-web/ <pi>:services/bufuverter/dist-web/
+```
+
+Yeni sürüm, cihazdaki açık Bufuverter sekmeleri kapatılınca etkinleşir.
 
 ## Bilinmesi gerekenler
 

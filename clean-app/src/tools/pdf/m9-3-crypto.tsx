@@ -498,7 +498,7 @@ export function PdfAttachmentsTool({ initialFile, onClearInitialFile }: PdfToolP
     } catch (err) {
       pdf.setError(err instanceof Error ? err.message : 'Unable to inspect attachments.');
     }
-  }, [pdf, setStatusText]);
+  }, [pdf.setError, setStatusText]);
 
   useEffect(() => {
     setWorkingBytes(pdf.bytes);
