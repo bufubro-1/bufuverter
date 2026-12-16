@@ -112,6 +112,7 @@ export async function readPdfForm(bytes: Uint8Array): Promise<{ widgets: PdfForm
           : a.checkBox ? 'checkbox'
           : a.radioButton ? 'radio'
           : undefined;
+        // shortcut: radio buttons without any drawing are left out because their value is unknown, read it from Opt when a form needs them.
         if (!kind || !owner || isHidden(a.annotationFlags) || (kind === 'radio' && !owner.onValue)) continue;
         const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(a.rect);
         const options: Array<{ exportValue: string; displayValue: string }> = a.options ?? [];
