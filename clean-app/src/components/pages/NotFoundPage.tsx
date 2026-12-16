@@ -16,14 +16,14 @@ export function NotFoundPage({
 
   return (
     <div className="px-4 sm:px-8 py-12 max-w-2xl mx-auto">
-      <div className="p-6 sm:p-8 bg-[var(--surface)] jk-surface-lg space-y-4">
+      <div className="p-6 sm:p-8 bg-[var(--surface)] jk-surface space-y-4">
         <span className="jk-pill jk-pill-yellow">404</span>
-        <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+        <h1 className="text-2xl sm:text-3xl font-black">
           {t('pages.notFound.title')}
         </h1>
         <p className="text-sm text-[var(--ink-muted)]">{t('pages.notFound.desc')}</p>
         {missingPath && (
-          <div className="font-mono-jk text-xs px-3 py-2 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
+          <div className="font-mono-jk text-xs px-3 py-2 bg-[var(--bg-subtle)] rounded border border-[var(--line)]">
             {missingPath}
           </div>
         )}
@@ -31,8 +31,8 @@ export function NotFoundPage({
           <button
             type="button"
             onClick={() => onNavigate('/')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
-            style={{ border: '2px solid #111111', borderRadius: 'var(--radius-sm)' }}
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
+            style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
           >
             <Home className="w-4 h-4" aria-hidden="true" />
             <span>{t('pages.notFound.backHome')}</span>

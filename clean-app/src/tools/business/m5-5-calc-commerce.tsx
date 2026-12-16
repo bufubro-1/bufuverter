@@ -337,7 +337,7 @@ export function M55CalcCommercePanel({
           <NumField id="m55-rev-disc" label="Discount (%)" value={revDisc} onChange={setRevDisc} />
           <NumField id="m55-rev-tax" label="Sales Tax (%)" value={revTax} onChange={setRevTax} />
           <div className="space-y-1">
-            <label htmlFor="m55-rev-period" className="block text-xs font-extrabold uppercase">
+            <label htmlFor="m55-rev-period" className="block text-xs font-extrabold">
               Billing Period
             </label>
             <select

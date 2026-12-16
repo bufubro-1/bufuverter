@@ -200,7 +200,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
             setInput(getDefaultSample(slug));
             setLoadedFileName(null);
           }}
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer"
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
           <span className="hidden sm:inline">Sample</span>
@@ -218,7 +218,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
     }`;
 
   const renderToggle = (label: string, checked: boolean, onChange: (v: boolean) => void) => (
-    <label className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] rounded cursor-pointer border border-[var(--ink)]">
+    <label className="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] rounded cursor-pointer border border-[var(--line)]">
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />
       <span>{label}</span>
     </label>
@@ -334,7 +334,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
                     slugMaxLength: Math.max(0, Number(e.target.value) || 0)
                   }))
                 }
-                className="w-16 px-2 py-0.5 text-xs font-mono-jk bg-[var(--surface)] text-[var(--ink)] border-2 border-[var(--ink)] rounded"
+                className="w-16 px-2 py-0.5 text-xs font-mono-jk bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] rounded"
               />
             </label>
           </>
@@ -459,7 +459,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
         <div className="p-4 jk-surface flex flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Input</span>
+              <span className="text-xs font-extrabold">Input</span>
               <span className="jk-pill bg-[var(--bg-subtle)]">
                 {inStats.chars} chars · {inStats.words} words
               </span>
@@ -490,7 +490,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
         <div className="p-4 jk-surface flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Output</span>
+              <span className="text-xs font-extrabold">Output</span>
               <span className="jk-pill jk-pill-mint">
                 {outStats.chars} chars · {outStats.words} words
               </span>
@@ -511,7 +511,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
                 type="button"
                 onClick={downloadOutput}
                 disabled={!output}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm rounded-[var(--radius-sm)] cursor-pointer disabled:opacity-50"
               >
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>.txt</span>
@@ -540,7 +540,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
           className="p-4 jk-surface space-y-3"
         >
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-extrabold uppercase tracking-tight">
+            <h2 className="text-sm font-extrabold">
               {slug === 'fancy-text-generator'
                 ? `All ${galleryItems.length} Unicode Styles`
                 : `All ${galleryItems.length} Case Formats`}
@@ -557,7 +557,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
                 style={{ border: 'var(--border)' }}
               >
                 <div className="min-w-0 flex-1">
-                  <div className="font-mono-jk text-[11px] font-bold uppercase text-[var(--ink-muted)]">
+                  <div className="text-[11px] font-bold text-[var(--ink-muted)]">
                     {item.label}
                   </div>
                   <div className="font-mono-jk text-xs font-semibold truncate select-all">

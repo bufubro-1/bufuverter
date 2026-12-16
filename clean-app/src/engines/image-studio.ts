@@ -1454,7 +1454,7 @@ export function renderMemeToCanvas(
 
   ctx.drawImage(img, 0, 0, w, h);
   const scaledFont = Math.max(18, Math.round(opts.fontSize * (w / 720)));
-  ctx.font = `900 ${scaledFont}px Impact, "Space Grotesk Variable", sans-serif`;
+  ctx.font = `900 ${scaledFont}px Impact, "Inter Variable", sans-serif`;
   ctx.textAlign = 'center';
   ctx.fillStyle = opts.textColor;
   ctx.strokeStyle = opts.strokeColor;

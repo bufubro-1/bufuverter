@@ -603,7 +603,8 @@ export async function compressPdf(
       doc.catalog.delete(PDFName.of('Metadata'));
       if (ref instanceof PDFRef) doc.context.delete(ref);
     }
-    const bytes = await doc.save({ useObjectStreams: true, addDefaultPage: false });
+    const saved = await doc.save({ useObjectStreams: true, addDefaultPage: false });
+    const bytes = saved.byteLength < originalBytes ? saved : pdfBytes;
     const compressedBytes = bytes.byteLength;
     const savingsPct =
       originalBytes > 0 ? Math.round(((originalBytes - compressedBytes) / originalBytes) * 1000) / 10 : 0;
@@ -641,7 +642,8 @@ export async function compressPdf(
         height: rendered.heightPt
       });
     }
-    const bytes = await out.save({ useObjectStreams: true });
+    const saved = await out.save({ useObjectStreams: true });
+    const bytes = saved.byteLength < originalBytes ? saved : pdfBytes;
     const compressedBytes = bytes.byteLength;
     const savingsPct =
       originalBytes > 0 ? Math.round(((originalBytes - compressedBytes) / originalBytes) * 1000) / 10 : 0;

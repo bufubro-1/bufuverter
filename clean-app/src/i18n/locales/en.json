@@ -10,23 +10,19 @@
     "favorites": "Favorites",
     "privacy": "Privacy",
     "settings": "Settings",
-    "toolsHeading": "TOOLS",
+    "toolsHeading": "Tools",
     "collapseSidebar": "Collapse sidebar",
     "expandSidebar": "Expand sidebar",
-    "allCount": "ALL {count} →",
+    "allCount": "All ({count})",
     "openCategory": "Open {name} →",
     "about": "About",
     "primaryLabel": "Main navigation",
     "quickLabel": "Quick navigation"
   },
   "topBar": {
-    "dashboard": "DASHBOARD",
-    "searchHint": "search",
-    "openFileHint": "open a file",
-    "pasteHint": "paste",
-    "localPill": "LOCAL",
+    "dashboard": "Home",
+    "searchHint": "Search",
     "toggleTheme": "Toggle color theme",
-    "settingsLabel": "Settings",
     "languageLabel": "Select language",
     "openMenu": "Open navigation menu"
   },
@@ -65,25 +61,14 @@
     }
   },
   "home": {
-    "eyebrow": "BUFUVERTER · RUNS IN YOUR BROWSER",
-    "headlinePart1": "EVERYTHING YOU NEED.",
-    "headlinePart2": "RIGHT IN YOUR",
-    "headlineHighlight": "BROWSER.",
-    "subcopyPrefix": "Images. PDFs. Data. Code. Files.",
-    "subcopyBold": "All processed directly inside your browser,",
-    "subcopySuffix": "your files never leave this device.",
-    "dropBadge": "UNIVERSAL DROP",
-    "dropTitle": "DROP ANYTHING",
     "dropSubtitle": "We'll figure out what it is.",
     "chooseFile": "Choose file",
     "pasteBtn": "Paste",
-    "nothingLeaves": "NOTHING LEAVES THIS DEVICE",
-    "statToolsLabel": "TOOLS",
-    "statCategoriesLabel": "CATEGORIES",
-    "statUploadsLabel": "UPLOADS",
     "categoriesHeading": "Categories",
-    "categoriesSub": "Every tool runs offline inside your browser tab.",
-    "popularHeading": "Featured Local Tools"
+    "popularHeading": "Featured Local Tools",
+    "headline": "The tools you need, in your browser.",
+    "subcopy": "{count} tools run right on this device. Your files are never uploaded, and everything works offline.",
+    "dropTitle": "Drop a file"
   },
   "pages": {
     "category": {
@@ -107,7 +92,7 @@
       "emptyDesc": "Click the star icon on any tool header or card to save it locally."
     },
     "privacy": {
-      "badge": "NO UPLOADS · NO TRACKING",
+      "badge": "No uploads · no tracking",
       "title": "Privacy",
       "subtitle": "Your files are processed in this browser. There are no uploads, analytics, or trackers.",
       "promiseTitle": "Your files never leave this device",
@@ -147,20 +132,12 @@
     }
   },
   "toolShell": {
-    "relatedBtn": "RELATED",
+    "relatedBtn": "Related",
     "relatedHeading": "Related Tools",
-    "howToUseHeading": "How to use",
-    "step1Title": "1. Add your input",
-    "step1Desc": "Paste text, drop a file, or pick from your device — everything stays inside this browser tab.",
-    "step2Title": "2. Adjust options locally",
-    "step2Desc": "Configure formatting, conversion, or inspection settings with instant client-side processing.",
-    "step3Title": "3. Copy or export",
-    "step3Desc": "Copy results to your clipboard or download the generated file directly to disk.",
     "statusFooter": "Runs in this browser · nothing uploaded",
     "statusReady": "Ready · local execution",
     "loadingTool": "Loading local tool module...",
     "toolUnavailableTitle": "This tool could not be loaded",
-    "toolUnavailableDesc": "Check your connection and reload the page.",
     "favoriteAdd": "Add to favorites",
     "favoriteRemove": "Remove from favorites",
     "open": "Open",
@@ -172,19 +149,13 @@
       "title": "Search tools & pages",
       "placeholder": "Search by tool name, slug, keyword, or extension (.pdf, .json, .png)...",
       "empty": "No matching tools or pages found.",
-      "pagesGroup": "Pages & Categories",
-      "toolsGroup": "Tools",
       "navHint": "↑↓ navigate · ↵ open · Esc close"
     },
     "universalFile": {
       "title": "Universal File Router",
       "subtitle": "Magic-byte inspection runs locally. Choose a tool to open your file immediately.",
       "chooseAnother": "Choose another file",
-      "detectedLabel": "Detected format",
-      "sizeLabel": "Size",
-      "mimeLabel": "MIME",
       "suggestedTools": "Matching local tools",
-      "noTools": "Select a file or paste text to detect its format.",
       "dropPrompt": "Drop any file here or pick one from disk.",
       "pasteEmpty": "Clipboard was empty or unreadable. Try pasting directly inside the target tool."
     },

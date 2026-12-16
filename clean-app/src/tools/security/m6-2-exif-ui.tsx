@@ -61,7 +61,7 @@ export function ExifViewerView({ initialFile, onClearInitialFile }: ToolComponen
       />
 
       <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
-        <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-yellow)]">
+        <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--surface)]">
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Choose Photo / Image</span>
         </ActionBtn>
@@ -107,7 +107,7 @@ export function ExifViewerView({ initialFile, onClearInitialFile }: ToolComponen
               {result.sections.map((section) => (
                 <div key={section.name} className="jk-surface overflow-x-auto">
                   <div
-                    className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase"
+                    className="px-3 py-2 bg-[var(--bg-subtle)] text-xs font-extrabold"
                     style={{ borderBlockEnd: 'var(--border)' }}
                   >
                     {section.name} ({section.entries.length})
@@ -185,7 +185,7 @@ export function ExifRemoverView({ initialFile, onClearInitialFile }: ToolCompone
       />
 
       <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-3">
-        <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-yellow)]">
+        <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--surface)]">
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Choose JPEG or PNG</span>
         </ActionBtn>
@@ -210,7 +210,7 @@ export function ExifRemoverView({ initialFile, onClearInitialFile }: ToolCompone
                 result.format === 'PNG' ? 'image/png' : 'image/jpeg'
               )
             }
-            bg="bg-[var(--accent-mint)]"
+            bg="bg-[var(--ink)] text-[var(--bg)]"
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
             <span>Download Clean {result.format}</span>

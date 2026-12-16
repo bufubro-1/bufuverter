@@ -282,7 +282,7 @@ export function M55CalcCompPanel({
       <div className="p-4 jk-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <NumField id="m55-sal-amount" label={`Compensation Amount (${currencySymbol})`} value={salAmount} onChange={setSalAmount} />
         <div className="space-y-1">
-          <label htmlFor="m55-sal-freq" className="block text-xs font-extrabold uppercase">
+          <label htmlFor="m55-sal-freq" className="block text-xs font-extrabold">
             Input Frequency
           </label>
           <select

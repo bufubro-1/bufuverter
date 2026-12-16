@@ -164,7 +164,7 @@ export function HexViewerTool({ initialFile, onClearInitialFile }: { initialFile
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -178,7 +178,7 @@ export function HexViewerTool({ initialFile, onClearInitialFile }: { initialFile
             setOffset(0);
             setSelectedLocalIdx(16);
           }}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -269,7 +269,7 @@ export function HexViewerTool({ initialFile, onClearInitialFile }: { initialFile
           type="button"
           onClick={() => void handleSearch()}
           disabled={!file || !searchQuery.trim()}
-          className="px-3 py-1 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="px-3 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           Find Next
@@ -280,7 +280,7 @@ export function HexViewerTool({ initialFile, onClearInitialFile }: { initialFile
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-8 jk-surface overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase flex items-center gap-1.5">
+            <span className="text-xs font-extrabold flex items-center gap-1.5">
               <Binary className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Hex + ASCII Window {file ? `(${file.name})` : ''}</span>
             </span>
@@ -327,8 +327,8 @@ export function HexViewerTool({ initialFile, onClearInitialFile }: { initialFile
 
         <div className="lg:col-span-4 jk-surface p-4 space-y-3 h-fit">
           <div className="flex items-center justify-between gap-2 pb-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <h2 className="font-mono-jk text-xs font-extrabold uppercase">Byte & Endian Inspector</h2>
-            <div className="inline-flex rounded overflow-hidden border border-[var(--ink)]">
+            <h2 className="text-xs font-extrabold">Byte & Endian Inspector</h2>
+            <div className="inline-flex rounded overflow-hidden border border-[var(--line)]">
               <button
                 type="button"
                 onClick={() => setLittleEndian(true)}
@@ -408,7 +408,7 @@ export function FileTypeDetectorTool({ initialFile, onClearInitialFile }: { init
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -420,7 +420,7 @@ export function FileTypeDetectorTool({ initialFile, onClearInitialFile }: { init
             key={kind}
             type="button"
             onClick={() => void analyze(createSampleBinaryFile(kind))}
-            className="px-2.5 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer uppercase font-mono-jk"
+            className="px-2.5 py-1.5 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             Sample: {kind}
@@ -441,26 +441,26 @@ export function FileTypeDetectorTool({ initialFile, onClearInitialFile }: { init
 
           <div className="p-5 jk-surface grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
-              <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Detected Format</div>
+              <div className="text-[11px] text-[var(--ink-muted)]">Detected Format</div>
               <div className="text-lg font-extrabold mt-0.5">{detection.formatName}</div>
             </div>
             <div>
-              <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">MIME Type</div>
+              <div className="text-[11px] text-[var(--ink-muted)]">MIME Type</div>
               <div className="font-mono-jk text-xs font-bold mt-1 break-all">{detection.mime}</div>
             </div>
             <div>
-              <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">True Extension</div>
+              <div className="text-[11px] text-[var(--ink-muted)]">True Extension</div>
               <div className="font-mono-jk text-sm font-extrabold mt-1">.{detection.extension}</div>
             </div>
             <div>
-              <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">File Size / Confidence</div>
+              <div className="text-[11px] text-[var(--ink-muted)]">File Size / Confidence</div>
               <div className="font-mono-jk text-xs font-bold mt-1">{formatBytes(file.size)} · {detection.confidence.toUpperCase()}</div>
             </div>
           </div>
 
           <div className="p-4 jk-surface space-y-2">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Signature Details</span>
+              <span className="text-xs font-extrabold">Signature Details</span>
               <span className="jk-pill jk-pill-yellow">Offset +{detection.matchedOffset} · {detection.matchedSignatureHex}</span>
             </div>
             <p className="text-xs text-[var(--ink-muted)]">{detection.notes}</p>

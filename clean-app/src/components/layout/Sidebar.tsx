@@ -17,6 +17,7 @@ import { useT } from '../../i18n';
 import { setSidebarCollapsed, usePreferences } from '../../state/preferences';
 import { CATEGORY_METAS, getToolsByCategory } from '../../tools/registry';
 import { resolveAssetUrl } from '../../utils/assets';
+import { MOD_KEY } from '../../utils/platform';
 import { CategoryIcon } from './Icons';
 
 export interface SidebarProps {
@@ -67,12 +68,10 @@ export function Sidebar({
           }}
           aria-expanded={isExpanded}
           title={collapsed ? t(`categories.${catId}.name`) : undefined}
-          className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 text-sm font-semibold transition-colors cursor-pointer"
+          className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 text-sm font-medium transition-colors cursor-pointer"
           style={{
             borderRadius: 'var(--radius-sm)',
-            backgroundColor: isCurrentCategory ? accent : 'transparent',
-            color: isCurrentCategory ? '#111111' : 'var(--ink)',
-            border: isCurrentCategory ? '2px solid #111111' : '2px solid transparent'
+            backgroundColor: isCurrentCategory ? 'var(--surface)' : 'transparent'
           }}
         >
           <span className="flex items-center gap-2.5 min-w-0">
@@ -80,8 +79,7 @@ export function Sidebar({
               className="w-6 h-6 shrink-0 inline-flex items-center justify-center"
               style={{
                 backgroundColor: accent,
-                color: '#111111',
-                border: '1.5px solid #111111',
+                color: 'var(--ink-on-accent)',
                 borderRadius: '5px'
               }}
             >
@@ -106,7 +104,7 @@ export function Sidebar({
         {isExpanded && (
           <div
             className="ms-4 ps-3 py-1 space-y-1"
-            style={{ borderInlineStart: '2px solid var(--ink)' }}
+            style={{ borderInlineStart: 'var(--border)' }}
           >
             {featuredSlice.map((tool) => {
               const activeTool = route.kind === 'tool' && route.slug === tool.slug;
@@ -117,7 +115,7 @@ export function Sidebar({
                   onClick={() => navigateAndClose(`/tools/${tool.slug}/`)}
                   className="block w-full text-start text-xs py-1 px-2 rounded cursor-pointer truncate hover:underline"
                   style={{
-                    fontWeight: activeTool ? 800 : 500,
+                    fontWeight: activeTool ? 600 : 400,
                     backgroundColor: activeTool ? 'var(--surface)' : 'transparent'
                   }}
                 >
@@ -169,13 +167,11 @@ export function Sidebar({
             height={28}
             className="w-7 h-7 shrink-0"
             style={{
-              backgroundColor: 'var(--accent-yellow)',
-              border: '2px solid #111111',
               borderRadius: '6px'
             }}
           />
           {!collapsed && (
-            <span className="font-extrabold tracking-tight text-sm uppercase truncate">
+            <span className="font-extrabold text-sm truncate">
               {t('nav.brand')}
             </span>
           )}
@@ -216,7 +212,7 @@ export function Sidebar({
           </span>
           {!collapsed && (
             <span className="flex items-center gap-1 shrink-0">
-              <kbd className="jk-keycap">⌘</kbd>
+              <kbd className="jk-keycap">{MOD_KEY}</kbd>
               <kbd className="jk-keycap">K</kbd>
             </span>
           )}
@@ -229,7 +225,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => navigateAndClose('/')}
-            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-bold cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-medium cursor-pointer"
             style={primaryBtnStyle(route.kind === 'home')}
             title={collapsed ? t('nav.home') : undefined}
           >
@@ -239,7 +235,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => navigateAndClose('/recent/')}
-            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-bold cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-medium cursor-pointer"
             style={primaryBtnStyle(route.kind === 'recent')}
             title={collapsed ? t('nav.recent') : undefined}
           >
@@ -249,7 +245,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={() => navigateAndClose('/favorites/')}
-            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-bold cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-sm font-medium cursor-pointer"
             style={primaryBtnStyle(route.kind === 'favorites')}
             title={collapsed ? t('nav.favorites') : undefined}
           >
@@ -260,7 +256,7 @@ export function Sidebar({
 
         <div className="pt-1 space-y-1">
           {!collapsed && (
-            <div className="px-2.5 pb-1 font-mono-jk text-[10px] font-bold tracking-wider uppercase text-[var(--ink-muted)]">
+            <div className="px-2.5 pb-1 text-[10px] font-bold text-[var(--ink-muted)]">
               {t('nav.toolsHeading')}
             </div>
           )}
@@ -276,7 +272,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => navigateAndClose('/about/')}
-          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-bold cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-medium cursor-pointer"
           style={primaryBtnStyle(route.kind === 'about')}
           title={collapsed ? t('nav.about') : undefined}
         >
@@ -287,7 +283,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => navigateAndClose('/privacy/')}
-          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-bold cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-medium cursor-pointer"
           style={primaryBtnStyle(route.kind === 'privacy')}
           title={collapsed ? t('nav.privacy') : undefined}
         >
@@ -298,7 +294,7 @@ export function Sidebar({
         <button
           type="button"
           onClick={() => navigateAndClose('/settings/')}
-          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-bold cursor-pointer"
+          className="w-full flex items-center gap-2.5 px-2.5 py-1.5 text-xs font-medium cursor-pointer"
           style={primaryBtnStyle(route.kind === 'settings')}
           title={collapsed ? t('nav.settings') : undefined}
         >

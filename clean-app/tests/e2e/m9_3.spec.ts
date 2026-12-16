@@ -57,18 +57,23 @@ test('M9.3 serves pdf inspect/crypto/viewer routes HTTP 200 and runs interactive
   // 2. Protect PDF
   await page.goto('/en/tools/pdf-protect/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
+  await expect(page.locator('#protect-user-pw')).toHaveValue('');
+  await page.locator('#protect-user-pw').fill('kendi parolam');
   await page.getByRole('button', { name: 'Encrypt & Protect PDF', exact: true }).click();
   await expect(page.getByText('Encrypted (RC4-128)', { exact: true })).toBeVisible();
 
   // 3. Unlock PDF
   await page.goto('/en/tools/pdf-unlock/');
   await page.getByRole('button', { name: 'Load Sample Encrypted PDF', exact: true }).first().click();
+  await page.locator('#unlock-pw').fill('bufuverter');
   await page.getByRole('button', { name: 'Unlock PDF', exact: true }).click();
   await expect(page.getByText('Decrypted & Unlocked', { exact: true })).toBeVisible();
 
   // 4. Change Password
   await page.goto('/en/tools/pdf-change-password/');
   await page.getByRole('button', { name: 'Load Sample Encrypted PDF', exact: true }).first().click();
+  await page.locator('#chg-old-pw').fill('bufuverter');
+  await page.locator('#chg-new-user').fill('yeni parola');
   await page.getByRole('button', { name: 'Change Password', exact: true }).click();
   await expect(page.getByText('Password Updated', { exact: true })).toBeVisible();
 

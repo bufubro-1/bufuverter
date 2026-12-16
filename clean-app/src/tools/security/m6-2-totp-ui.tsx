@@ -94,12 +94,12 @@ export function TotpGeneratorView() {
               aria-label="Base32 TOTP secret"
               value={secret}
               onChange={(e) => setSecret(e.target.value)}
-              className="jk-input py-1 font-mono-jk text-xs uppercase"
+              className="jk-input py-1 text-xs"
             />
           </label>
           <ActionBtn
             onClick={() => setSecret(generateTotpSecret(20))}
-            bg="bg-[var(--accent-yellow)]"
+            bg="bg-[var(--surface)]"
           >
             <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
             <span>New Secret</span>
@@ -210,7 +210,7 @@ export function TotpGeneratorView() {
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono-jk text-xs font-extrabold uppercase">otpauth:// URI</span>
+                <span className="text-xs font-extrabold">otpauth:// URI</span>
                 <CopyButton text={totp.otpauthUri} label="Copy URI" />
               </div>
               <div data-testid="totp-uri-output" className="p-2.5 bg-[var(--bg-subtle)] font-mono-jk text-[11px] break-all" style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}>
@@ -255,7 +255,7 @@ export function TotpGeneratorView() {
           </div>
 
           <div className="jk-surface p-4 flex flex-col items-center justify-center gap-3">
-            <div className="font-mono-jk text-xs font-extrabold uppercase">Authenticator QR</div>
+            <div className="text-xs font-extrabold">Authenticator QR</div>
             {qrSvg ? (
               <img
                 data-testid="totp-qr-img"

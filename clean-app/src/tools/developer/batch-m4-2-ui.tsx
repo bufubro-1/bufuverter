@@ -175,7 +175,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
         <button
           type="button"
           onClick={handleLoadSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -337,7 +337,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
 
       {has('jsonPath') && (
         <div className="p-3 jk-surface flex flex-wrap items-center gap-2">
-          <label htmlFor="jsonpath-input" className="font-mono-jk text-xs font-extrabold uppercase">JSONPath</label>
+          <label htmlFor="jsonpath-input" className="text-xs font-extrabold">JSONPath</label>
           <input
             id="jsonpath-input"
             type="text"
@@ -383,7 +383,7 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
           className={`jk-surface flex flex-col overflow-hidden ${dragActive ? 'ring-4 ring-[var(--accent-yellow)]' : ''}`}
         >
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <label htmlFor="m42-input" className="font-mono-jk text-xs font-extrabold uppercase">{spec.inputLabel}</label>
+            <label htmlFor="m42-input" className="text-xs font-extrabold">{spec.inputLabel}</label>
             <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{inputLineCount} lines · {input.length} chars</span>
           </div>
           <div className="flex flex-1 min-h-[340px] max-h-[540px] overflow-auto bg-[var(--surface)]">
@@ -403,16 +403,16 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
 
         <div className="jk-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex flex-wrap items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">{spec.outputLabel}</span>
+            <span className="text-xs font-extrabold">{spec.outputLabel}</span>
             <div className="flex items-center gap-1.5">
               <button type="button" onClick={() => setRawOutputMode((v) => !v)} className="px-2 py-1 text-[11px] font-mono-jk font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
                 {rawOutputMode ? 'Highlighted' : 'Raw'}
               </button>
-              <button type="button" onClick={() => void handleCopy()} disabled={!result.output} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
+              <button type="button" onClick={() => void handleCopy()} disabled={!result.output} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
                 {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
                 <span>{copied ? 'Copied' : 'Copy'}</span>
               </button>
-              <button type="button" onClick={handleDownload} disabled={!result.output} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
+              <button type="button" onClick={handleDownload} disabled={!result.output} className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer disabled:opacity-45" style={{ borderRadius: 'var(--radius-sm)' }}>
                 <Download className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Download</span>
               </button>
@@ -420,10 +420,10 @@ export default function BatchM42Ui({ tool, initialFile, onClearInitialFile }: To
           </div>
 
           {result.error ? (
-            <div className="p-4 m-3 bg-[var(--accent-coral)] text-[#111111] jk-surface-lg flex items-start gap-2.5">
+            <div className="p-4 m-3 bg-[var(--accent-coral)] text-[#111111] jk-surface flex items-start gap-2.5">
               <AlertTriangle className="w-5 h-5 shrink-0 mt-0.5" aria-hidden="true" />
               <div className="space-y-1">
-                <div className="text-xs font-extrabold uppercase">Processing Error</div>
+                <div className="text-xs font-extrabold">Processing Error</div>
                 <pre className="font-mono-jk text-xs whitespace-pre-wrap break-words">{result.error}</pre>
               </div>
             </div>

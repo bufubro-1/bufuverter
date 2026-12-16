@@ -52,7 +52,7 @@ export function SocialCanvasWorkspace({
   const [textAlign, setTextAlign] = useState<TextAlignMode>('left');
   const [headlineSize, setHeadlineSize] = useState(64);
   const [subheadSize, setSubheadSize] = useState(28);
-  const [fontFamily, setFontFamily] = useState("'Space Grotesk Variable', system-ui, sans-serif");
+  const [fontFamily, setFontFamily] = useState("'Inter Variable', system-ui, sans-serif");
 
   const [imageAsset, setImageAsset] = useState<LoadedImageAsset | null>(null);
   const [imageFit, setImageFit] = useState<ImageFitMode>('cover');
@@ -242,7 +242,7 @@ export function SocialCanvasWorkspace({
           </label>
         )}
 
-        <div className="inline-flex items-center gap-1.5 text-xs font-bold font-mono-jk px-2.5 py-1 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]">
+        <div className="inline-flex items-center gap-1.5 text-xs font-bold font-mono-jk px-2.5 py-1 bg-[var(--bg-subtle)] rounded border border-[var(--line)]">
           <span>{width}×{height}px</span>
           <span className="text-[var(--ink-muted)]">({activePreset.aspectLabel})</span>
         </div>
@@ -250,7 +250,7 @@ export function SocialCanvasWorkspace({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <ImagePlus className="w-3.5 h-3.5" aria-hidden="true" />
@@ -391,7 +391,7 @@ export function SocialCanvasWorkspace({
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="font-mono-jk text-xs font-extrabold uppercase">
+              <span className="text-xs font-extrabold">
                 Live Canvas Preview · {activePreset.platform}
               </span>
               <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">
@@ -402,7 +402,7 @@ export function SocialCanvasWorkspace({
               <canvas
                 ref={canvasRef}
                 data-testid="m72-social-canvas"
-                className="max-w-full max-h-[520px] w-auto h-auto block border-2 border-[#111111]"
+                className="max-w-full max-h-[520px] w-auto h-auto block border border-[var(--line)]"
               />
             </div>
 
@@ -422,7 +422,7 @@ export function SocialCanvasWorkspace({
           {isOgMaker && (
             <div className="jk-surface p-4 space-y-3" data-testid="m72-og-meta-panel">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="font-mono-jk text-xs font-extrabold uppercase">
+                <h2 className="text-xs font-extrabold">
                   Open Graph &amp; Twitter Card HTML Snippet
                 </h2>
                 <button
@@ -435,7 +435,7 @@ export function SocialCanvasWorkspace({
                       }
                     });
                   }}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   {copiedOg ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -482,7 +482,7 @@ export function SocialCanvasWorkspace({
               </div>
               <pre
                 data-testid="m72-og-meta-code"
-                className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-[11px] overflow-x-auto rounded border border-[var(--ink)] select-all"
+                className="p-3 bg-[var(--bg-subtle)] font-mono-jk text-[11px] overflow-x-auto rounded border border-[var(--line)] select-all"
               >
                 {ogSnippet}
               </pre>

@@ -1,4 +1,4 @@
-import '@fontsource-variable/space-grotesk';
+import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource-variable/noto-sans';
 import './styles/tokens.css';

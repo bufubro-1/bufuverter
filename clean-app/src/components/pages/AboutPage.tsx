@@ -8,7 +8,7 @@ export function AboutPage() {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl mx-auto space-y-6">
       <header className="space-y-2">
-        <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
+        <h1 className="text-2xl sm:text-4xl font-black">
           {t('pages.about.title')}
         </h1>
         <p className="text-sm sm:text-base text-[var(--ink-muted)]">{t('pages.about.body')}</p>

@@ -138,7 +138,7 @@ function EntryPreviewPane({ entry }: { entry: ZipEntryInfo | null }) {
         <button
           type="button"
           onClick={() => downloadUint8(entry.data, entry.name, entry.previewMime || 'application/octet-stream')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -236,7 +236,7 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -246,7 +246,7 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
         <button
           type="button"
           onClick={() => loadZipBytes(buildSampleZipBytes(), 'sample-archive.zip')}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -268,7 +268,7 @@ export function ZipBrowserTool({ initialFile, onClearInitialFile }: { initialFil
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           <div className="lg:col-span-5 jk-surface p-3 space-y-2">
             <div className="flex items-center justify-between gap-2 pb-2" style={{ borderBlockEnd: 'var(--border)' }}>
-              <span className="font-mono-jk text-xs font-extrabold uppercase truncate">{archiveName}</span>
+              <span className="text-xs font-extrabold truncate">{archiveName}</span>
             </div>
             <input
               type="text"

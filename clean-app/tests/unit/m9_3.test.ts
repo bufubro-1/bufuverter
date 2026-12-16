@@ -147,6 +147,15 @@ describe('pdf-inspect-crypto engine', () => {
     expect((await PDFDocument.load(screen.bytes)).getPageCount()).toBe(2);
   });
 
+  it('hands back the original when compressing would make the PDF larger', async () => {
+    const doc = await PDFDocument.create();
+    doc.addPage([200, 200]);
+    const small = await doc.save();
+    const result = await compressPdf(small, 'ebook', { rasterizer: mockRasterizer });
+    expect(result.bytes).toEqual(small);
+    expect(result.savingsPct).toBe(0);
+  });
+
   it('strips Info dictionary & XMP metadata and manages embedded attachments', async () => {
     const sample = await createSamplePdf('metadata');
     const before = await inspectPdfMetadata(sample);

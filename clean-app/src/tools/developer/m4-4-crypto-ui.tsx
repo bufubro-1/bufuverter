@@ -104,7 +104,7 @@ export function HashGeneratorView({ initialFile, onClearInitialFile }: ToolCompo
       />
 
       <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
-        <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--accent-lavender)]">
+        <ActionBtn onClick={() => fileRef.current?.click()} bg="bg-[var(--surface)]">
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Hash File</span>
         </ActionBtn>
@@ -140,7 +140,7 @@ export function HashGeneratorView({ initialFile, onClearInitialFile }: ToolCompo
 
       {!fileBytes && (
         <div className="jk-surface overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Input Text
           </div>
           <textarea
@@ -252,7 +252,7 @@ export function JwtDecoderView() {
   return (
     <div className="max-w-7xl mx-auto space-y-4">
       <div className="p-3 sm:p-4 jk-surface flex flex-wrap items-center gap-2.5">
-        <ActionBtn bg="bg-[var(--accent-lavender)]" onClick={() => setToken(SAMPLE_JWT)}>
+        <ActionBtn bg="bg-[var(--surface)]" onClick={() => setToken(SAMPLE_JWT)}>
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Load Sample JWT</span>
         </ActionBtn>
@@ -284,7 +284,7 @@ export function JwtDecoderView() {
 
       <div className="jk-surface overflow-hidden">
         <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-          <label htmlFor="jwt-decoder-input" className="font-mono-jk text-xs font-extrabold uppercase">Encoded JWT (Header.Payload.Signature)</label>
+          <label htmlFor="jwt-decoder-input" className="text-xs font-extrabold">Encoded JWT (Header.Payload.Signature)</label>
           <CopyButton text={token} />
         </div>
         <textarea
@@ -334,7 +334,7 @@ export function JwtDecoderView() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="jk-surface overflow-hidden">
               <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-                <span className="font-mono-jk text-xs font-extrabold uppercase">Header</span>
+                <span className="text-xs font-extrabold">Header</span>
                 <CopyButton text={decoded.headerJson} />
               </div>
               <pre data-testid="jwt-header-output" className="p-3 font-mono-jk text-xs overflow-auto">{decoded.headerJson}</pre>
@@ -342,7 +342,7 @@ export function JwtDecoderView() {
 
             <div className="jk-surface overflow-hidden">
               <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-                <span className="font-mono-jk text-xs font-extrabold uppercase">Payload</span>
+                <span className="text-xs font-extrabold">Payload</span>
                 <CopyButton text={decoded.payloadJson} />
               </div>
               <pre data-testid="jwt-payload-output" className="p-3 font-mono-jk text-xs overflow-auto">{decoded.payloadJson}</pre>
@@ -350,7 +350,7 @@ export function JwtDecoderView() {
           </div>
 
           <div className="jk-surface overflow-x-auto">
-            <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+            <div className="px-3 py-2 bg-[var(--bg-subtle)] text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
               Decoded Claims
             </div>
             <table className="w-full text-start border-collapse font-mono-jk text-xs">
@@ -470,7 +470,7 @@ export function JwtGeneratorView() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="jk-surface overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Claims Payload (JSON)
           </div>
           <textarea
@@ -484,7 +484,7 @@ export function JwtGeneratorView() {
 
         <div className="jk-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase flex items-center gap-1.5">
+            <span className="text-xs font-extrabold flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4 text-[#047857]" aria-hidden="true" />
               <span>Signed Token</span>
             </span>

@@ -30,7 +30,7 @@ function KeyPairOutputGrid({
       <NoticeBanner
         title={result.algorithmLabel}
         message={result.fallbackNotice ?? 'This algorithm is unavailable in the current browser runtime.'}
-        bg="bg-[var(--accent-orange)]"
+        bg="bg-[var(--surface)]"
       />
     );
   }
@@ -66,7 +66,7 @@ function KeyPairOutputGrid({
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="text-xs font-extrabold">
               OpenSSH Public Key (.pub / authorized_keys)
             </span>
             <div className="flex items-center gap-1.5">
@@ -95,7 +95,7 @@ function KeyPairOutputGrid({
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="text-xs font-extrabold">
               OpenSSH Private Key (openssh-key-v1)
             </span>
             <div className="flex items-center gap-1.5">
@@ -124,7 +124,7 @@ function KeyPairOutputGrid({
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="text-xs font-extrabold">
               Public Key (SPKI PEM)
             </span>
             <div className="flex items-center gap-1.5">
@@ -151,7 +151,7 @@ function KeyPairOutputGrid({
             className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
             style={{ borderBlockEnd: 'var(--border)' }}
           >
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="text-xs font-extrabold">
               Private Key (PKCS#8 PEM)
             </span>
             <div className="flex items-center gap-1.5">
@@ -181,7 +181,7 @@ function KeyPairOutputGrid({
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Public JWK</span>
+              <span className="text-xs font-extrabold">Public JWK</span>
               <CopyButton text={pubJwkJson} label="Copy" />
             </div>
             <pre className="p-3 font-mono-jk text-xs overflow-auto max-h-64">{pubJwkJson}</pre>
@@ -191,7 +191,7 @@ function KeyPairOutputGrid({
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Private JWK</span>
+              <span className="text-xs font-extrabold">Private JWK</span>
               <CopyButton text={privJwkJson} label="Copy" />
             </div>
             <pre className="p-3 font-mono-jk text-xs overflow-auto max-h-64">{privJwkJson}</pre>
@@ -265,7 +265,7 @@ export function KeyPairGeneratorView() {
         <ActionBtn
           onClick={() => void handleGenerate()}
           disabled={busy}
-          bg="bg-[var(--accent-mint)]"
+          bg="bg-[var(--ink)] text-[var(--bg)]"
         >
           <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{busy ? 'Generating…' : 'Generate Key Pair'}</span>
@@ -345,7 +345,7 @@ export function RsaKeyGeneratorView() {
         <ActionBtn
           onClick={() => void handleGenerate()}
           disabled={busy}
-          bg="bg-[var(--accent-mint)]"
+          bg="bg-[var(--ink)] text-[var(--bg)]"
         >
           <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{busy ? 'Generating…' : 'Generate RSA Keys'}</span>
@@ -416,7 +416,7 @@ export function SshKeyGeneratorView() {
         <ActionBtn
           onClick={() => void handleGenerate()}
           disabled={busy}
-          bg="bg-[var(--accent-mint)]"
+          bg="bg-[var(--ink)] text-[var(--bg)]"
         >
           <KeyRound className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{busy ? 'Generating…' : 'Generate SSH Key'}</span>

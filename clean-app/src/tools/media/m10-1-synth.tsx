@@ -251,7 +251,7 @@ export function DtmfGeneratorTool() {
           {KEYPAD_KEYS.map((key) => {
             const pair = DTMF_FREQUENCIES[key];
             return (
-              <button key={key} type="button" onClick={() => triggerKey(key)} className="py-2.5 px-2 bg-[var(--bg-subtle)] hover:bg-[var(--accent-yellow)] hover:text-[#111111] jk-tactile-sm cursor-pointer text-center" style={RADIUS_SM}>
+              <button key={key} type="button" onClick={() => triggerKey(key)} className="py-2.5 px-2 bg-[var(--bg-subtle)] hover:bg-[var(--surface)] hover: jk-tactile-sm cursor-pointer text-center" style={RADIUS_SM}>
                 <div className="text-base font-extrabold font-mono-jk">{key}</div>
                 <div className="text-[10px] font-mono-jk text-[var(--ink-muted)]">{pair[0]}+{pair[1]}</div>
               </button>

@@ -14,7 +14,7 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
           <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
           <span>{t('pages.privacy.badge')}</span>
         </span>
-        <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
+        <h1 className="text-2xl sm:text-4xl font-black">
           {t('pages.privacy.title')}
         </h1>
         <p className="text-sm sm:text-base text-[var(--ink-muted)]">
@@ -43,8 +43,8 @@ export function PrivacyPage({ onNavigate }: PrivacyPageProps) {
           <button
             type="button"
             onClick={() => onNavigate('/settings/')}
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
-            style={{ border: '2px solid #111111', borderRadius: 'var(--radius-sm)' }}
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
+            style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
           >
             <Settings className="w-4 h-4" aria-hidden="true" />
             <span>{t('pages.privacy.manageBtn')}</span>

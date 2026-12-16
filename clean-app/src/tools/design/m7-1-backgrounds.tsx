@@ -86,7 +86,7 @@ function GradientPanel() {
             <button
               type="button"
               onClick={() => setStops((p) => [...p, { id: String(Date.now()), color: '#6ee7b7', position: 75 }])}
-              className="px-2.5 py-1 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="px-2.5 py-1 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               + Add Stop
@@ -99,7 +99,7 @@ function GradientPanel() {
                 <ColorPickerField label={`Stop ${idx + 1}`} value={s.color} onChange={(c) => setStops((p) => p.map((x) => (x.id === s.id ? { ...x, color: c } : x)))} />
                 <SliderField label="Position" value={s.position} min={0} max={100} unit="%" onChange={(pos) => setStops((p) => p.map((x) => (x.id === s.id ? { ...x, position: pos } : x)))} />
                 {stops.length > 2 && (
-                  <button type="button" onClick={() => setStops((p) => p.filter((x) => x.id !== s.id))} className="px-2 py-2 text-xs font-bold text-[var(--accent-coral)] cursor-pointer">
+                  <button type="button" onClick={() => setStops((p) => p.filter((x) => x.id !== s.id))} className="px-2 py-2 text-xs font-bold text-[var(--danger)] cursor-pointer">
                     ×
                   </button>
                 )}
@@ -399,7 +399,7 @@ function NoiseTexturePanel() {
               <input type="checkbox" checked={monochrome} onChange={(e) => setMonochrome(e.target.checked)} />
               Monochrome
             </label>
-            <button type="button" onClick={() => setSeed((s) => s + 31)} className="px-3 py-1 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
+            <button type="button" onClick={() => setSeed((s) => s + 31)} className="px-3 py-1 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer" style={{ borderRadius: 'var(--radius-sm)' }}>
               New Seed
             </button>
             <ActionButton label="Download PNG" accent="var(--accent-mint)" onClick={handlePng} />

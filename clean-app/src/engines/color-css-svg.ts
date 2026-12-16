@@ -1862,14 +1862,14 @@ export interface FontPairingItem {
 export const LOCAL_FONT_PAIRINGS: readonly FontPairingItem[] = [
   {
     id: 'bufuverter-brutal',
-    name: 'Space Grotesk + Noto Sans',
+    name: 'Inter + Noto Sans',
     mood: 'neo-brutalist',
-    headingFont: "'Space Grotesk Variable', system-ui, sans-serif",
+    headingFont: "'Inter Variable', system-ui, sans-serif",
     bodyFont: "'Noto Sans Variable', system-ui, sans-serif",
     monoFont: "'JetBrains Mono Variable', ui-monospace, monospace",
     headingWeight: 800,
     notes: 'Self-hosted bundled pairing with tight geometric display headings and crisp UI legibility.',
-    css: `--font-heading: 'Space Grotesk Variable', system-ui, sans-serif;\n--font-body: 'Noto Sans Variable', system-ui, sans-serif;\n--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;`
+    css: `--font-heading: 'Inter Variable', system-ui, sans-serif;\n--font-body: 'Noto Sans Variable', system-ui, sans-serif;\n--font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;`
   },
   {
     id: 'editorial-serif',
@@ -1884,14 +1884,14 @@ export const LOCAL_FONT_PAIRINGS: readonly FontPairingItem[] = [
   },
   {
     id: 'dev-docs',
-    name: 'JetBrains Mono + Space Grotesk',
+    name: 'JetBrains Mono + Inter',
     mood: 'technical',
     headingFont: "'JetBrains Mono Variable', ui-monospace, monospace",
-    bodyFont: "'Space Grotesk Variable', system-ui, sans-serif",
+    bodyFont: "'Inter Variable', system-ui, sans-serif",
     monoFont: "'JetBrains Mono Variable', ui-monospace, monospace",
     headingWeight: 700,
     notes: 'Command-line precision for developer documentation, dashboards, and changelogs.',
-    css: `--font-heading: 'JetBrains Mono Variable', ui-monospace, monospace;\n--font-body: 'Space Grotesk Variable', system-ui, sans-serif;`
+    css: `--font-heading: 'JetBrains Mono Variable', ui-monospace, monospace;\n--font-body: 'Inter Variable', system-ui, sans-serif;`
   },
   {
     id: 'swiss-minimal',

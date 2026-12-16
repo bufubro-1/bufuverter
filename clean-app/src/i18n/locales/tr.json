@@ -10,23 +10,19 @@
     "favorites": "Favoriler",
     "privacy": "Gizlilik",
     "settings": "Ayarlar",
-    "toolsHeading": "ARAÇLAR",
+    "toolsHeading": "Araçlar",
     "collapseSidebar": "Kenar çubuğunu daralt",
     "expandSidebar": "Kenar çubuğunu genişlet",
-    "allCount": "TÜMÜ ({count}) →",
+    "allCount": "Tümü ({count})",
     "openCategory": "{name} kategorisini aç →",
     "about": "Hakkında",
     "primaryLabel": "Ana gezinme",
     "quickLabel": "Hızlı gezinme"
   },
   "topBar": {
-    "dashboard": "ANA SAYFA",
-    "searchHint": "ara",
-    "openFileHint": "dosya aç",
-    "pasteHint": "yapıştır",
-    "localPill": "YEREL",
+    "dashboard": "Ana sayfa",
+    "searchHint": "Ara",
     "toggleTheme": "Açık/koyu temayı değiştir",
-    "settingsLabel": "Ayarlar",
     "languageLabel": "Dil seç",
     "openMenu": "Gezinme menüsünü aç"
   },
@@ -65,25 +61,14 @@
     }
   },
   "home": {
-    "eyebrow": "BUFUVERTER · TARAYICINIZDA ÇALIŞIR",
-    "headlinePart1": "İHTİYACINIZ OLAN",
-    "headlinePart2": "HER ŞEY",
-    "headlineHighlight": "TARAYICINIZDA.",
-    "subcopyPrefix": "Görsel, PDF, veri, kod ve dosyalar.",
-    "subcopyBold": "Hepsi doğrudan tarayıcınızda işlenir;",
-    "subcopySuffix": "dosyalarınız bu cihazdan çıkmaz.",
-    "dropBadge": "HER TÜR DOSYA",
-    "dropTitle": "DOSYANIZI BIRAKIN",
     "dropSubtitle": "Türünü biz buluruz.",
     "chooseFile": "Dosya seç",
     "pasteBtn": "Yapıştır",
-    "nothingLeaves": "HİÇBİR ŞEY CİHAZDAN ÇIKMAZ",
-    "statToolsLabel": "ARAÇ",
-    "statCategoriesLabel": "KATEGORİ",
-    "statUploadsLabel": "YÜKLEME",
     "categoriesHeading": "Kategoriler",
-    "categoriesSub": "Her araç tarayıcı sekmenizde, internet olmadan da çalışır.",
-    "popularHeading": "Öne çıkan araçlar"
+    "popularHeading": "Öne çıkan araçlar",
+    "headline": "İhtiyacınız olan araçlar, tarayıcınızda.",
+    "subcopy": "{count} araç doğrudan bu cihazda çalışır. Dosyalarınız hiçbir yere yüklenmez, internet olmadan da kullanabilirsiniz.",
+    "dropTitle": "Dosyanızı bırakın"
   },
   "pages": {
     "category": {
@@ -107,7 +92,7 @@
       "emptyDesc": "Bir aracın yanındaki yıldıza tıklayarak buraya ekleyin."
     },
     "privacy": {
-      "badge": "YÜKLEME YOK · İZLEME YOK",
+      "badge": "Yükleme yok · izleme yok",
       "title": "Gizlilik",
       "subtitle": "Dosyalarınız bu tarayıcıda işlenir. Yükleme, istatistik veya izleyici yoktur.",
       "promiseTitle": "Dosyalarınız bu cihazdan çıkmaz",
@@ -147,20 +132,12 @@
     }
   },
   "toolShell": {
-    "relatedBtn": "BENZERLER",
+    "relatedBtn": "Benzerler",
     "relatedHeading": "Benzer araçlar",
-    "howToUseHeading": "Nasıl kullanılır",
-    "step1Title": "1. Girdinizi ekleyin",
-    "step1Desc": "Metin yapıştırın, dosya bırakın veya cihazınızdan seçin. Hepsi bu sekmede kalır.",
-    "step2Title": "2. Ayarları yapın",
-    "step2Desc": "Biçim, dönüştürme veya inceleme ayarlarını seçin; sonuç anında güncellenir.",
-    "step3Title": "3. Kopyalayın veya indirin",
-    "step3Desc": "Sonucu panoya kopyalayın ya da dosya olarak indirin.",
     "statusFooter": "Bu tarayıcıda çalışır · hiçbir şey yüklenmez",
     "statusReady": "Hazır · yerel çalışma",
     "loadingTool": "Araç yükleniyor...",
     "toolUnavailableTitle": "Araç yüklenemedi",
-    "toolUnavailableDesc": "Bağlantınızı denetleyip sayfayı yenileyin.",
     "favoriteAdd": "Favorilere ekle",
     "favoriteRemove": "Favorilerden çıkar",
     "open": "Aç",
@@ -172,19 +149,13 @@
       "title": "Araç ve sayfa ara",
       "placeholder": "Araç adı, anahtar sözcük veya uzantı yazın (.pdf, .json, .png)...",
       "empty": "Eşleşen araç veya sayfa yok.",
-      "pagesGroup": "Sayfalar ve kategoriler",
-      "toolsGroup": "Araçlar",
       "navHint": "↑↓ gezin · ↵ aç · Esc kapat"
     },
     "universalFile": {
       "title": "Dosya yönlendirici",
       "subtitle": "Dosya türü bu cihazda algılanır. Dosyanızı açacak aracı seçin.",
       "chooseAnother": "Başka dosya seç",
-      "detectedLabel": "Algılanan biçim",
-      "sizeLabel": "Boyut",
-      "mimeLabel": "MIME",
       "suggestedTools": "Uygun araçlar",
-      "noTools": "Biçimini algılamak için dosya seçin veya metin yapıştırın.",
       "dropPrompt": "Dosyayı buraya bırakın veya diskten seçin.",
       "pasteEmpty": "Pano boş veya okunamadı. Doğrudan aracın içine yapıştırmayı deneyin."
     },
@@ -1928,7 +1899,7 @@
     },
     "pdf-compress": {
       "name": "PDF Sıkıştırma",
-      "shortDesc": "PDF boyutunu 72 dpi, 150 dpi veya kayıpsız seçenekle küçültün."
+      "shortDesc": "PDF boyutunu küçültün. 72 ve 150 dpi ayarları sayfaları görsele çevirir, metin seçilemez olur; metni korumak için Lossless seçin."
     },
     "pdf-fonts": {
       "name": "PDF Yazı Tipleri",
@@ -1952,7 +1923,7 @@
     },
     "pdf-protect": {
       "name": "PDF'e Parola Koyma",
-      "shortDesc": "PDF'i açma parolası ve izinlerle şifreleyin."
+      "shortDesc": "PDF'e açma parolası koyun. Yöntem eski RC4-128'dir; hassas belgeler için Dosya Şifreleme aracını kullanın."
     },
     "pdf-remove-metadata": {
       "name": "PDF Meta Verisini Silme",

@@ -29,7 +29,7 @@ const PERM_LABELS: Array<{ key: keyof PdfPermissionsOptions; label: string }> = 
   { key: 'allowAssembly', label: 'Page Assembly' }
 ];
 
-const BTN_PRIMARY = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50';
+const BTN_PRIMARY = 'inline-flex items-center gap-1.5 px-4 py-2 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer disabled:opacity-50';
 const SM = { borderRadius: 'var(--radius-sm)' } as const;
 const deriveName = (fileName: string, suffix: string) => `${(fileName || 'document.pdf').replace(/\.pdf$/i, '')}-${suffix}.pdf`;
 
@@ -59,7 +59,7 @@ function PasswordInput({ id, label, value, onChange, placeholder }: {
   const [show, setShow] = useState(false);
   return (
     <div className="space-y-1">
-      <label htmlFor={id} className="block font-mono-jk text-[11px] font-bold uppercase">{label}</label>
+      <label htmlFor={id} className="block text-[11px] font-bold">{label}</label>
       <div className="flex gap-1.5">
         <input id={id} type={show ? 'text' : 'password'} value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} className="jk-input text-xs flex-1" />
         <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? `Hide ${label}` : `Show ${label}`} className="px-2.5 bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={SM}>
@@ -91,7 +91,7 @@ function MetricRow({ items, cols = 'grid-cols-1 sm:grid-cols-3' }: {
     <div className={`grid ${cols} gap-3`}>
       {items.map((m) => (
         <div key={m.label} className="p-3 jk-surface" style={m.accent ? { backgroundColor: m.accent, color: '#111111' } : undefined}>
-          <div className="font-mono-jk text-[10px] font-bold uppercase opacity-75">{m.label}</div>
+          <div className="text-[10px] font-bold opacity-75">{m.label}</div>
           <div className="text-sm font-extrabold font-mono-jk truncate mt-0.5">{m.value}</div>
         </div>
       ))}
@@ -171,7 +171,7 @@ export function PdfProtectTool({ initialFile, onClearInitialFile }: PdfToolProps
   const { setStatusText } = useToolShell();
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
-  const [userPw, setUserPw] = useState('bufuverter');
+  const [userPw, setUserPw] = useState('');
   const [ownerPw, setOwnerPw] = useState('');
   const [perms, setPerms] = useState<PdfPermissionsOptions>({ ...DEFAULT_PDF_PERMISSIONS });
   const [outBytes, setOutBytes] = useState<Uint8Array | null>(null);
@@ -218,7 +218,7 @@ export function PdfRestrictTool({ initialFile, onClearInitialFile }: PdfToolProp
   const { setStatusText } = useToolShell();
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
-  const [ownerPw, setOwnerPw] = useState('bufuverter-owner');
+  const [ownerPw, setOwnerPw] = useState('');
   const [perms, setPerms] = useState<PdfPermissionsOptions>({
     ...DEFAULT_PDF_PERMISSIONS, allowModifying: false, allowCopying: false, allowAnnotating: false, allowAssembly: false
   });
@@ -238,7 +238,7 @@ export function PdfRestrictTool({ initialFile, onClearInitialFile }: PdfToolProp
         <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
           <PasswordInput id="restrict-owner-pw" label="Owner Password (Required to Change Permissions)" value={ownerPw} onChange={setOwnerPw} placeholder="Enter owner password" />
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono-jk text-[11px] font-bold uppercase">Presets:</span>
+            <span className="text-[11px] font-bold">Presets:</span>
             {([['readonly', 'Read-Only'], ['printonly', 'Print Only'], ['formsonly', 'Forms + Print']] as const).map(([id, text]) => (
               <button key={id} type="button" onClick={() => applyPreset(id)} className="px-2.5 py-1 text-xs font-bold bg-[var(--bg-subtle)] jk-tactile-sm cursor-pointer" style={SM}>{text}</button>
             ))}
@@ -270,7 +270,7 @@ export function PdfUnlockTool({ initialFile, onClearInitialFile }: PdfToolProps)
   const { setStatusText } = useToolShell();
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
-  const [password, setPassword] = useState('bufuverter');
+  const [password, setPassword] = useState('');
   const [scale, setScale] = useState(2);
   const [result, setResult] = useState<{ bytes: Uint8Array; wasEncrypted: boolean; pageCount: number } | null>(null);
 
@@ -282,9 +282,9 @@ export function PdfUnlockTool({ initialFile, onClearInitialFile }: PdfToolProps)
       <div className="space-y-4">
         <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_180px] gap-3">
-            <PasswordInput id="unlock-pw" label="PDF Password (Sample encrypted: bufuverter)" value={password} onChange={setPassword} placeholder="User or owner password" />
+            <PasswordInput id="unlock-pw" label="PDF Password" value={password} onChange={setPassword} placeholder="Sample file: bufuverter" />
             <div className="space-y-1">
-              <label htmlFor="unlock-scale" className="block font-mono-jk text-[11px] font-bold uppercase">Decrypt Render Scale</label>
+              <label htmlFor="unlock-scale" className="block text-[11px] font-bold">Decrypt Render Scale</label>
               <select id="unlock-scale" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="jk-select w-full">
                 <option value={1}>1x (Fast / 72 DPI)</option>
                 <option value={1.5}>1.5x (Balanced)</option>
@@ -317,8 +317,8 @@ export function PdfChangePasswordTool({ initialFile, onClearInitialFile }: PdfTo
   const { setStatusText } = useToolShell();
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
-  const [oldPw, setOldPw] = useState('bufuverter');
-  const [newUserPw, setNewUserPw] = useState('new-secret-2026');
+  const [oldPw, setOldPw] = useState('');
+  const [newUserPw, setNewUserPw] = useState('');
   const [newOwnerPw, setNewOwnerPw] = useState('');
   const [perms, setPerms] = useState<PdfPermissionsOptions>({ ...DEFAULT_PDF_PERMISSIONS });
   const [result, setResult] = useState<{ bytes: Uint8Array; wasEncrypted: boolean; pageCount: number } | null>(null);
@@ -331,7 +331,7 @@ export function PdfChangePasswordTool({ initialFile, onClearInitialFile }: PdfTo
       <div className="space-y-4">
         <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <PasswordInput id="chg-old-pw" label="Current Password" value={oldPw} onChange={setOldPw} placeholder="bufuverter" />
+            <PasswordInput id="chg-old-pw" label="Current Password" value={oldPw} onChange={setOldPw} placeholder="Sample file: bufuverter" />
             <PasswordInput id="chg-new-user" label="New User Password" value={newUserPw} onChange={setNewUserPw} placeholder="New open password" />
             <PasswordInput id="chg-new-owner" label="New Owner Password" value={newOwnerPw} onChange={setNewOwnerPw} placeholder="Optional" />
           </div>
@@ -512,7 +512,7 @@ export function PdfAttachmentsTool({ initialFile, onClearInitialFile }: PdfToolP
       <div className="space-y-4">
         <div className="p-4 bg-[var(--surface)] jk-surface flex flex-wrap items-end justify-between gap-3">
           <div className="flex-1 min-w-[220px] space-y-1">
-            <label htmlFor="attach-desc" className="block font-mono-jk text-[11px] font-bold uppercase">Embed New Attachment (Optional Description)</label>
+            <label htmlFor="attach-desc" className="block text-[11px] font-bold">Embed New Attachment (Optional Description)</label>
             <input id="attach-desc" type="text" value={attachDesc} onChange={(e) => setAttachDesc(e.target.value)} placeholder="e.g. Supporting CSV dataset" className="jk-input text-xs" />
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -541,7 +541,7 @@ export function PdfAttachmentsTool({ initialFile, onClearInitialFile }: PdfToolP
                     <div className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{item.mimeType} · {formatBytes(item.sizeBytes)}{item.description ? ` · ${item.description}` : ''}</div>
                   </div>
                 </div>
-                <button type="button" onClick={() => downloadBytes(item.bytes, item.name, item.mimeType)} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer" style={SM}>
+                <button type="button" onClick={() => downloadBytes(item.bytes, item.name, item.mimeType)} className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer" style={SM}>
                   <Download className="w-3.5 h-3.5" /><span>Extract</span>
                 </button>
               </div>

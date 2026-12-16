@@ -129,7 +129,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
         <button
           type="button"
           onClick={() => refA.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -139,7 +139,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
         <button
           type="button"
           onClick={() => refB.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -149,14 +149,14 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
         <button
           type="button"
           onClick={loadSamples}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
           <span>Load Sample Pair</span>
         </button>
 
-        <div className="inline-flex rounded overflow-hidden border border-[var(--ink)] ms-auto">
+        <div className="inline-flex rounded overflow-hidden border border-[var(--line)] ms-auto">
           <button
             type="button"
             onClick={() => setMode('text')}
@@ -178,7 +178,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
         <div className="space-y-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="jk-surface p-3 space-y-1.5">
-              <label htmlFor="compare-text-a" className="font-mono-jk text-xs font-extrabold uppercase">File A Text</label>
+              <label htmlFor="compare-text-a" className="text-xs font-extrabold">File A Text</label>
               <textarea
                 id="compare-text-a"
                 value={textA}
@@ -189,7 +189,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
               />
             </div>
             <div className="jk-surface p-3 space-y-1.5">
-              <label htmlFor="compare-text-b" className="font-mono-jk text-xs font-extrabold uppercase">File B Text</label>
+              <label htmlFor="compare-text-b" className="text-xs font-extrabold">File B Text</label>
               <textarea
                 id="compare-text-b"
                 value={textB}
@@ -203,7 +203,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
 
           <div className="jk-surface overflow-hidden">
             <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-              <span className="font-mono-jk text-xs font-extrabold uppercase flex items-center gap-1.5">
+              <span className="text-xs font-extrabold flex items-center gap-1.5">
                 <FileDiff className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Line-by-Line Diff</span>
               </span>
@@ -412,7 +412,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
         <button
           type="button"
           onClick={() => filesRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FileUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -422,7 +422,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
         <button
           type="button"
           onClick={() => folderRef.current?.click()}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-sky)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FolderUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -432,7 +432,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
         <button
           type="button"
           onClick={loadSampleDuplicates}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -464,7 +464,7 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
             <button
               type="button"
               onClick={() => void downloadUniqueZip()}
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+              className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <CopyCheck className="w-3.5 h-3.5" aria-hidden="true" />
@@ -476,19 +476,19 @@ export function DuplicateFilesTool({ initialFile, onClearInitialFile }: { initia
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div className="p-3 jk-surface">
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Scanned Files</div>
+          <div className="text-[11px] text-[var(--ink-muted)]">Scanned Files</div>
           <div className="text-xl font-extrabold">{analysis.totalFiles}</div>
         </div>
         <div className="p-3 jk-surface">
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Unique Files</div>
+          <div className="text-[11px] text-[var(--ink-muted)]">Unique Files</div>
           <div className="text-xl font-extrabold">{analysis.uniqueCount}</div>
         </div>
         <div className="p-3 jk-surface">
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Duplicate Sets</div>
+          <div className="text-[11px] text-[var(--ink-muted)]">Duplicate Sets</div>
           <div className="text-xl font-extrabold">{analysis.duplicateGroups.length}</div>
         </div>
         <div className="p-3 jk-surface">
-          <div className="font-mono-jk text-[11px] text-[var(--ink-muted)] uppercase">Reclaimable</div>
+          <div className="text-[11px] text-[var(--ink-muted)]">Reclaimable</div>
           <div className="text-xl font-extrabold">{formatBytes(analysis.reclaimableBytes)}</div>
         </div>
       </div>

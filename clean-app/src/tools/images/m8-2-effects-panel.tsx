@@ -110,10 +110,10 @@ export function M82EffectsPanel(props: {
                 key={m}
                 type="button"
                 onClick={() => onChange({ halftoneMode: m })}
-                className={`px-2 py-1.5 text-xs font-bold uppercase jk-tactile-sm cursor-pointer ${
+                className={`px-2 py-1.5 text-xs font-bold jk-tactile-sm cursor-pointer ${
                   params.halftoneMode === m
-                    ? 'bg-[var(--accent-yellow)] text-[#111111]'
-                    : 'bg-[var(--surface)]'
+                    ?'bg-[var(--accent-yellow)] text-[#111111]'
+                    :'bg-[var(--surface)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
@@ -157,10 +157,10 @@ export function M82EffectsPanel(props: {
                 key={s}
                 type="button"
                 onClick={() => onChange({ pixelateShape: s })}
-                className={`px-2 py-1.5 text-xs font-bold uppercase jk-tactile-sm cursor-pointer ${
+                className={`px-2 py-1.5 text-xs font-bold jk-tactile-sm cursor-pointer ${
                   params.pixelateShape === s
-                    ? 'bg-[var(--accent-yellow)] text-[#111111]'
-                    : 'bg-[var(--surface)]'
+                    ?'bg-[var(--accent-yellow)] text-[#111111]'
+                    :'bg-[var(--surface)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
@@ -207,7 +207,7 @@ export function M82EffectsPanel(props: {
                   <span
                     key={c.hex}
                     title={c.hex}
-                    className="w-5 h-5 border border-[var(--ink)] rounded-sm"
+                    className="w-5 h-5 border border-[var(--line)] rounded-sm"
                     style={{ backgroundColor: c.hex }}
                   />
                 ))}

@@ -75,7 +75,7 @@ export function M82ExtractPanel(props: {
         />
 
         <div className="space-y-2" data-testid="palette-swatches">
-          <div className="text-xs font-bold uppercase tracking-wide text-[var(--ink-muted)] font-mono-jk">
+          <div className="text-xs font-bold text-[var(--ink-muted)]">
             Extracted Swatches ({palette.length})
           </div>
           {palette.map((c) => (
@@ -87,7 +87,7 @@ export function M82ExtractPanel(props: {
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               <span
-                className="w-8 h-8 shrink-0 border-2 border-[var(--ink)] rounded"
+                className="w-8 h-8 shrink-0 border border-[var(--line)] rounded"
                 style={{ backgroundColor: c.hex }}
               />
               <span className="min-w-0 flex-1">
@@ -125,7 +125,7 @@ export function M82ExtractPanel(props: {
           <button
             type="button"
             onClick={downloadJson}
-            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 text-xs font-bold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" />
@@ -168,7 +168,7 @@ export function M82ExtractPanel(props: {
         />
         <div
           data-testid="alpha-stats"
-          className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]"
+          className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--line)]"
         >
           Transparent pixels: <strong>{transparentPct}%</strong> (PNG alpha)
         </div>
@@ -203,7 +203,7 @@ export function M82ExtractPanel(props: {
         </label>
         <div
           data-testid="alpha-stats"
-          className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]"
+          className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--line)]"
         >
           Transparent pixels: <strong>{transparentPct}%</strong> (PNG alpha)
         </div>
@@ -243,7 +243,7 @@ export function M82ExtractPanel(props: {
         )}
         <div
           data-testid="alpha-stats"
-          className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]"
+          className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--line)]"
         >
           Transparent pixels: <strong>{transparentPct}%</strong> (PNG alpha)
         </div>
@@ -295,7 +295,7 @@ export function M82ExtractPanel(props: {
       </div>
       <div
         data-testid="alpha-stats"
-        className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--ink)]"
+        className="font-mono-jk text-xs p-2 bg-[var(--bg-subtle)] rounded border border-[var(--line)]"
       >
         Transparent background: <strong>{transparentPct}%</strong> (PNG alpha)
       </div>

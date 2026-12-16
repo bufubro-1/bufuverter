@@ -17,7 +17,7 @@
   },
   "pdf-compress": {
     "name": "Compress PDF",
-    "shortDesc": "Shrink PDF file size locally using Screen 72dpi, Ebook 150dpi, or lossless object-stream presets."
+    "shortDesc": "Shrink a PDF. The 72 and 150 DPI presets turn pages into images, so text is no longer selectable; choose Lossless to keep it."
   },
   "pdf-fonts": {
     "name": "PDF Font Inspector",
@@ -41,7 +41,7 @@
   },
   "pdf-protect": {
     "name": "Protect PDF with Password",
-    "shortDesc": "Encrypt any PDF locally with an open user password, optional owner password, and permission flags."
+    "shortDesc": "Add an open password to a PDF. The cipher is the old RC4-128; use Encrypt File for sensitive documents."
   },
   "pdf-remove-metadata": {
     "name": "Remove PDF Metadata",

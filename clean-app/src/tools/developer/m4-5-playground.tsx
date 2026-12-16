@@ -256,7 +256,7 @@ export function PlaygroundWorkspace({
         <button
           type="button"
           onClick={handleManualRun}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -266,7 +266,7 @@ export function PlaygroundWorkspace({
         <button
           type="button"
           onClick={handleResetSample}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
@@ -302,7 +302,7 @@ export function PlaygroundWorkspace({
           <button
             type="button"
             onClick={handleDownload}
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -328,7 +328,7 @@ export function PlaygroundWorkspace({
                       ? 'bg-[var(--ink)] text-[var(--surface)]'
                       : 'bg-[var(--surface)] text-[var(--ink)]'
                   }`}
-                  style={{ border: '1.5px solid var(--ink)', borderRadius: 'var(--radius-sm)' }}
+                  style={{ border: 'var(--border)', borderRadius: 'var(--radius-sm)' }}
                 >
                   {tab.label}
                 </button>
@@ -355,7 +355,7 @@ export function PlaygroundWorkspace({
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="font-mono-jk text-xs font-extrabold uppercase">Sandboxed Preview</span>
+              <span className="text-xs font-extrabold">Sandboxed Preview</span>
               <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">connect-src: none</span>
             </div>
             <iframe
@@ -374,7 +374,7 @@ export function PlaygroundWorkspace({
               className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2"
               style={{ borderBlockEnd: 'var(--border)' }}
             >
-              <span className="inline-flex items-center gap-1.5 font-mono-jk text-xs font-extrabold uppercase">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold">
                 <Terminal className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Console & Return Output</span>
               </span>
@@ -406,16 +406,16 @@ export function PlaygroundWorkspace({
                           ? 'bg-[var(--accent-coral)]/20 border-[var(--accent-coral)]'
                           : entry.level === 'warn'
                             ? 'bg-[var(--accent-yellow)]/25 border-[var(--accent-yellow)]'
-                            : 'bg-[var(--bg-subtle)] border-[var(--ink)]/20'
+                            : 'bg-[var(--bg-subtle)] border-[var(--line)]'
                       }`}
                     >
-                      <span className="font-extrabold uppercase me-2 text-[10px]">[{entry.level}]</span>
+                      <span className="font-extrabold me-2 text-[10px]">[{entry.level}]</span>
                       <span className="whitespace-pre-wrap break-words">{entry.text}</span>
                     </div>
                   ))}
                   {returnVal !== null && (
-                    <div className="px-2 py-1.5 rounded border border-[var(--ink)] bg-[var(--accent-mint)]/30">
-                      <span className="font-extrabold uppercase me-2 text-[10px]">[return]</span>
+                    <div className="px-2 py-1.5 rounded border border-[var(--line)] bg-[var(--accent-mint)]/30">
+                      <span className="font-extrabold me-2 text-[10px]">[return]</span>
                       <span className="whitespace-pre-wrap break-words">{returnVal}</span>
                     </div>
                   )}

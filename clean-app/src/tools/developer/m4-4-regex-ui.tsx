@@ -99,7 +99,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
       <div className="p-3 sm:p-4 jk-surface space-y-3">
         <div className="flex flex-wrap items-center gap-2">
           <ActionBtn
-            bg="bg-[var(--accent-lavender)]"
+            bg="bg-[var(--surface)]"
             onClick={() => {
               setPattern('(?<user>[a-z0-9._-]+)@(?<domain>[a-z0-9.-]+\\.[a-z]{2,})');
               setFlags('gi');
@@ -150,7 +150,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
 
         {showReplace && (
           <div className="flex items-center gap-2">
-            <label htmlFor="regex-replace-input" className="text-xs font-extrabold uppercase whitespace-nowrap">
+            <label htmlFor="regex-replace-input" className="text-xs font-extrabold whitespace-nowrap">
               Replace With:
             </label>
             <input
@@ -175,7 +175,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="jk-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between" style={{ borderBlockEnd: 'var(--border)' }}>
-            <label htmlFor="regex-test-text" className="font-mono-jk text-xs font-extrabold uppercase">Test String</label>
+            <label htmlFor="regex-test-text" className="text-xs font-extrabold">Test String</label>
             <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{text.length} chars</span>
           </div>
           <textarea
@@ -191,7 +191,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
 
         <div className="jk-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="text-xs font-extrabold">
               {showReplace ? 'Replacement Preview' : `Highlighted Matches (${result.matches.length})`}
             </span>
             <div className="flex items-center gap-1.5">
@@ -217,7 +217,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
                 seg.isMatch ? (
                   <mark
                     key={i}
-                    className="bg-[var(--accent-yellow)] text-[#111111] px-0.5 rounded-sm border border-[#111111] font-bold"
+                    className="bg-[var(--accent-yellow)] text-[#111111] px-0.5 rounded-sm border border-[var(--line)] font-bold"
                   >
                     {seg.text}
                   </mark>
@@ -232,7 +232,7 @@ export function RegexTesterView({ initialFile, onClearInitialFile }: ToolCompone
 
       {result.matches.length > 0 && (
         <div className="jk-surface overflow-x-auto">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Match Details &amp; Capture Groups
           </div>
           <table className="w-full text-start border-collapse font-mono-jk text-xs">
@@ -302,7 +302,7 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
       <div className="p-3 sm:p-4 jk-surface space-y-3">
         <div className="flex flex-wrap items-center gap-3">
           <ActionBtn
-            bg="bg-[var(--accent-lavender)]"
+            bg="bg-[var(--surface)]"
             onClick={() => {
               setPattern('v?(\\d+\\.\\d+\\.\\d+)');
               setGroupIndex(1);
@@ -359,7 +359,7 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="jk-surface flex flex-col overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Source Text
           </div>
           <textarea
@@ -373,7 +373,7 @@ export function RegexMatchExtractorView({ initialFile, onClearInitialFile }: Too
 
         <div className="jk-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Extracted ({res.items.length})</span>
+            <span className="text-xs font-extrabold">Extracted ({res.items.length})</span>
             <div className="flex items-center gap-1.5">
               <CopyButton text={res.output} />
               <DownloadButton
@@ -465,7 +465,7 @@ export function RegexSplitterView({ initialFile, onClearInitialFile }: ToolCompo
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="jk-surface flex flex-col overflow-hidden">
-          <div className="px-3 py-2 bg-[var(--bg-subtle)] font-mono-jk text-xs font-extrabold uppercase" style={{ borderBlockEnd: 'var(--border)' }}>
+          <div className="px-3 py-2 bg-[var(--bg-subtle)] text-xs font-extrabold" style={{ borderBlockEnd: 'var(--border)' }}>
             Input Text
           </div>
           <textarea
@@ -478,7 +478,7 @@ export function RegexSplitterView({ initialFile, onClearInitialFile }: ToolCompo
         </div>
         <div className="jk-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">Split Segments ({res.parts.length})</span>
+            <span className="text-xs font-extrabold">Split Segments ({res.parts.length})</span>
             <div className="flex items-center gap-1.5">
               <CopyButton text={res.output} />
               <DownloadButton filename={`split.${format === 'lines' ? 'txt' : format}`} content={res.output} />

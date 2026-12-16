@@ -57,3 +57,9 @@ Yeniden derleyin ve `dist-web/` klasörünü Pi'ye kopyalayın. Yeni sürüm, ci
 ## Lisans
 
 MIT. [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) (Vishal Arora) temel alınmıştır; bkz. [LICENSE](LICENSE). Gömülü Noto yazı tipleri [SIL Open Font License](clean-app/src/assets/fonts/OFL.txt) ile dağıtılır.
+
+## Bilinen sınırlar
+
+- "PDF'e Parola Koyma" eski RC4-128 yöntemini kullanır. Önemli dosyalar için "Dosya Şifreleme" (AES-256-GCM) aracını kullanın. Parolayı unutursanız dosya geri açılamaz.
+- PDF Sıkıştırma'nın 72 ve 150 dpi ayarları sayfaları görsele çevirir, metin seçilemez olur. Metni korumak için "Lossless" seçin.
+- Word'den PDF'e çevirme metni aktarır, karmaşık sayfa düzenini tam korumaz.

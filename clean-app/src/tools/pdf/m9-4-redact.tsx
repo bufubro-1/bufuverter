@@ -244,7 +244,7 @@ export function PdfRedactTool({
           {/* Interactive Page Viewer + Redaction Overlay */}
           <div className="p-4 bg-[var(--bg-subtle)] jk-surface overflow-auto flex justify-center">
             <div
-              className="relative inline-block border-2 border-[#111111] shadow-[4px_4px_0_#111111] cursor-crosshair touch-none"
+              className="relative inline-block border border-[var(--line)] cursor-crosshair touch-none"
               style={{ width: pageDims.width, height: pageDims.height }}
               data-testid="pdf-redact-stage"
               onPointerDown={onPointerDown}
@@ -296,8 +296,8 @@ export function PdfRedactTool({
 
           {/* Right Inspector & Controls */}
           <aside className="p-4 bg-[var(--surface)] jk-surface space-y-4">
-            <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider">
-              <ShieldAlert className="w-4 h-4 text-[var(--accent-coral)]" />
+            <div className="flex items-center gap-2 text-xs font-extrabold">
+              <ShieldAlert className="w-4 h-4 text-[var(--danger)]" />
               <span>True Bitmap Redaction</span>
             </div>
             <p className="text-xs text-[var(--ink-muted)] leading-relaxed">
@@ -305,7 +305,7 @@ export function PdfRedactTool({
             </p>
 
             {/* Search & Auto-Mark */}
-            <div className="space-y-2 pt-2 border-t border-[var(--ink)]/20">
+            <div className="space-y-2 pt-2 border-t border-[var(--line)]">
               <label htmlFor="redact-search-input" className="block text-xs font-bold">
                 Find &amp; Mark Text
               </label>
@@ -322,7 +322,7 @@ export function PdfRedactTool({
                   type="button"
                   disabled={busy || !searchQuery.trim()}
                   onClick={() => void handleFindAndMark()}
-                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer shrink-0 disabled:opacity-50"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer shrink-0 disabled:opacity-50"
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   <Search className="w-3.5 h-3.5" />
@@ -340,7 +340,7 @@ export function PdfRedactTool({
             </div>
 
             {/* Box Style & DPI */}
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--ink)]/20">
+            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--line)]">
               <div>
                 <label htmlFor="redact-fill-select" className="block text-[11px] font-bold mb-1">
                   Box Fill
@@ -413,8 +413,8 @@ export function PdfRedactTool({
             </div>
 
             {/* Marked Regions List */}
-            <div className="space-y-1.5 pt-2 border-t border-[var(--ink)]/20">
-              <div className="text-xs font-extrabold uppercase">
+            <div className="space-y-1.5 pt-2 border-t border-[var(--line)]">
+              <div className="text-xs font-extrabold">
                 Marked Regions ({rects.length})
               </div>
               <div
@@ -443,7 +443,7 @@ export function PdfRedactTool({
                         type="button"
                         aria-label={`Remove redaction ${i + 1}`}
                         onClick={() => setRects((prev) => prev.filter((item) => item.id !== r.id))}
-                        className="p-0.5 hover:text-[var(--accent-coral)] cursor-pointer"
+                        className="p-0.5 hover:text-[var(--danger)] cursor-pointer"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -457,7 +457,7 @@ export function PdfRedactTool({
               type="button"
               disabled={busy || rects.length === 0}
               onClick={() => void handleExportRedacted()}
-              className="w-full py-2.5 text-xs font-extrabold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-50"
+              className="w-full py-2.5 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer disabled:opacity-50"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
               {busy ? 'Rasterizing & Baking…' : 'Export Secure Redacted PDF'}
@@ -466,7 +466,7 @@ export function PdfRedactTool({
             {verificationMsg && (
               <div
                 data-testid="pdf-redact-status"
-                className="p-2.5 bg-[var(--accent-yellow)] text-[#111111] border-2 border-[#111111] rounded text-xs font-bold flex items-start gap-2"
+                className="p-2.5 bg-[var(--accent-yellow)] text-[#111111] border border-[var(--line)] rounded text-xs font-bold flex items-start gap-2"
               >
                 <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{verificationMsg}</span>

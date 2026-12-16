@@ -16,7 +16,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-5xl mx-auto space-y-6">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-black">
             {t('pages.recent.title')}
           </h1>
           <p className="text-sm text-[var(--ink-muted)] mt-1">{t('pages.recent.subtitle')}</p>
@@ -61,7 +61,7 @@ export function RecentPage({ onNavigate }: RecentPageProps) {
                     style={{
                       backgroundColor: cat.accentVar,
                       color: '#111111',
-                      border: '1.5px solid #111111',
+                      border: 'var(--border)',
                       borderRadius: '5px'
                     }}
                   >

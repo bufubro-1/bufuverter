@@ -32,7 +32,7 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
   return (
     <div className="px-4 sm:px-8 py-6 sm:py-8 max-w-4xl mx-auto space-y-6">
       <header className="space-y-1">
-        <h1 className="text-2xl sm:text-4xl font-black uppercase tracking-tight">
+        <h1 className="text-2xl sm:text-4xl font-black">
           {t('pages.settings.title')}
         </h1>
         <p className="text-sm sm:text-base text-[var(--ink-muted)]">
@@ -42,7 +42,7 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
 
       {/* Theme */}
       <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-3">
-        <h2 className="text-base font-extrabold uppercase tracking-tight">
+        <h2 className="text-base font-extrabold">
           {t('pages.settings.appearanceTitle')}
         </h2>
         <div className="grid grid-cols-3 gap-3 max-w-md">
@@ -59,7 +59,7 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
                   borderRadius: 'var(--radius-sm)',
                   backgroundColor: active ? 'var(--accent-yellow)' : 'var(--bg-subtle)',
                   color: active ? '#111111' : 'var(--ink)',
-                  border: active ? '2px solid #111111' : 'var(--border)'
+                  border: active ? 'var(--border)' : 'var(--border)'
                 }}
               >
                 <Icon className="w-4 h-4" aria-hidden="true" />
@@ -72,7 +72,7 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
 
       {/* Language */}
       <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-3">
-        <h2 className="text-base font-extrabold uppercase tracking-tight">
+        <h2 className="text-base font-extrabold">
           {t('pages.settings.languageTitle')}
         </h2>
         <p className="text-xs text-[var(--ink-muted)]">{t('pages.settings.languageHint')}</p>
@@ -92,7 +92,7 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
 
       {/* Workspace */}
       <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-4">
-        <h2 className="text-base font-extrabold uppercase tracking-tight">
+        <h2 className="text-base font-extrabold">
           {t('pages.settings.workspaceTitle')}
         </h2>
 
@@ -109,7 +109,7 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
 
       {/* Data Wipe */}
       <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-3">
-        <h2 className="text-base font-extrabold uppercase tracking-tight">
+        <h2 className="text-base font-extrabold">
           {t('pages.settings.dataTitle')}
         </h2>
         <p className="text-xs text-[var(--ink-muted)]">{t('pages.settings.dataDesc')}</p>
@@ -122,7 +122,7 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
             style={{
               backgroundColor: 'var(--accent-coral)',
               color: '#111111',
-              border: '2px solid #111111',
+              border: 'var(--border)',
               borderRadius: 'var(--radius-sm)'
             }}
           >

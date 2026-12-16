@@ -101,13 +101,13 @@ export function UniversalFileDialog({
           style={{
             backgroundColor: 'var(--accent-yellow)',
             color: '#111111',
-            borderBlockEnd: '2px solid #111111'
+            borderBlockEnd: 'var(--border)'
           }}
         >
           <div className="flex items-center gap-2.5 min-w-0">
             <Sparkles className="w-5 h-5 shrink-0" aria-hidden="true" />
             <div className="min-w-0">
-              <h2 className="text-base font-extrabold uppercase tracking-tight truncate">
+              <h2 className="text-base font-extrabold truncate">
                 {t('dialogs.universalFile.title')}
               </h2>
               <p className="text-xs font-medium opacity-85 truncate">
@@ -119,7 +119,7 @@ export function UniversalFileDialog({
             type="button"
             onClick={onClose}
             aria-label={t('dialogs.close')}
-            className="p-1.5 bg-white text-[#111111] border-2 border-[#111111] rounded cursor-pointer"
+            className="p-1.5 bg-white text-[#111111] border border-[var(--line)] rounded cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />
           </button>
@@ -154,7 +154,7 @@ export function UniversalFileDialog({
                 const dropped = e.dataTransfer.files?.[0];
                 if (dropped) onSelectFile(dropped, 'drop');
               }}
-              className="p-6 text-center space-y-3 jk-dropzone-striped"
+              className="p-6 text-center space-y-3 jk-dropzone"
             >
               <FileUp className="w-8 h-8 mx-auto" aria-hidden="true" />
               <p className="text-sm font-bold">{t('dialogs.universalFile.dropPrompt')}</p>
@@ -193,7 +193,7 @@ export function UniversalFileDialog({
               </div>
 
               <div className="space-y-2">
-                <div className="font-mono-jk text-xs font-bold uppercase text-[var(--ink-muted)]">
+                <div className="text-xs font-bold text-[var(--ink-muted)]">
                   {t('dialogs.universalFile.suggestedTools')}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">

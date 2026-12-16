@@ -54,7 +54,7 @@ export function StatCard({ label, value, sublabel, accent = 'none' }: StatCardPr
 
   return (
     <div className={`p-4 jk-surface ${accentClass}`}>
-      <div className={`font-mono-jk text-[11px] font-extrabold uppercase ${mutedClass}`}>{label}</div>
+      <div className={`text-[11px] font-extrabold ${mutedClass}`}>{label}</div>
       <div className="text-xl sm:text-2xl font-extrabold font-mono-jk mt-1 break-words">{value}</div>
       {sublabel && <div className={`font-mono-jk text-xs mt-1 ${mutedClass}`}>{sublabel}</div>}
     </div>
@@ -134,7 +134,7 @@ export function ScheduleTableCard({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Calendar className="w-4 h-4 shrink-0" aria-hidden="true" />
-          <h2 className="font-mono-jk text-xs font-extrabold uppercase">
+          <h2 className="text-xs font-extrabold">
             {title} ({activeRows.length} {granularity === 'monthly' ? 'periods' : 'years'})
           </h2>
         </div>
@@ -148,10 +148,10 @@ export function ScheduleTableCard({
                   setGranularity('yearly');
                   setShowAll(false);
                 }}
-                className={`px-2.5 py-1 text-[11px] font-mono-jk font-extrabold uppercase jk-tactile-sm cursor-pointer ${
-                  granularity === 'yearly'
-                    ? 'bg-[var(--accent-yellow)] text-[#111111]'
-                    : 'bg-[var(--surface)] text-[var(--ink)]'
+                className={`px-2.5 py-1 text-[11px] font-extrabold jk-tactile-sm cursor-pointer ${
+                  granularity ==='yearly'
+                    ?'bg-[var(--accent-yellow)] text-[#111111]'
+                    :'bg-[var(--surface)] text-[var(--ink)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
@@ -163,10 +163,10 @@ export function ScheduleTableCard({
                   setGranularity('monthly');
                   setShowAll(false);
                 }}
-                className={`px-2.5 py-1 text-[11px] font-mono-jk font-extrabold uppercase jk-tactile-sm cursor-pointer ${
-                  granularity === 'monthly'
-                    ? 'bg-[var(--accent-yellow)] text-[#111111]'
-                    : 'bg-[var(--surface)] text-[var(--ink)]'
+                className={`px-2.5 py-1 text-[11px] font-extrabold jk-tactile-sm cursor-pointer ${
+                  granularity ==='monthly'
+                    ?'bg-[var(--accent-yellow)] text-[#111111]'
+                    :'bg-[var(--surface)] text-[var(--ink)]'
                 }`}
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
@@ -189,7 +189,7 @@ export function ScheduleTableCard({
             type="button"
             onClick={handleDownloadCsv}
             data-testid="m53-export-csv"
-            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer"
+            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
             <Download className="w-3.5 h-3.5" aria-hidden="true" />

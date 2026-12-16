@@ -90,7 +90,7 @@ export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: To
           type="button"
           onClick={() => void handleCopy()}
           disabled={!resultMeta.copyPayload}
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           {copied ? <Check className="w-3.5 h-3.5" aria-hidden="true" /> : <Copy className="w-3.5 h-3.5" aria-hidden="true" />}
@@ -100,7 +100,7 @@ export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: To
           type="button"
           onClick={handleExport}
           disabled={!resultMeta.exportData}
-          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+          className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer disabled:opacity-45"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
@@ -114,7 +114,7 @@ export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: To
   return (
     <div className="max-w-7xl mx-auto space-y-4">
         <div className="px-3 py-2 jk-surface flex flex-wrap items-center justify-between gap-2">
-          <span className="font-mono-jk text-[11px] font-extrabold uppercase text-[var(--ink-muted)]">
+          <span className="text-[11px] font-extrabold text-[var(--ink-muted)]">
             Display Currency
           </span>
           <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Display currency">

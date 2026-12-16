@@ -73,10 +73,23 @@ export function getRelatedTools(tool: ToolDefinition, limit = 6): ToolDefinition
   return [...featuredFirst, ...extra].slice(0, limit);
 }
 
-export function getFeaturedTools(limit = 12): ToolDefinition[] {
-  const all = getAllTools();
-  const featured = all.filter((t) => t.featured);
-  return (featured.length > 0 ? featured : all).slice(0, limit);
+const HOME_TOOLS = [
+  'pdf-merge',
+  'pdf-compress',
+  'docx-to-pdf',
+  'image-compress',
+  'image-resize',
+  'image-convert',
+  'json-formatter',
+  'csv-to-json',
+  'diff-checker',
+  'qr-generator',
+  'password-generator',
+  'encrypt-file'
+];
+
+export function getHomeTools(): ToolDefinition[] {
+  return HOME_TOOLS.flatMap((slug) => getToolBySlug(slug) ?? []);
 }
 
 export function searchTools(query: string, limit = 40): ToolDefinition[] {

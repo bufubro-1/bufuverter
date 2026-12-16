@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import routes from '../../specs/routes.json';
-import { getFeaturedTools, getAllTools, getToolBySlug, getToolsByCategory } from '../../src/tools/registry';
+import { getAllTools, getHomeTools, getToolBySlug, getToolsByCategory } from '../../src/tools/registry';
 import { CATEGORY_IDS } from '../../src/utils/router';
 import { matchToolsForFile } from '../../src/state/file-handoff';
 
@@ -41,6 +41,6 @@ describe('Bufuverter catalog', () => {
         expect(getToolBySlug(s.slug), `${kind} -> ${s.slug}`).toBeDefined();
       }
     }
-    expect(getFeaturedTools(8)).toHaveLength(8);
+    expect(getHomeTools()).toHaveLength(12);
   });
 });

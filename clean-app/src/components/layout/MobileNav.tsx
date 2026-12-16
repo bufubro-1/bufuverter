@@ -41,7 +41,7 @@ export function MobileNav({
           />
           <div
             className="relative z-10 w-[280px] max-w-[85vw] h-full bg-[var(--bg-subtle)] flex flex-col"
-            style={{ borderInlineEnd: 'var(--border)', boxShadow: 'var(--shadow-lg)' }}
+            style={{ borderInlineEnd: 'var(--border)', boxShadow: 'var(--shadow-dialog)' }}
           >
             <button
               type="button"
@@ -72,7 +72,7 @@ export function MobileNav({
         <button
           type="button"
           onClick={() => onNavigate('/')}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
+          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium cursor-pointer"
         >
           <Home className="w-4 h-4" aria-hidden="true" />
           <span>{t('nav.home')}</span>
@@ -80,7 +80,7 @@ export function MobileNav({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
+          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium cursor-pointer"
         >
           <Search className="w-4 h-4" aria-hidden="true" />
           <span>{t('topBar.searchHint')}</span>
@@ -88,7 +88,7 @@ export function MobileNav({
         <button
           type="button"
           onClick={() => onNavigate('/recent/')}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
+          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium cursor-pointer"
         >
           <Clock className="w-4 h-4" aria-hidden="true" />
           <span>{t('nav.recent')}</span>
@@ -96,7 +96,7 @@ export function MobileNav({
         <button
           type="button"
           onClick={() => onNavigate('/favorites/')}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
+          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium cursor-pointer"
         >
           <Star className="w-4 h-4" aria-hidden="true" />
           <span>{t('nav.favorites')}</span>
@@ -104,7 +104,7 @@ export function MobileNav({
         <button
           type="button"
           onClick={() => onNavigate('/settings/')}
-          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-bold cursor-pointer"
+          className="flex flex-col items-center gap-0.5 px-2 py-1 text-[11px] font-medium cursor-pointer"
         >
           <Settings className="w-4 h-4" aria-hidden="true" />
           <span>{t('nav.settings')}</span>

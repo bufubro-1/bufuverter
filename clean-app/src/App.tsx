@@ -249,19 +249,19 @@ export default function App() {
       case 'home':
         return t('topBar.dashboard');
       case 'category':
-        return t(`categories.${route.category}.name`).toLocaleUpperCase(route.locale);
+        return t(`categories.${route.category}.name`);
       case 'recent':
-        return t('nav.recent').toLocaleUpperCase(route.locale);
+        return t('nav.recent');
       case 'favorites':
-        return t('nav.favorites').toLocaleUpperCase(route.locale);
+        return t('nav.favorites');
       case 'about':
-        return t('nav.about').toLocaleUpperCase(route.locale);
+        return t('nav.about');
       case 'privacy':
-        return t('nav.privacy').toLocaleUpperCase(route.locale);
+        return t('nav.privacy');
       case 'settings':
-        return t('nav.settings').toLocaleUpperCase(route.locale);
+        return t('nav.settings');
       case 'tool':
-        return toolMeta(route.slug).name.toLocaleUpperCase(route.locale);
+        return toolMeta(route.slug).name;
       case 'not-found':
         return '404';
     }
@@ -367,8 +367,6 @@ export default function App() {
         onNavigate={navigate}
         onChangeLocale={(loc) => handleChangeLocale(loc)}
         onOpenCommandPalette={() => setCommandOpen(true)}
-        onOpenFilePicker={() => hiddenFileInputRef.current?.click()}
-        onTriggerPaste={() => void triggerClipboardPaste()}
       >
         {renderPage()}
       </AppLayout>
@@ -391,8 +389,8 @@ export default function App() {
 
       {globalDragOver && (
         <div className="jk-global-drop-overlay">
-          <div className="text-center space-y-2 p-6 bg-white border-2 border-[#111111] rounded-xl shadow-[6px_6px_0_#111111]">
-            <div className="text-2xl font-black uppercase">{t('home.dropTitle')}</div>
+          <div className="text-center space-y-2 p-6 bg-white border border-[var(--line)] rounded-xl">
+            <div className="text-2xl font-black">{t('home.dropTitle')}</div>
             <div className="text-sm font-bold">{t('home.dropSubtitle')}</div>
           </div>
         </div>

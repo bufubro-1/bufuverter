@@ -236,7 +236,7 @@ export function CsvInspectTools({ tool, initialFile, onClearInitialFile }: ToolC
         <button
           type="button"
           onClick={() => setInput(tool.slug === 'tsv-to-csv' ? SAMPLE_TSV : SAMPLE_CSV)}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--accent-lavender)] text-[#111111] jk-tactile-sm cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer"
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Play className="w-3.5 h-3.5" aria-hidden="true" />
@@ -396,7 +396,7 @@ export function CsvInspectTools({ tool, initialFile, onClearInitialFile }: ToolC
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="jk-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <label htmlFor="m61-input" className="font-mono-jk text-xs font-extrabold uppercase">
+            <label htmlFor="m61-input" className="text-xs font-extrabold">
               {tool.slug === 'tsv-to-csv' ? 'TSV Input' : 'CSV / TSV Input'}
             </label>
             <span className="font-mono-jk text-[11px] text-[var(--ink-muted)]">{formatByteSize(input.length)}</span>
@@ -413,7 +413,7 @@ export function CsvInspectTools({ tool, initialFile, onClearInitialFile }: ToolC
 
         <div className="jk-surface flex flex-col overflow-hidden">
           <div className="px-3 py-2 bg-[var(--bg-subtle)] flex items-center justify-between gap-2" style={{ borderBlockEnd: 'var(--border)' }}>
-            <span className="font-mono-jk text-xs font-extrabold uppercase">
+            <span className="text-xs font-extrabold">
               {tool.slug === 'csv-analyzer' ? 'Column Analysis' : tool.slug === 'csv-validator' ? 'Validation Diagnostics' : 'Output'}
             </span>
             <div className="flex items-center gap-1.5">
@@ -421,7 +421,7 @@ export function CsvInspectTools({ tool, initialFile, onClearInitialFile }: ToolC
                 type="button"
                 onClick={() => void handleCopy()}
                 disabled={!transformed.output}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-45"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -431,7 +431,7 @@ export function CsvInspectTools({ tool, initialFile, onClearInitialFile }: ToolC
                 type="button"
                 onClick={handleDownload}
                 disabled={!transformed.output}
-                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--accent-mint)] text-[#111111] jk-tactile-sm cursor-pointer disabled:opacity-45"
+                className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer disabled:opacity-45"
                 style={{ borderRadius: 'var(--radius-sm)' }}
               >
                 <Download className="w-3.5 h-3.5" />
@@ -445,29 +445,29 @@ export function CsvInspectTools({ tool, initialFile, onClearInitialFile }: ToolC
               analysis ? (
                 <div className="p-3 space-y-3">
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 font-mono-jk text-xs">
-                    <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded"><div className="text-[10px] text-[var(--ink-muted)]">ROWS</div><div className="font-extrabold">{analysis.rowCount}</div></div>
-                    <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded"><div className="text-[10px] text-[var(--ink-muted)]">COLS</div><div className="font-extrabold">{analysis.colCount}</div></div>
-                    <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded"><div className="text-[10px] text-[var(--ink-muted)]">COMPLETE</div><div className="font-extrabold">{analysis.completenessPct.toFixed(1)}%</div></div>
-                    <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--ink)] rounded"><div className="text-[10px] text-[var(--ink-muted)]">DUP ROWS</div><div className="font-extrabold">{analysis.duplicateRowCount}</div></div>
+                    <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded"><div className="text-[10px] text-[var(--ink-muted)]">ROWS</div><div className="font-extrabold">{analysis.rowCount}</div></div>
+                    <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded"><div className="text-[10px] text-[var(--ink-muted)]">COLS</div><div className="font-extrabold">{analysis.colCount}</div></div>
+                    <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded"><div className="text-[10px] text-[var(--ink-muted)]">COMPLETE</div><div className="font-extrabold">{analysis.completenessPct.toFixed(1)}%</div></div>
+                    <div className="p-2 bg-[var(--bg-subtle)] border border-[var(--line)] rounded"><div className="text-[10px] text-[var(--ink-muted)]">DUP ROWS</div><div className="font-extrabold">{analysis.duplicateRowCount}</div></div>
                   </div>
                   <table className="w-full border-collapse font-mono-jk text-xs">
                     <thead>
                       <tr className="bg-[var(--bg-subtle)]">
-                        <th className="p-2 text-start border border-[var(--ink)]">Column</th>
-                        <th className="p-2 text-start border border-[var(--ink)]">Type</th>
-                        <th className="p-2 text-end border border-[var(--ink)]">Nulls</th>
-                        <th className="p-2 text-end border border-[var(--ink)]">Unique</th>
-                        <th className="p-2 text-start border border-[var(--ink)]">Stats / Top</th>
+                        <th className="p-2 text-start border border-[var(--line)]">Column</th>
+                        <th className="p-2 text-start border border-[var(--line)]">Type</th>
+                        <th className="p-2 text-end border border-[var(--line)]">Nulls</th>
+                        <th className="p-2 text-end border border-[var(--line)]">Unique</th>
+                        <th className="p-2 text-start border border-[var(--line)]">Stats / Top</th>
                       </tr>
                     </thead>
                     <tbody>
                       {analysis.columns.map((c) => (
                         <tr key={c.index}>
-                          <td className="p-2 border border-[var(--ink)]/30 font-bold">{c.name}</td>
-                          <td className="p-2 border border-[var(--ink)]/30"><span className="px-1.5 py-0.5 bg-[var(--accent-lime)] text-[#111111] rounded font-bold">{c.inferredType}</span></td>
-                          <td className="p-2 border border-[var(--ink)]/30 text-end">{c.nullCount} ({c.nullPct.toFixed(0)}%)</td>
-                          <td className="p-2 border border-[var(--ink)]/30 text-end">{c.uniqueCount}</td>
-                          <td className="p-2 border border-[var(--ink)]/30">
+                          <td className="p-2 border border-[var(--line)]/30 font-bold">{c.name}</td>
+                          <td className="p-2 border border-[var(--line)]/30"><span className="px-1.5 py-0.5 bg-[var(--accent-lime)] text-[#111111] rounded font-bold">{c.inferredType}</span></td>
+                          <td className="p-2 border border-[var(--line)]/30 text-end">{c.nullCount} ({c.nullPct.toFixed(0)}%)</td>
+                          <td className="p-2 border border-[var(--line)]/30 text-end">{c.uniqueCount}</td>
+                          <td className="p-2 border border-[var(--line)]/30">
                             {c.numericMean !== undefined
                               ? `min ${c.numericMin}, max ${c.numericMax}, μ=${c.numericMean.toFixed(2)}`
                               : c.topValues.slice(0, 2).map((tv) => `${tv.value} (${tv.count})`).join(', ') || '—'}
@@ -484,19 +484,19 @@ export function CsvInspectTools({ tool, initialFile, onClearInitialFile }: ToolC
               validation ? (
                 <div className="p-3 space-y-2 font-mono-jk text-xs">
                   {validation.errors.length === 0 && validation.warnings.length === 0 && (
-                    <div className="p-3 bg-[var(--accent-mint)]/40 border border-[var(--ink)] rounded font-bold">
+                    <div className="p-3 bg-[var(--accent-mint)]/40 border border-[var(--line)] rounded font-bold">
                       No structural or RFC 4180 errors detected.
                     </div>
                   )}
                   {validation.errors.map((err, i) => (
-                    <div key={`e-${i}`} className="p-2.5 bg-[var(--accent-coral)]/30 border border-[var(--ink)] rounded">
-                      <span className="font-extrabold uppercase">Error</span>
+                    <div key={`e-${i}`} className="p-2.5 bg-[var(--accent-coral)]/30 border border-[var(--line)] rounded">
+                      <span className="font-extrabold">Error</span>
                       {err.row ? ` [Row ${err.row}]` : ''}: {err.message}
                     </div>
                   ))}
                   {validation.warnings.map((warn, i) => (
-                    <div key={`w-${i}`} className="p-2.5 bg-[var(--accent-yellow)]/40 border border-[var(--ink)] rounded">
-                      <span className="font-extrabold uppercase">Warning</span>
+                    <div key={`w-${i}`} className="p-2.5 bg-[var(--accent-yellow)]/40 border border-[var(--line)] rounded">
+                      <span className="font-extrabold">Warning</span>
                       {warn.row ? ` [Row ${warn.row}]` : ''}: {warn.message}
                     </div>
                   ))}

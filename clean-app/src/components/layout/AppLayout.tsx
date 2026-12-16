@@ -14,8 +14,6 @@ export interface AppLayoutProps {
   onNavigate: (canonicalPath: string) => void;
   onChangeLocale: (locale: LocaleCode) => void;
   onOpenCommandPalette: () => void;
-  onOpenFilePicker: () => void;
-  onTriggerPaste: () => void;
   children: ReactNode;
 }
 
@@ -28,8 +26,6 @@ export function AppLayout({
   onNavigate,
   onChangeLocale,
   onOpenCommandPalette,
-  onOpenFilePicker,
-  onTriggerPaste,
   children
 }: AppLayoutProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -48,11 +44,7 @@ export function AppLayout({
           viewLabel={viewLabel}
           toolHeaderSlot={toolHeaderSlot}
           toolActionsSlot={toolActionsSlot}
-          onNavigate={onNavigate}
           onChangeLocale={onChangeLocale}
-          onOpenCommandPalette={onOpenCommandPalette}
-          onOpenFilePicker={onOpenFilePicker}
-          onTriggerPaste={onTriggerPaste}
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
         />
 
