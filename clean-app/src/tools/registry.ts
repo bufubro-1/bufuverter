@@ -115,6 +115,7 @@ export function searchTools(query: string, limit = 40): ToolDefinition[] {
     else if (slugLower.startsWith(q) || nameLower.startsWith(q)) score += 60;
     else if (nameLower.includes(q) || slugLower.includes(q)) score += 35;
 
+    if (foldForSearch(meta.aka).includes(q)) score += 35;
     if (tool.category.includes(q)) score += 20;
     if (foldForSearch(meta.shortDesc).includes(q)) score += 10;
     if (keywordsLower.some((k) => k === q)) score += 45;

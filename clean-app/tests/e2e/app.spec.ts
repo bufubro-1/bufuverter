@@ -3,9 +3,10 @@ import { expect, test as base, type Page } from '@playwright/test';
 
 const ORIGIN = 'http://127.0.0.1:4179';
 const ROUTES: string[] = JSON.parse(fs.readFileSync('specs/routes.json', 'utf8'));
-const TOOL_NAMES: Record<string, { name: string }> = JSON.parse(
-  fs.readFileSync('src/i18n/locales/tr.json', 'utf8')
-).tools;
+const TOOL_NAMES: Record<string, { name: string }> = Object.assign(
+  {},
+  ...fs.readdirSync('src/i18n/tools').map((f) => JSON.parse(fs.readFileSync(`src/i18n/tools/${f}`, 'utf8')))
+);
 
 // Every test here also fails on a console error or a request that leaves the site.
 const test = base.extend<{ clean: void }>({

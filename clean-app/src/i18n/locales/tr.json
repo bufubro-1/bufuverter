@@ -28,7 +28,7 @@
   },
   "categories": {
     "images": {
-      "name": "Görsel",
+      "name": "Images",
       "description": "Görselleri dönüştürün, sıkıştırın, boyutlandırın, kırpın ve düzenleyin."
     },
     "pdf": {
@@ -36,27 +36,27 @@
       "description": "PDF birleştirin, bölün, sıkıştırın, dönüştürün, imzalayın ve bilgileri gizleyin."
     },
     "data": {
-      "name": "Veri",
+      "name": "Data",
       "description": "JSON, CSV ve TSV verisini biçimlendirin, doğrulayın, dönüştürün ve çözümleyin."
     },
     "developer": {
-      "name": "Geliştirici",
+      "name": "Developer",
       "description": "Kodlama, kod biçimlendirme, regex, JWT, ağ hesapları ve deneme alanları."
     },
     "text": {
-      "name": "Metin",
+      "name": "Text",
       "description": "Harf biçimi, sözcük sayma, karşılaştırma ve Markdown araçları."
     },
     "files": {
-      "name": "Dosya",
+      "name": "Files",
       "description": "ZIP arşivi, onaltılık görüntüleyici, dosya türü, toplu adlandırma ve karşılaştırma."
     },
     "utilities": {
-      "name": "Yardımcı araçlar",
+      "name": "Utilities",
       "description": "Birim çevirme, matematik ve finans hesapları, zamanlayıcılar, QR kod ve barkod."
     },
     "security": {
-      "name": "Güvenlik",
+      "name": "Security",
       "description": "Dosya şifreleme, anahtar ve parola üretme, TOTP ve EXIF silme."
     }
   },
@@ -96,7 +96,7 @@
       "title": "Gizlilik",
       "subtitle": "Dosyalarınız bu tarayıcıda işlenir. Yükleme, istatistik veya izleyici yoktur.",
       "promiseTitle": "Dosyalarınız bu cihazdan çıkmaz",
-      "promiseBody": "Tek istisna HTTP İstemcisi aracıdır: Gönder'e bastığınızda isteğiniz yazdığınız adrese gider.",
+      "promiseBody": "Tek istisna HTTP Request Client aracıdır: Send'e bastığınızda isteğiniz yazdığınız adrese gider.",
       "storageTitle": "Bu cihazda saklananlar",
       "storagePrefs": "Tema, dil ve kenar çubuğu tercihleri.",
       "storageHistory": "Favoriler ve açtığınız son 50 aracın adı. Dosya içerikleri saklanmaz.",
@@ -110,7 +110,7 @@
       "themeDark": "Koyu",
       "themeSystem": "Sistem",
       "languageTitle": "Dil",
-      "languageHint": "Araçların içindeki bazı düğme ve alanlar yalnızca İngilizcedir.",
+      "languageHint": "Araç adları ve araçların içindeki düğmeler İngilizcedir.",
       "workspaceTitle": "Çalışma alanı",
       "sidebarLabel": "Masaüstünde kenar çubuğunu daralt",
       "dataTitle": "Yerel veriler",
@@ -166,1835 +166,1835 @@
   },
   "tools": {
     "metronome": {
-      "name": "Metronom ve Vuruş Ölçer",
+      "aka": "Metronom ve Vuruş Ölçer",
       "shortDesc": "Ayarlanabilir BPM, vurgulu ölçü ve dokunarak tempo bulma ile düzenli tempo tutun."
     },
     "noise-generator": {
-      "name": "Beyaz, Pembe ve Kahverengi Gürültü",
+      "aka": "Beyaz, Pembe ve Kahverengi Gürültü",
       "shortDesc": "Odaklanma, ses maskeleme veya ölçüm için gürültü üretin ve WAV olarak indirin."
     },
     "tone-generator": {
-      "name": "Ton ve Sinyal Üretici",
+      "aka": "Ton ve Sinyal Üretici",
       "shortDesc": "İstediğiniz frekansta sinüs, kare, testere dişi veya üçgen dalga üretin; WAV olarak indirin."
     },
     "gif-frames": {
-      "name": "GIF Karelerini Ayırma",
+      "aka": "GIF Karelerini Ayırma",
       "shortDesc": "Hareketli GIF'i tek tek PNG karelere ayırın; süreleri görün, hepsini ZIP olarak indirin."
     },
     "webcam-photo": {
-      "name": "Web Kamerasıyla Fotoğraf",
+      "aka": "Web Kamerasıyla Fotoğraf",
       "shortDesc": "Aynalama, filtre ve geri sayımla fotoğraf çekin; PNG veya JPG olarak kaydedin."
     },
     "camel-case": {
-      "name": "camelCase Dönüştürücü",
+      "aka": "camelCase Dönüştürücü",
       "shortDesc": "İfadeleri, snake_case veya PascalCase adları camelCase biçimine çevirin."
     },
     "case-converter": {
-      "name": "Harf Biçimi Dönüştürücü",
+      "aka": "Harf Biçimi Dönüştürücü",
       "shortDesc": "Metni camelCase, snake_case, Başlık Düzeni, BÜYÜK HARF ve diğer biçimler arasında çevirin."
     },
     "constant-case": {
-      "name": "CONSTANT_CASE Dönüştürücü",
+      "aka": "CONSTANT_CASE Dönüştürücü",
       "shortDesc": "Değişken adlarını ve ifadeleri CONSTANT_CASE biçimine çevirin."
     },
     "dot-case": {
-      "name": "dot.case Dönüştürücü",
+      "aka": "dot.case Dönüştürücü",
       "shortDesc": "Sözcükleri ve adları küçük harfli dot.case anahtarlarına çevirin."
     },
     "kebab-case": {
-      "name": "kebab-case Dönüştürücü",
+      "aka": "kebab-case Dönüştürücü",
       "shortDesc": "Başlıkları ve değişken adlarını tireli kebab-case biçimine çevirin."
     },
     "lowercase": {
-      "name": "Küçük Harfe Çevirme",
+      "aka": "Küçük Harfe Çevirme",
       "shortDesc": "Metindeki tüm harfleri tek tıkla küçük harfe çevirin."
     },
     "pascal-case": {
-      "name": "PascalCase Dönüştürücü",
+      "aka": "PascalCase Dönüştürücü",
       "shortDesc": "Sözcükleri, kebab-case veya snake_case adları PascalCase biçimine çevirin."
     },
     "path-case": {
-      "name": "path/case Dönüştürücü",
+      "aka": "path/case Dönüştürücü",
       "shortDesc": "İfadeleri ve adları eğik çizgili path/case bölümlerine çevirin."
     },
     "sentence-case": {
-      "name": "Cümle Düzeni Dönüştürücü",
+      "aka": "Cümle Düzeni Dönüştürücü",
       "shortDesc": "Her cümlenin ilk harfini büyütün, kalanını küçük harfte bırakın."
     },
     "slug-generator": {
-      "name": "URL Slug Oluşturucu",
+      "aka": "URL Slug Oluşturucu",
       "shortDesc": "Başlıklardan temiz URL slug'ları üretin; ayırıcıyı ve uzunluk sınırını seçin."
     },
     "snake-case": {
-      "name": "snake_case Dönüştürücü",
+      "aka": "snake_case Dönüştürücü",
       "shortDesc": "camelCase, boşluk veya tireli adları snake_case biçimine çevirin."
     },
     "title-case": {
-      "name": "Başlık Düzeni Dönüştürücü",
+      "aka": "Başlık Düzeni Dönüştürücü",
       "shortDesc": "Başlıkların sözcüklerini büyük harfle başlatın, küçük bağlaçları küçük bırakın."
     },
     "uppercase": {
-      "name": "Büyük Harfe Çevirme",
+      "aka": "Büyük Harfe Çevirme",
       "shortDesc": "Metindeki veya yüklediğiniz dosyadaki tüm harfleri büyütün."
     },
     "bold-text-generator": {
-      "name": "Kalın Yazı Oluşturucu",
+      "aka": "Kalın Yazı Oluşturucu",
       "shortDesc": "Biyografi ve gönderiler için kopyalanabilir Unicode kalın yazı üretin."
     },
     "bubble-text": {
-      "name": "Balon Yazı Oluşturucu",
+      "aka": "Balon Yazı Oluşturucu",
       "shortDesc": "Harf ve sayıları ⓑⓤⓑⓑⓛⓔ veya 🅑🅤🅑🅑🅛🅔 biçimine çevirin."
     },
     "cursive-text-generator": {
-      "name": "El Yazısı Oluşturucu",
+      "aka": "El Yazısı Oluşturucu",
       "shortDesc": "Düz metni Unicode el yazısı harflerine çevirin."
     },
     "fancy-text-generator": {
-      "name": "Süslü Yazı Oluşturucu",
+      "aka": "Süslü Yazı Oluşturucu",
       "shortDesc": "20 Unicode yazı stilini önizleyin ve kopyalayın."
     },
     "fancy-to-plain-text": {
-      "name": "Süslü Yazıyı Düz Metne Çevirme",
+      "aka": "Süslü Yazıyı Düz Metne Çevirme",
       "shortDesc": "Süslü Unicode yazıyı yeniden düz metne çevirin."
     },
     "italic-text-generator": {
-      "name": "İtalik Yazı Oluşturucu",
+      "aka": "İtalik Yazı Oluşturucu",
       "shortDesc": "Düz metin kabul eden her yerde çalışan Unicode italik yazı üretin."
     },
     "small-caps-text": {
-      "name": "Küçük Büyük Harf Oluşturucu",
+      "aka": "Küçük Büyük Harf Oluşturucu",
       "shortDesc": "Metni Unicode ꜱᴍᴀʟʟ ᴄᴀᴘꜱ biçimine çevirin."
     },
     "strikethrough-text": {
-      "name": "Üstü Çizili Yazı Oluşturucu",
+      "aka": "Üstü Çizili Yazı Oluşturucu",
       "shortDesc": "Düz metin alanları için üstü çizili, eğik çizgili veya dalgalı yazı üretin."
     },
     "upside-down-text": {
-      "name": "Ters Yazı Oluşturucu",
+      "aka": "Ters Yazı Oluşturucu",
       "shortDesc": "Harfleri, sayıları ve işaretleri baş aşağı çevirin."
     },
     "character-counter": {
-      "name": "Karakter Sayacı",
+      "aka": "Karakter Sayacı",
       "shortDesc": "Karakterleri, boşluksuz karakterleri ve UTF-8 baytlarını anında sayın."
     },
     "duplicate-word-finder": {
-      "name": "Tekrarlanan Sözcük Bulucu",
+      "aka": "Tekrarlanan Sözcük Bulucu",
       "shortDesc": "Yinelenen sözcükleri sayı ve yüzdeleriyle listeleyin, CSV olarak indirin."
     },
     "extract-emails": {
-      "name": "E-posta Adreslerini Ayıklama",
+      "aka": "E-posta Adreslerini Ayıklama",
       "shortDesc": "Metindeki e-posta adreslerini bulun, yinelenenleri silin, TXT veya CSV indirin."
     },
     "extract-hashtags": {
-      "name": "Hashtag Ayıklama",
+      "aka": "Hashtag Ayıklama",
       "shortDesc": "Metindeki #etiketleri yinelemeden listeleyin."
     },
     "extract-mentions": {
-      "name": "Bahsetmeleri Ayıklama",
+      "aka": "Bahsetmeleri Ayıklama",
       "shortDesc": "Metindeki @kullanıcı adlarını bulun; e-posta adreslerini atlar."
     },
     "extract-numbers": {
-      "name": "Sayıları Ayıklama",
+      "aka": "Sayıları Ayıklama",
       "shortDesc": "Metindeki sayıları çıkarın; toplam, en küçük, en büyük ve ortalamayı görün."
     },
     "extract-phone-numbers": {
-      "name": "Telefon Numaralarını Ayıklama",
+      "aka": "Telefon Numaralarını Ayıklama",
       "shortDesc": "Karışık metindeki telefon numaralarını bulun ve CSV olarak indirin."
     },
     "extract-urls": {
-      "name": "Bağlantıları Ayıklama",
+      "aka": "Bağlantıları Ayıklama",
       "shortDesc": "Metindeki HTTP, HTTPS ve www bağlantılarını temiz biçimde çıkarın."
     },
     "line-counter": {
-      "name": "Satır Sayacı",
+      "aka": "Satır Sayacı",
       "shortDesc": "Toplam, dolu ve boş satırları sayın; satır sonu türünü görün."
     },
     "paragraph-counter": {
-      "name": "Paragraf Sayacı",
+      "aka": "Paragraf Sayacı",
       "shortDesc": "Paragrafları sayın; paragraf başına ortalama sözcük ve cümleyi görün."
     },
     "reading-time": {
-      "name": "Okuma Süresi Hesaplayıcı",
+      "aka": "Okuma Süresi Hesaplayıcı",
       "shortDesc": "Metnin sessiz okuma ve konuşma süresini tahmin edin."
     },
     "repeated-phrase-finder": {
-      "name": "Tekrarlanan İfade Bulucu",
+      "aka": "Tekrarlanan İfade Bulucu",
       "shortDesc": "2-8 sözcüklük yinelenen ifadeleri sıklıklarıyla bulun."
     },
     "sentence-counter": {
-      "name": "Cümle Sayacı",
+      "aka": "Cümle Sayacı",
       "shortDesc": "Cümleleri sayın; en kısa, en uzun ve ortalama uzunluğu görün."
     },
     "text-analyzer": {
-      "name": "Metin Çözümleyici",
+      "aka": "Metin Çözümleyici",
       "shortDesc": "Okunabilirlik, sözcük çeşitliliği ve sıklık tablolarıyla metni inceleyin."
     },
     "whitespace-visualizer": {
-      "name": "Görünmez Karakterleri Gösterme",
+      "aka": "Görünmez Karakterleri Gösterme",
       "shortDesc": "Gizli boşluk, sekme, satır sonu ve sıfır genişlikli karakterleri görünür yapın."
     },
     "word-counter": {
-      "name": "Sözcük Sayacı",
+      "aka": "Sözcük Sayacı",
       "shortDesc": "Sözcükleri, farklı sözcükleri ve ortalama sözcük uzunluğunu sayın."
     },
     "find-replace": {
-      "name": "Bul ve Değiştir",
+      "aka": "Bul ve Değiştir",
       "shortDesc": "Çok satırlı metinde düz metin veya regex ile bulup değiştirin."
     },
     "line-numbers": {
-      "name": "Satır Numarası Ekleme",
+      "aka": "Satır Numarası Ekleme",
       "shortDesc": "Satırların başına numara ekleyin; başlangıcı ve ayırıcıyı seçin."
     },
     "lorem-ipsum": {
-      "name": "Lorem Ipsum Oluşturucu",
+      "aka": "Lorem Ipsum Oluşturucu",
       "shortDesc": "Yer tutucu paragraf, cümle veya sözcük üretin."
     },
     "remove-duplicate-lines": {
-      "name": "Yinelenen Satırları Silme",
+      "aka": "Yinelenen Satırları Silme",
       "shortDesc": "Tekrarlanan satırları sırayı bozmadan silin."
     },
     "remove-empty-lines": {
-      "name": "Boş Satırları Silme",
+      "aka": "Boş Satırları Silme",
       "shortDesc": "Boş ve yalnızca boşluk içeren satırları silin."
     },
     "remove-extra-spaces": {
-      "name": "Fazla Boşlukları Silme",
+      "aka": "Fazla Boşlukları Silme",
       "shortDesc": "Yinelenen boşluk ve sekmeleri teke indirin, satır kenarlarını temizleyin."
     },
     "reverse-lines": {
-      "name": "Satırları Ters Çevirme",
+      "aka": "Satırları Ters Çevirme",
       "shortDesc": "Metnin satır sırasını sondan başa çevirin."
     },
     "shuffle-lines": {
-      "name": "Satırları Karıştırma",
+      "aka": "Satırları Karıştırma",
       "shortDesc": "Satırları rastgele sıraya dizin."
     },
     "smart-quotes": {
-      "name": "Akıllı Tırnak Dönüştürücü",
+      "aka": "Akıllı Tırnak Dönüştürücü",
       "shortDesc": "Düz tırnaklarla tipografik tırnak ve çizgileri birbirine çevirin."
     },
     "sort-lines": {
-      "name": "Satırları Sıralama",
+      "aka": "Satırları Sıralama",
       "shortDesc": "Satırları alfabetik, doğal, sayısal veya uzunluğa göre sıralayın."
     },
     "strip-html-tags": {
-      "name": "HTML Etiketlerini Silme",
+      "aka": "HTML Etiketlerini Silme",
       "shortDesc": "HTML'den yalnızca düz metni çıkarın; betik ve stiller silinir."
     },
     "text-cleaner": {
-      "name": "Metin Temizleyici",
+      "aka": "Metin Temizleyici",
       "shortDesc": "Satır sonlarını düzeltin, görünmez karakterleri ve dağınık boşlukları temizleyin."
     },
     "text-diff": {
-      "name": "Metin Karşılaştırma",
+      "aka": "Metin Karşılaştırma",
       "shortDesc": "İki metni satır, sözcük veya karakter düzeyinde yan yana karşılaştırın."
     },
     "trim-whitespace": {
-      "name": "Kenar Boşluklarını Kırpma",
+      "aka": "Kenar Boşluklarını Kırpma",
       "shortDesc": "Her satırın başındaki ve sonundaki boşlukları silin."
     },
     "html-to-markdown": {
-      "name": "HTML'den Markdown'a",
+      "aka": "HTML'den Markdown'a",
       "shortDesc": "HTML'yi temiz Markdown'a çevirin."
     },
     "markdown-diff": {
-      "name": "Markdown Karşılaştırma",
+      "aka": "Markdown Karşılaştırma",
       "shortDesc": "İki Markdown belgesini kaynak farkı ve önizlemeyle karşılaştırın."
     },
     "markdown-editor": {
-      "name": "Markdown Düzenleyici",
+      "aka": "Markdown Düzenleyici",
       "shortDesc": "Canlı önizleme ve KaTeX matematik desteğiyle Markdown yazın."
     },
     "markdown-formatter": {
-      "name": "Markdown Biçimlendirici",
+      "aka": "Markdown Biçimlendirici",
       "shortDesc": "Başlık aralıklarını, liste işaretlerini ve kod bloklarını düzenleyin."
     },
     "markdown-link-extractor": {
-      "name": "Markdown Bağlantılarını Ayıklama",
+      "aka": "Markdown Bağlantılarını Ayıklama",
       "shortDesc": "Markdown içindeki bağlantı, görsel ve başvuru adreslerini çıkarın."
     },
     "markdown-preview": {
-      "name": "Markdown Önizleme",
+      "aka": "Markdown Önizleme",
       "shortDesc": "Markdown ve KaTeX denklemlerini güvenle önizleyin."
     },
     "markdown-to-html": {
-      "name": "Markdown'dan HTML'ye",
+      "aka": "Markdown'dan HTML'ye",
       "shortDesc": "Markdown'ı temiz ve güvenli HTML'ye çevirin."
     },
     "markdown-toc": {
-      "name": "Markdown İçindekiler Oluşturucu",
+      "aka": "Markdown İçindekiler Oluşturucu",
       "shortDesc": "Başlıklardan iç içe bağlantılı içindekiler tablosu üretin."
     },
     "ascii-converter": {
-      "name": "ASCII Dönüştürücü",
+      "aka": "ASCII Dönüştürücü",
       "shortDesc": "Metni ondalık, onaltılık, sekizlik veya ikilik ASCII kodlarına çevirin ve geri alın."
     },
     "ascii-table": {
-      "name": "ASCII Tablosu",
+      "aka": "ASCII Tablosu",
       "shortDesc": "0-127 ASCII karakterlerini tüm sayı tabanlarıyla arayın ve inceleyin."
     },
     "base32-encoder": {
-      "name": "Base32 Kodlama ve Çözme",
+      "aka": "Base32 Kodlama ve Çözme",
       "shortDesc": "UTF-8 metni RFC 4648 Base32 ile kodlayın veya çözün."
     },
     "base64": {
-      "name": "Base64 Kodlama",
+      "aka": "Base64 Kodlama",
       "shortDesc": "Metni veya dosyayı standart ya da URL güvenli Base64'e çevirin."
     },
     "base64-decode": {
-      "name": "Base64 Çözme",
+      "aka": "Base64 Çözme",
       "shortDesc": "Base64 dizgilerini yeniden okunur metne çevirin."
     },
     "binary-converter": {
-      "name": "İkilik Dönüştürücü",
+      "aka": "İkilik Dönüştürücü",
       "shortDesc": "Metni 8 bitlik ikilik baytlara çevirin ve geri alın."
     },
     "code-point-converter": {
-      "name": "Kod Noktası Dönüştürücü",
+      "aka": "Kod Noktası Dönüştürücü",
       "shortDesc": "Metni Unicode kod noktalarına çevirin ve geri alın."
     },
     "hex-decoder": {
-      "name": "Onaltılık Çözme",
+      "aka": "Onaltılık Çözme",
       "shortDesc": "Onaltılık bayt dizilerini UTF-8 metne çevirin."
     },
     "hex-encoder": {
-      "name": "Onaltılık Kodlama",
+      "aka": "Onaltılık Kodlama",
       "shortDesc": "Metni onaltılık baytlara çevirin; ayırıcı, önek ve harf biçimini seçin."
     },
     "html-decode": {
-      "name": "HTML Varlıklarını Çözme",
+      "aka": "HTML Varlıklarını Çözme",
       "shortDesc": "HTML karakter varlıklarını yeniden düz metne çevirin."
     },
     "html-entities": {
-      "name": "HTML Varlıklarına Kodlama",
+      "aka": "HTML Varlıklarına Kodlama",
       "shortDesc": "Özel karakterleri adlı veya sayısal HTML varlıklarına çevirin."
     },
     "morse-code": {
-      "name": "Mors Alfabesi Çevirici",
+      "aka": "Mors Alfabesi Çevirici",
       "shortDesc": "Metni Mors koduna ve Mors kodunu metne çevirin; sesli dinleyin."
     },
     "octal-converter": {
-      "name": "Sekizlik Dönüştürücü",
+      "aka": "Sekizlik Dönüştürücü",
       "shortDesc": "Metni sekizlik baytlara çevirin ve geri alın."
     },
     "rot13": {
-      "name": "ROT13 / ROT47 Şifresi",
+      "aka": "ROT13 / ROT47 Şifresi",
       "shortDesc": "Metne ROT13 veya ROT47 dönüşümü uygulayın."
     },
     "unicode-converter": {
-      "name": "Unicode Kaçış Dönüştürücü",
+      "aka": "Unicode Kaçış Dönüştürücü",
       "shortDesc": "Metni \\uXXXX, \\u{XXXXX} veya CSS kaçış dizilerine çevirin ve geri alın."
     },
     "unicode-inspector": {
-      "name": "Unicode İnceleyici",
+      "aka": "Unicode İnceleyici",
       "shortDesc": "Her karakterin kod noktasını, baytlarını ve bloğunu inceleyin."
     },
     "url-decoder": {
-      "name": "URL Çözme",
+      "aka": "URL Çözme",
       "shortDesc": "Yüzde kodlu URL'leri okunur metne çevirin."
     },
     "url-encoder": {
-      "name": "URL Kodlama",
+      "aka": "URL Kodlama",
       "shortDesc": "Sorgu parametrelerini veya tam URL'leri güvenle kodlayın."
     },
     "css-formatter": {
-      "name": "CSS Biçimlendirici",
+      "aka": "CSS Biçimlendirici",
       "shortDesc": "Sıkıştırılmış veya dağınık CSS'yi düzgün girintiyle biçimlendirin."
     },
     "css-minifier": {
-      "name": "CSS Küçültücü",
+      "aka": "CSS Küçültücü",
       "shortDesc": "Yorumları ve gereksiz boşlukları silerek CSS'yi küçültün."
     },
     "csv-to-sql": {
-      "name": "CSV'den SQL'e",
+      "aka": "CSV'den SQL'e",
       "shortDesc": "CSV veya TSV'den SQL INSERT ve isteğe bağlı CREATE TABLE üretin."
     },
     "html-formatter": {
-      "name": "HTML Biçimlendirici",
+      "aka": "HTML Biçimlendirici",
       "shortDesc": "HTML'yi doğru girintiyle biçimlendirin; pre ve script blokları korunur."
     },
     "html-minifier": {
-      "name": "HTML Küçültücü",
+      "aka": "HTML Küçültücü",
       "shortDesc": "Yorumları ve fazla boşlukları silerek HTML'yi küçültün."
     },
     "json-escape": {
-      "name": "JSON Kaçış Ekleme",
+      "aka": "JSON Kaçış Ekleme",
       "shortDesc": "Metni JSON içinde güvenle kullanılacak dizgiye çevirin."
     },
     "json-flatten": {
-      "name": "JSON Düzleştirme",
+      "aka": "JSON Düzleştirme",
       "shortDesc": "İç içe JSON'u tek düzeyli anahtar yollarına çevirin."
     },
     "json-minifier": {
-      "name": "JSON Küçültücü",
+      "aka": "JSON Küçültücü",
       "shortDesc": "Boşlukları silip sözdizimini doğrulayarak JSON'u küçültün."
     },
     "json-path": {
-      "name": "JSONPath Sınayıcı",
+      "aka": "JSONPath Sınayıcı",
       "shortDesc": "JSON belgelerini JSONPath seçicileri ve filtreleriyle sorgulayın."
     },
     "json-sort-keys": {
-      "name": "JSON Anahtarlarını Sıralama",
+      "aka": "JSON Anahtarlarını Sıralama",
       "shortDesc": "JSON anahtarlarını tüm düzeylerde alfabetik sıralayın."
     },
     "json-to-sql": {
-      "name": "JSON'dan SQL'e",
+      "aka": "JSON'dan SQL'e",
       "shortDesc": "JSON nesnelerinden SQL INSERT ve tablo şeması üretin."
     },
     "json-to-typescript": {
-      "name": "JSON'dan TypeScript'e",
+      "aka": "JSON'dan TypeScript'e",
       "shortDesc": "Örnek JSON'dan TypeScript arayüzleri çıkarın."
     },
     "json-unescape": {
-      "name": "JSON Kaçışlarını Çözme",
+      "aka": "JSON Kaçışlarını Çözme",
       "shortDesc": "Kaçışlı JSON dizgilerini okunur metne çevirin."
     },
     "json-unflatten": {
-      "name": "JSON'u İç İçe Yapma",
+      "aka": "JSON'u İç İçe Yapma",
       "shortDesc": "Düz anahtar yollarından iç içe JSON oluşturun."
     },
     "sql-formatter": {
-      "name": "SQL Biçimlendirici",
+      "aka": "SQL Biçimlendirici",
       "shortDesc": "PostgreSQL, MySQL, SQLite, BigQuery ve T-SQL sorgularını biçimlendirin."
     },
     "sql-in-clause": {
-      "name": "SQL IN Koşulu Oluşturucu",
+      "aka": "SQL IN Koşulu Oluşturucu",
       "shortDesc": "Kimlik veya metin listesinden SQL IN / NOT IN koşulu üretin."
     },
     "sql-insert-generator": {
-      "name": "SQL INSERT Oluşturucu",
+      "aka": "SQL INSERT Oluşturucu",
       "shortDesc": "CSV, TSV veya JSON kayıtlarından toplu INSERT komutları üretin."
     },
     "sql-minifier": {
-      "name": "SQL Küçültücü",
+      "aka": "SQL Küçültücü",
       "shortDesc": "Metin değerlerini bozmadan yorumları ve boşlukları silin."
     },
     "xml-formatter": {
-      "name": "XML Biçimlendirici",
+      "aka": "XML Biçimlendirici",
       "shortDesc": "XML'i öznitelik, yorum ve CDATA'yı koruyarak girintileyin."
     },
     "xml-validator": {
-      "name": "XML Doğrulayıcı",
+      "aka": "XML Doğrulayıcı",
       "shortDesc": "XML'in geçerliliğini satır ve sütun bilgisiyle denetleyin."
     },
     "yaml-formatter": {
-      "name": "YAML Biçimlendirici",
+      "aka": "YAML Biçimlendirici",
       "shortDesc": "YAML dosyalarını tutarlı girinti ve anahtar sırasıyla düzenleyin."
     },
     "yaml-json": {
-      "name": "YAML / JSON Dönüştürücü",
+      "aka": "YAML / JSON Dönüştürücü",
       "shortDesc": "YAML ile JSON arasında çeviri yapın; girdi biçimi kendiliğinden algılanır."
     },
     "axios-generator": {
-      "name": "Axios İsteği Oluşturucu",
+      "aka": "Axios İsteği Oluşturucu",
       "shortDesc": "Başlık, parametre ve gövdeyle Axios istek kodu üretin."
     },
     "cidr-splitter": {
-      "name": "CIDR Alt Ağ Bölücü",
+      "aka": "CIDR Alt Ağ Bölücü",
       "shortDesc": "IPv4 veya IPv6 bloklarını eşit alt ağlara bölün."
     },
     "curl-converter": {
-      "name": "cURL Dönüştürücü",
+      "aka": "cURL Dönüştürücü",
       "shortDesc": "cURL komutlarını Fetch, Axios ve HTTPie koduna çevirin."
     },
     "curl-generator": {
-      "name": "cURL Komutu Oluşturucu",
+      "aka": "cURL Komutu Oluşturucu",
       "shortDesc": "Yöntem, başlık ve gövdeden çalışmaya hazır cURL komutu üretin."
     },
     "fetch-generator": {
-      "name": "Fetch API Kodu Oluşturucu",
+      "aka": "Fetch API Kodu Oluşturucu",
       "shortDesc": "Başlık ve JSON işleme içeren fetch() kodu üretin."
     },
     "github-url-parser": {
-      "name": "GitHub URL Ayrıştırıcı",
+      "aka": "GitHub URL Ayrıştırıcı",
       "shortDesc": "GitHub bağlantısından sahip, depo, dal, yol ve klonlama komutunu çıkarın."
     },
     "http-client": {
-      "name": "HTTP İstemcisi",
+      "aka": "HTTP İstemcisi",
       "shortDesc": "Tarayıcıdan HTTP isteği hazırlayıp gönderin. İstek, yazdığınız adrese gider."
     },
     "http-headers-reference": {
-      "name": "HTTP Başlıkları Başvurusu",
+      "aka": "HTTP Başlıkları Başvurusu",
       "shortDesc": "CORS, önbellek, güvenlik ve yetkilendirme başlıklarını arayın."
     },
     "http-status": {
-      "name": "HTTP Durum Kodları",
+      "aka": "HTTP Durum Kodları",
       "shortDesc": "1xx-5xx durum kodlarını açıklamalarıyla arayın."
     },
     "httpie-generator": {
-      "name": "HTTPie Komutu Oluşturucu",
+      "aka": "HTTPie Komutu Oluşturucu",
       "shortDesc": "JSON alanları, başlık ve yetkiyle HTTPie komutları üretin."
     },
     "ip-converter": {
-      "name": "IP Adresi Dönüştürücü",
+      "aka": "IP Adresi Dönüştürücü",
       "shortDesc": "IPv4 ve IPv6 adreslerini tamsayı, onaltılık, ikilik ve PTR biçimlerine çevirin."
     },
     "ip-range-to-cidr": {
-      "name": "IP Aralığından CIDR'ye",
+      "aka": "IP Aralığından CIDR'ye",
       "shortDesc": "IP aralığını en az sayıda CIDR bloğuna çevirin."
     },
     "ipv6-calculator": {
-      "name": "IPv6 Alt Ağ Hesaplayıcı",
+      "aka": "IPv6 Alt Ağ Hesaplayıcı",
       "shortDesc": "IPv6 bloklarını kısaltın, genişletin ve alt ağlara ayırın."
     },
     "mime-lookup": {
-      "name": "MIME Türü Arama",
+      "aka": "MIME Türü Arama",
       "shortDesc": "MIME türlerini ve dosya uzantılarını çevrimdışı arayın."
     },
     "query-string-builder": {
-      "name": "Sorgu Dizgisi Oluşturucu",
+      "aka": "Sorgu Dizgisi Oluşturucu",
       "shortDesc": "Anahtar-değer çiftlerinden URL kodlu sorgu dizgisi kurun."
     },
     "query-string-parser": {
-      "name": "Sorgu Dizgisi Ayrıştırıcı",
+      "aka": "Sorgu Dizgisi Ayrıştırıcı",
       "shortDesc": "URL sorgu dizgisini tabloya ve JSON'a çevirin."
     },
     "subnet-calculator": {
-      "name": "IPv4 Alt Ağ Hesaplayıcı",
+      "aka": "IPv4 Alt Ağ Hesaplayıcı",
       "shortDesc": "CIDR veya maskeden ağ, yayın adresi ve kullanılabilir aralığı hesaplayın."
     },
     "url-cleaner": {
-      "name": "URL İzleme Temizleyici",
+      "aka": "URL İzleme Temizleyici",
       "shortDesc": "Bağlantılardan UTM, fbclid, gclid ve diğer izleme parametrelerini silin."
     },
     "url-parser": {
-      "name": "URL Ayrıştırıcı",
+      "aka": "URL Ayrıştırıcı",
       "shortDesc": "URL'yi şema, sunucu, yol, parametre ve parçaya ayırın."
     },
     "utm-builder": {
-      "name": "UTM Bağlantısı Oluşturucu",
+      "aka": "UTM Bağlantısı Oluşturucu",
       "shortDesc": "utm_source, utm_medium ve diğer etiketlerle kampanya bağlantısı kurun."
     },
     "utm-cleaner": {
-      "name": "UTM Parametre Temizleyici",
+      "aka": "UTM Parametre Temizleyici",
       "shortDesc": "Bağlantılardan yalnızca utm_* etiketlerini silin."
     },
     "chmod-calculator": {
-      "name": "Chmod Hesaplayıcı",
+      "aka": "Chmod Hesaplayıcı",
       "shortDesc": "Unix dosya izinlerini sekizlik, simgesel ve onay kutulu biçimde çevirin."
     },
     "conventional-commit": {
-      "name": "Conventional Commit Oluşturucu",
+      "aka": "Conventional Commit Oluşturucu",
       "shortDesc": "Conventional Commits 1.0.0'a uygun commit iletileri yazın ve denetleyin."
     },
     "cron-helper": {
-      "name": "Cron İfadesi Yardımcısı",
+      "aka": "Cron İfadesi Yardımcısı",
       "shortDesc": "5 alanlı cron ifadelerini açıklayın ve sonraki çalışma zamanlarını görün."
     },
     "diff-checker": {
-      "name": "Fark Denetleyici",
+      "aka": "Fark Denetleyici",
       "shortDesc": "İki metni veya kodu yan yana, satır içi ya da yama olarak karşılaştırın."
     },
     "git-branch-name": {
-      "name": "Git Dal Adı Oluşturucu",
+      "aka": "Git Dal Adı Oluşturucu",
       "shortDesc": "İş numarası ve başlıktan geçerli Git dal adı üretin."
     },
     "git-commands": {
-      "name": "Git Komutları Başvurusu",
+      "aka": "Git Komutları Başvurusu",
       "shortDesc": "Sık kullanılan Git işlemlerini arayın ve komutları uyarlayın."
     },
     "gitignore-generator": {
-      "name": ".gitignore Oluşturucu",
+      "aka": ".gitignore Oluşturucu",
       "shortDesc": "Dil, çatı, IDE ve işletim sistemi şablonlarını birleştirin."
     },
     "hash-generator": {
-      "name": "Özet (Hash) ve HMAC Oluşturucu",
+      "aka": "Özet (Hash) ve HMAC Oluşturucu",
       "shortDesc": "Metin veya dosyanın MD5, SHA-1, SHA-2 ve HMAC özetini hesaplayın."
     },
     "jwt-decoder": {
-      "name": "JWT Çözücü",
+      "aka": "JWT Çözücü",
       "shortDesc": "JWT başlığını, taleplerini ve süresini inceleyin; HS imzalarını doğrulayın."
     },
     "jwt-generator": {
-      "name": "JWT Oluşturucu",
+      "aka": "JWT Oluşturucu",
       "shortDesc": "Kendi taleplerinizle HS256, HS384 veya HS512 imzalı JWT üretin."
     },
     "nanoid-generator": {
-      "name": "NanoID Oluşturucu",
+      "aka": "NanoID Oluşturucu",
       "shortDesc": "Özel uzunluk ve alfabeyle güvenli NanoID üretin."
     },
     "regex-escape": {
-      "name": "Regex Kaçış Ekleme ve Çözme",
+      "aka": "Regex Kaçış Ekleme ve Çözme",
       "shortDesc": "Metni regex içinde güvenle kullanılacak biçime çevirin veya geri alın."
     },
     "regex-library": {
-      "name": "Regex Kalıp Kitaplığı",
+      "aka": "Regex Kalıp Kitaplığı",
       "shortDesc": "E-posta, URL, IPv4, UUID ve SemVer için denenmiş kalıplara göz atın."
     },
     "regex-match-extractor": {
-      "name": "Regex Eşleşmelerini Ayıklama",
+      "aka": "Regex Eşleşmelerini Ayıklama",
       "shortDesc": "Eşleşmeleri veya grupları liste, JSON ya da CSV olarak çıkarın."
     },
     "regex-splitter": {
-      "name": "Regex ile Bölme",
+      "aka": "Regex ile Bölme",
       "shortDesc": "Metni düzenli ifadeyle bölün; JSON veya CSV olarak indirin."
     },
     "regex-tester": {
-      "name": "Regex Sınayıcı",
+      "aka": "Regex Sınayıcı",
       "shortDesc": "Düzenli ifadeleri canlı vurgulama, gruplar ve değiştirme önizlemesiyle deneyin."
     },
     "semver-calculator": {
-      "name": "SemVer Aralık Hesaplayıcı",
+      "aka": "SemVer Aralık Hesaplayıcı",
       "shortDesc": "Sürüm yükseltin ve aralıkları sürüm listeleriyle sınayın."
     },
     "semver-parser": {
-      "name": "SemVer Ayrıştırma ve Karşılaştırma",
+      "aka": "SemVer Ayrıştırma ve Karşılaştırma",
       "shortDesc": "SemVer 2.0.0 sürümlerini parçalarına ayırın ve karşılaştırın."
     },
     "timestamp-converter": {
-      "name": "Zaman Damgası Dönüştürücü",
+      "aka": "Zaman Damgası Dönüştürücü",
       "shortDesc": "Unix zamanı, ISO 8601, RFC 2822 ve saat dilimleri arasında çevirin."
     },
     "uuid-generator": {
-      "name": "UUID Oluşturucu ve İnceleyici",
+      "aka": "UUID Oluşturucu ve İnceleyici",
       "shortDesc": "Toplu v4 ve v7 UUID üretin veya var olan UUID'yi inceleyin."
     },
     "browser-info": {
-      "name": "Tarayıcı Bilgisi",
+      "aka": "Tarayıcı Bilgisi",
       "shortDesc": "Tarayıcı motorunu, ekran ölçülerini ve desteklenen Web API'lerini görün."
     },
     "code-to-image": {
-      "name": "Koddan Görsele",
+      "aka": "Koddan Görsele",
       "shortDesc": "Renklendirilmiş kod parçasını tema ve pencere çerçevesiyle PNG yapın."
     },
     "css-playground": {
-      "name": "CSS Deneme Alanı",
+      "aka": "CSS Deneme Alanı",
       "shortDesc": "CSS ve HTML'yi yalıtılmış canlı önizlemede deneyin."
     },
     "html-playground": {
-      "name": "HTML Deneme Alanı",
+      "aka": "HTML Deneme Alanı",
       "shortDesc": "HTML, CSS ve JavaScript'i ağdan yalıtılmış alanda yazıp önizleyin."
     },
     "javascript-playground": {
-      "name": "JavaScript Deneme Alanı",
+      "aka": "JavaScript Deneme Alanı",
       "shortDesc": "JavaScript kodunu yalıtılmış alanda çalıştırın, konsol çıktısını görün."
     },
     "keyboard-tester": {
-      "name": "Klavye Sınayıcı",
+      "aka": "Klavye Sınayıcı",
       "shortDesc": "Tuşları deneyin ve tuş olaylarını canlı izleyin."
     },
     "mock-csv": {
-      "name": "Örnek CSV Oluşturucu",
+      "aka": "Örnek CSV Oluşturucu",
       "shortDesc": "Seçtiğiniz sütunlarla gerçekçi örnek CSV verisi üretin."
     },
     "mock-data-generator": {
-      "name": "Örnek Veri Oluşturucu",
+      "aka": "Örnek Veri Oluşturucu",
       "shortDesc": "Ad, e-posta, UUID ve fiyat alanlarıyla JSON, CSV veya SQL verisi üretin."
     },
     "mock-json": {
-      "name": "Örnek JSON Oluşturucu",
+      "aka": "Örnek JSON Oluşturucu",
       "shortDesc": "Örnek JSON dizileri veya API yanıtları üretin."
     },
     "user-agent": {
-      "name": "User-Agent Ayrıştırıcı",
+      "aka": "User-Agent Ayrıştırıcı",
       "shortDesc": "User-Agent metninden tarayıcı, motor, işletim sistemi ve aygıtı bulun."
     },
     "area-converter": {
-      "name": "Alan Dönüştürücü",
+      "aka": "Alan Dönüştürücü",
       "shortDesc": "Metrekare, fit kare, akre, hektar ve kilometrekareyi çevirin."
     },
     "bytes-converter": {
-      "name": "Bayt ve Depolama Dönüştürücü",
+      "aka": "Bayt ve Depolama Dönüştürücü",
       "shortDesc": "Bit ve baytı hem KB/MB/GB hem KiB/MiB/GiB birimlerine çevirin."
     },
     "dpi-calculator": {
-      "name": "DPI ve PPI Hesaplayıcı",
+      "aka": "DPI ve PPI Hesaplayıcı",
       "shortDesc": "Ekran PPI değerini, megapikseli ve baskı ölçüsünü hesaplayın."
     },
     "length-converter": {
-      "name": "Uzunluk Dönüştürücü",
+      "aka": "Uzunluk Dönüştürücü",
       "shortDesc": "Metrik, emperyal, denizcilik ve astronomi uzunluk birimlerini çevirin."
     },
     "number-base-converter": {
-      "name": "Sayı Tabanı Dönüştürücü",
+      "aka": "Sayı Tabanı Dönüştürücü",
       "shortDesc": "Sayıları 2 ile 36 arasındaki tabanlara çevirin."
     },
     "resolution-calculator": {
-      "name": "Çözünürlük Hesaplayıcı",
+      "aka": "Çözünürlük Hesaplayıcı",
       "shortDesc": "Piksel ölçülerinden megapiksel, en-boy oranı ve baskı boyutunu bulun."
     },
     "speed-converter": {
-      "name": "Hız Dönüştürücü",
+      "aka": "Hız Dönüştürücü",
       "shortDesc": "m/s, km/sa, mil/sa, knot ve Mach arasında çevirin."
     },
     "temperature-converter": {
-      "name": "Sıcaklık Dönüştürücü",
+      "aka": "Sıcaklık Dönüştürücü",
       "shortDesc": "Celsius, Fahrenheit, Kelvin, Rankine ve Réaumur arasında çevirin."
     },
     "unit-converter": {
-      "name": "Birim Dönüştürücü",
+      "aka": "Birim Dönüştürücü",
       "shortDesc": "Uzunluk, ağırlık, sıcaklık, alan, hacim, hız ve bayt birimlerini tek yerde çevirin."
     },
     "volume-converter": {
-      "name": "Hacim Dönüştürücü",
+      "aka": "Hacim Dönüştürücü",
       "shortDesc": "Litre, mililitre, metreküp, galon, bardak ve ons arasında çevirin."
     },
     "weight-converter": {
-      "name": "Ağırlık Dönüştürücü",
+      "aka": "Ağırlık Dönüştürücü",
       "shortDesc": "Kilogram, gram, libre, ons, karat ve ton arasında çevirin."
     },
     "aspect-ratio": {
-      "name": "En-Boy Oranı Hesaplayıcı",
+      "aka": "En-Boy Oranı Hesaplayıcı",
       "shortDesc": "Oranı sadeleştirin ve oranı koruyarak yeni ölçüyü bulun."
     },
     "average-calculator": {
-      "name": "Ortalama Hesaplayıcı",
+      "aka": "Ortalama Hesaplayıcı",
       "shortDesc": "Listenin ortalama, ortanca, tepe değer ve standart sapmasını hesaplayın."
     },
     "bmi-calculator": {
-      "name": "Vücut Kitle İndeksi Hesaplayıcı",
+      "aka": "Vücut Kitle İndeksi Hesaplayıcı",
       "shortDesc": "VKİ değerini, DSÖ sınıfını ve sağlıklı kilo aralığını hesaplayın."
     },
     "calorie-calculator": {
-      "name": "Kalori Hesaplayıcı",
+      "aka": "Kalori Hesaplayıcı",
       "shortDesc": "Mifflin-St Jeor ile bazal metabolizma ve günlük kalori gereksinimini tahmin edin."
     },
     "exponent-calculator": {
-      "name": "Üs Hesaplayıcı",
+      "aka": "Üs Hesaplayıcı",
       "shortDesc": "Sayıların pozitif, negatif veya kesirli kuvvetlerini hesaplayın."
     },
     "factorial-calculator": {
-      "name": "Faktöriyel Hesaplayıcı",
+      "aka": "Faktöriyel Hesaplayıcı",
       "shortDesc": "0! ile 1000! arasını tam duyarlıkla hesaplayın."
     },
     "fraction-calculator": {
-      "name": "Kesir Hesaplayıcı",
+      "aka": "Kesir Hesaplayıcı",
       "shortDesc": "Kesir ve tam sayılı kesirlerle dört işlemi adım adım yapın."
     },
     "gcd-lcm": {
-      "name": "EBOB ve EKOK Hesaplayıcı",
+      "aka": "EBOB ve EKOK Hesaplayıcı",
       "shortDesc": "Birden çok tam sayının EBOB ve EKOK değerini adımlarıyla bulun."
     },
     "logarithm-calculator": {
-      "name": "Logaritma Hesaplayıcı",
+      "aka": "Logaritma Hesaplayıcı",
       "shortDesc": "İstediğiniz tabanda logaritma, ln, log10, log2 ve ters logaritma hesaplayın."
     },
     "modulo-calculator": {
-      "name": "Mod Hesaplayıcı",
+      "aka": "Mod Hesaplayıcı",
       "shortDesc": "Kalanı, Öklid modunu, bölümü ve modüler tersi hesaplayın."
     },
     "number-to-words": {
-      "name": "Sayıyı Yazıya Çevirme",
+      "aka": "Sayıyı Yazıya Çevirme",
       "shortDesc": "Sayıları İngilizce okunuşlarına çevirin."
     },
     "pace-calculator": {
-      "name": "Koşu Temposu Hesaplayıcı",
+      "aka": "Koşu Temposu Hesaplayıcı",
       "shortDesc": "Koşu temposunu, süreyi veya mesafeyi hesaplayın; yarış tahminlerini görün."
     },
     "percentage-calculator": {
-      "name": "Yüzde Hesaplayıcı",
+      "aka": "Yüzde Hesaplayıcı",
       "shortDesc": "Bir sayının yüzdesini, oranını veya bütününü hesaplayın."
     },
     "percentage-change": {
-      "name": "Yüzde Değişim Hesaplayıcı",
+      "aka": "Yüzde Değişim Hesaplayıcı",
       "shortDesc": "İki değer arasındaki yüzde artış veya azalışı hesaplayın."
     },
     "prime-checker": {
-      "name": "Asal Sayı Denetleyici",
+      "aka": "Asal Sayı Denetleyici",
       "shortDesc": "Sayının asal olup olmadığını, çarpanlarını ve komşu asalları bulun."
     },
     "proportion-calculator": {
-      "name": "Orantı Çözücü",
+      "aka": "Orantı Çözücü",
       "shortDesc": "A/B = C/D orantısında eksik değeri adım adım bulun."
     },
     "quadratic-solver": {
-      "name": "İkinci Derece Denklem Çözücü",
+      "aka": "İkinci Derece Denklem Çözücü",
       "shortDesc": "ax² + bx + c = 0 denkleminin köklerini ve tepe noktasını bulun."
     },
     "ratio-calculator": {
-      "name": "Oran Hesaplayıcı",
+      "aka": "Oran Hesaplayıcı",
       "shortDesc": "Oranları sadeleştirin, eş oranlar üretin ve toplamı orana göre paylaştırın."
     },
     "roman-numerals": {
-      "name": "Roma Rakamı Dönüştürücü",
+      "aka": "Roma Rakamı Dönüştürücü",
       "shortDesc": "Sayılarla Roma rakamlarını birbirine çevirin."
     },
     "scientific-calculator": {
-      "name": "Bilimsel Hesap Makinesi",
+      "aka": "Bilimsel Hesap Makinesi",
       "shortDesc": "Trigonometri, logaritma, üs ve sabitlerle ifadeleri hesaplayın."
     },
     "scientific-calculator-pro": {
-      "name": "Gelişmiş Bilimsel Hesap Makinesi",
+      "aka": "Gelişmiş Bilimsel Hesap Makinesi",
       "shortDesc": "Geçmiş, bellek, hiperbolik işlevler ve nCr/nPr içeren hesap makinesi."
     },
     "weighted-average": {
-      "name": "Ağırlıklı Ortalama Hesaplayıcı",
+      "aka": "Ağırlıklı Ortalama Hesaplayıcı",
       "shortDesc": "Değer ve ağırlıklardan ağırlıklı ortalamayı hesaplayın."
     },
     "amount-in-words": {
-      "name": "Tutarı Yazıyla Yazma",
+      "aka": "Tutarı Yazıyla Yazma",
       "shortDesc": "USD, EUR, GBP, INR ve JPY tutarlarını İngilizce yazıya çevirin."
     },
     "cagr-calculator": {
-      "name": "YBBO Hesaplayıcı",
+      "aka": "YBBO Hesaplayıcı",
       "shortDesc": "Yıllık bileşik büyüme oranını, toplam getiriyi ve ikiye katlanma süresini hesaplayın."
     },
     "compound-interest": {
-      "name": "Bileşik Faiz Hesaplayıcı",
+      "aka": "Bileşik Faiz Hesaplayıcı",
       "shortDesc": "Bileşik büyümeyi düzenli katkılarla hesaplayın ve tabloyu indirin."
     },
     "discount-calculator": {
-      "name": "İndirim Hesaplayıcı",
+      "aka": "İndirim Hesaplayıcı",
       "shortDesc": "İndirimli fiyatı, üst üste indirimleri ve toplam kazancı hesaplayın."
     },
     "electricity-cost-calculator": {
-      "name": "Elektrik Maliyeti Hesaplayıcı",
+      "aka": "Elektrik Maliyeti Hesaplayıcı",
       "shortDesc": "Aygıt gücü ve birim fiyattan günlük, aylık ve yıllık maliyeti bulun."
     },
     "emi-calculator": {
-      "name": "Taksit Hesaplayıcı",
+      "aka": "Taksit Hesaplayıcı",
       "shortDesc": "Aylık taksiti, toplam faizi ve ödeme tablosunu hesaplayın."
     },
     "fuel-cost-calculator": {
-      "name": "Yakıt Maliyeti Hesaplayıcı",
+      "aka": "Yakıt Maliyeti Hesaplayıcı",
       "shortDesc": "Mesafe, tüketim ve yakıt fiyatından yolculuk maliyetini bulun."
     },
     "inflation-calculator": {
-      "name": "Enflasyon Hesaplayıcı",
+      "aka": "Enflasyon Hesaplayıcı",
       "shortDesc": "Gelecekteki maliyeti ve alım gücü kaybını yıl yıl görün."
     },
     "loan-calculator": {
-      "name": "Kredi Hesaplayıcı",
+      "aka": "Kredi Hesaplayıcı",
       "shortDesc": "Kredi ödemelerini, toplam faizi ve ödeme tablosunu hesaplayın."
     },
     "mortgage-calculator": {
-      "name": "Konut Kredisi Hesaplayıcı",
+      "aka": "Konut Kredisi Hesaplayıcı",
       "shortDesc": "Vergi, sigorta ve diğer giderlerle aylık konut kredisi ödemesini tahmin edin."
     },
     "rule-of-72": {
-      "name": "72 Kuralı Hesaplayıcı",
+      "aka": "72 Kuralı Hesaplayıcı",
       "shortDesc": "Yatırımın ikiye ve üçe katlanma süresini tahmin edin."
     },
     "savings-goal": {
-      "name": "Birikim Hedefi Hesaplayıcı",
+      "aka": "Birikim Hedefi Hesaplayıcı",
       "shortDesc": "Hedefe ulaşmak için gereken aylık veya haftalık tutarı bulun."
     },
     "simple-interest": {
-      "name": "Basit Faiz Hesaplayıcı",
+      "aka": "Basit Faiz Hesaplayıcı",
       "shortDesc": "Basit faizi, günlük ve aylık faizi ve vade sonu tutarını hesaplayın."
     },
     "sip-calculator": {
-      "name": "Düzenli Yatırım Hesaplayıcı",
+      "aka": "Düzenli Yatırım Hesaplayıcı",
       "shortDesc": "Her ay yapılan yatırımın büyümesini yıllık artışla birlikte hesaplayın."
     },
     "split-bill": {
-      "name": "Hesap Bölüşme",
+      "aka": "Hesap Bölüşme",
       "shortDesc": "Hesabı vergi, bahşiş ve yuvarlamayla kişiler arasında bölün."
     },
     "tip-calculator": {
-      "name": "Bahşiş Hesaplayıcı",
+      "aka": "Bahşiş Hesaplayıcı",
       "shortDesc": "Bahşişi ve kişi başına düşen tutarı hesaplayın."
     },
     "unit-price": {
-      "name": "Birim Fiyat Karşılaştırma",
+      "aka": "Birim Fiyat Karşılaştırma",
       "shortDesc": "Farklı paket boylarının birim fiyatını karşılaştırın."
     },
     "vat-calculator": {
-      "name": "KDV Hesaplayıcı",
+      "aka": "KDV Hesaplayıcı",
       "shortDesc": "Net fiyata KDV ekleyin veya brüt fiyattan KDV'yi ayırın."
     },
     "add-days": {
-      "name": "Tarihe Gün Ekleme veya Çıkarma",
+      "aka": "Tarihe Gün Ekleme veya Çıkarma",
       "shortDesc": "Bir tarihe yıl, ay, hafta veya gün ekleyin ya da çıkarın."
     },
     "age-calculator": {
-      "name": "Yaş Hesaplayıcı",
+      "aka": "Yaş Hesaplayıcı",
       "shortDesc": "Yaşı yıl, ay ve gün olarak hesaplayın; sonraki doğum gününe kalan süreyi görün."
     },
     "barcode-generator": {
-      "name": "Barkod Oluşturucu",
+      "aka": "Barkod Oluşturucu",
       "shortDesc": "CODE128, CODE39, ITF ve MSI barkodu üretin; SVG veya PNG indirin."
     },
     "countdown-timer": {
-      "name": "Tarihe Geri Sayım",
+      "aka": "Tarihe Geri Sayım",
       "shortDesc": "Seçtiğiniz tarih ve saate kalan süreyi canlı izleyin."
     },
     "date-difference": {
-      "name": "Tarih Farkı Hesaplayıcı",
+      "aka": "Tarih Farkı Hesaplayıcı",
       "shortDesc": "İki tarih arasını yıl, ay, hafta, gün, iş günü ve hafta sonu olarak bulun."
     },
     "dice-roller": {
-      "name": "Zar Atma",
+      "aka": "Zar Atma",
       "shortDesc": "Standart zarları veya NdS+M ifadesini güvenli rastgelelikle atın."
     },
     "duration-calculator": {
-      "name": "Süre Hesaplayıcı",
+      "aka": "Süre Hesaplayıcı",
       "shortDesc": "İki zaman arasındaki süreyi hafta, gün, saat, dakika ve saniye olarak bulun."
     },
     "ean-barcode": {
-      "name": "EAN-13 ve EAN-8 Barkodu",
+      "aka": "EAN-13 ve EAN-8 Barkodu",
       "shortDesc": "Denetim basamağını kendiliğinden hesaplayan EAN barkodu üretin."
     },
     "iso-8601-formatter": {
-      "name": "ISO 8601 Biçimlendirici",
+      "aka": "ISO 8601 Biçimlendirici",
       "shortDesc": "Zamanı UTC, yerel saat, hafta tarihi ve RFC 2822 biçimlerinde yazın."
     },
     "pomodoro-timer": {
-      "name": "Pomodoro Zamanlayıcı",
+      "aka": "Pomodoro Zamanlayıcı",
       "shortDesc": "Ayarlanabilir çalışma ve mola süreleriyle odaklanın."
     },
     "qr-generator": {
-      "name": "QR Kod Oluşturucu",
+      "aka": "QR Kod Oluşturucu",
       "shortDesc": "Bağlantı veya metinden QR kod üretin; SVG veya PNG indirin."
     },
     "qr-scanner": {
-      "name": "QR Kod Okuyucu",
+      "aka": "QR Kod Okuyucu",
       "shortDesc": "Görselden veya kameradan QR kod okuyun."
     },
     "random-color": {
-      "name": "Rastgele Renk Oluşturucu",
+      "aka": "Rastgele Renk Oluşturucu",
       "shortDesc": "HEX, RGB ve HSL değerleriyle rastgele renk ve palet üretin."
     },
     "random-name": {
-      "name": "Rastgele Ad Oluşturucu",
+      "aka": "Rastgele Ad Oluşturucu",
       "shortDesc": "Gerçekçi ad, soyad ve kullanıcı adları üretin."
     },
     "random-number": {
-      "name": "Rastgele Sayı Oluşturucu",
+      "aka": "Rastgele Sayı Oluşturucu",
       "shortDesc": "Seçtiğiniz aralıkta yansız, isterseniz yinelenmeyen sayılar üretin."
     },
     "random-picker": {
-      "name": "Rastgele Seçici ve Karıştırıcı",
+      "aka": "Rastgele Seçici ve Karıştırıcı",
       "shortDesc": "Listeden adil biçimde kazanan seçin veya listeyi karıştırın."
     },
     "relative-time": {
-      "name": "Göreli Zaman Biçimlendirici",
+      "aka": "Göreli Zaman Biçimlendirici",
       "shortDesc": "Zamanı \"3 gün önce\" gibi göreli ifadelere çevirin."
     },
     "stopwatch": {
-      "name": "Kronometre ve Tur Sayacı",
+      "aka": "Kronometre ve Tur Sayacı",
       "shortDesc": "Tur süreleriyle kronometre tutun; CSV veya JSON indirin."
     },
     "time-calculator": {
-      "name": "Saat Hesaplayıcı",
+      "aka": "Saat Hesaplayıcı",
       "shortDesc": "Saat:dakika:saniye sürelerini toplayın ve çıkarın."
     },
     "timer": {
-      "name": "Zamanlayıcı",
+      "aka": "Zamanlayıcı",
       "shortDesc": "Hazır süreler, duraklatma ve sesli uyarıyla geri sayın."
     },
     "timezone-converter": {
-      "name": "Saat Dilimi Dönüştürücü",
+      "aka": "Saat Dilimi Dönüştürücü",
       "shortDesc": "Tarih ve saati yaz saatini hesaba katarak saat dilimleri arasında çevirin."
     },
     "unix-timestamp": {
-      "name": "Unix Zamanı Dönüştürücü",
+      "aka": "Unix Zamanı Dönüştürücü",
       "shortDesc": "Saniye, milisaniye, mikrosaniye ve nanosaniye Unix zamanını tarihe çevirin."
     },
     "upc-barcode": {
-      "name": "UPC-A Barkodu Oluşturucu",
+      "aka": "UPC-A Barkodu Oluşturucu",
       "shortDesc": "Denetim basamağını hesaplayan 12 haneli UPC-A barkodu üretin."
     },
     "vcard-qr": {
-      "name": "Kartvizit QR Kodu",
+      "aka": "Kartvizit QR Kodu",
       "shortDesc": "Kişi bilgilerini taranabilir vCard QR koduna çevirin."
     },
     "week-number": {
-      "name": "Hafta Numarası Bulma",
+      "aka": "Hafta Numarası Bulma",
       "shortDesc": "Tarihin ISO hafta numarasını, yılın gününü ve çeyreğini bulun."
     },
     "wifi-qr": {
-      "name": "Wi-Fi QR Kodu",
+      "aka": "Wi-Fi QR Kodu",
       "shortDesc": "Taranınca ağa bağlayan Wi-Fi QR kodu üretin."
     },
     "working-days": {
-      "name": "İş Günü Hesaplayıcı",
+      "aka": "İş Günü Hesaplayıcı",
       "shortDesc": "Hafta sonu ve tatilleri düşerek iki tarih arasındaki iş günlerini sayın."
     },
     "world-clock": {
-      "name": "Dünya Saati",
+      "aka": "Dünya Saati",
       "shortDesc": "Seçtiğiniz şehirlerin saatini ve UTC farkını canlı izleyin."
     },
     "freelance-rate-calculator": {
-      "name": "Serbest Çalışan Ücreti Hesaplayıcı",
+      "aka": "Serbest Çalışan Ücreti Hesaplayıcı",
       "shortDesc": "Gider, vergi, kâr payı ve izinleri hesaba katarak saatlik ücretinizi bulun."
     },
     "roi-calculator": {
-      "name": "Yatırım Getirisi Hesaplayıcı",
+      "aka": "Yatırım Getirisi Hesaplayıcı",
       "shortDesc": "Yatırım getirisini, yıllık getiriyi ve bileşik senaryoları hesaplayın."
     },
     "salary-calculator": {
-      "name": "Maaş Hesaplayıcı",
+      "aka": "Maaş Hesaplayıcı",
       "shortDesc": "Saatlik, günlük, haftalık, aylık ve yıllık ücreti brüt/net olarak çevirin."
     },
     "csv-analyzer": {
-      "name": "CSV Çözümleyici",
+      "aka": "CSV Çözümleyici",
       "shortDesc": "Sütun türlerini, boş oranını, farklı değerleri ve sayısal özeti görün."
     },
     "csv-chart": {
-      "name": "CSV'den Grafik",
+      "aka": "CSV'den Grafik",
       "shortDesc": "CSV sütunlarından çubuk, çizgi, pasta ve dağılım grafiği çizin."
     },
     "csv-cleaner": {
-      "name": "CSV Temizleyici",
+      "aka": "CSV Temizleyici",
       "shortDesc": "Boşlukları, görünmez karakterleri ve boş satırları temizleyin."
     },
     "csv-delimiter-converter": {
-      "name": "CSV Ayırıcı Dönüştürücü",
+      "aka": "CSV Ayırıcı Dönüştürücü",
       "shortDesc": "Virgül, sekme, noktalı virgül, dikey çizgi veya özel ayırıcı arasında çevirin."
     },
     "csv-duplicates": {
-      "name": "CSV Yinelenenleri Silme",
+      "aka": "CSV Yinelenenleri Silme",
       "shortDesc": "Yinelenen satırları tüm veya seçili sütunlara göre bulun ve silin."
     },
     "csv-formatter": {
-      "name": "CSV Biçimlendirici",
+      "aka": "CSV Biçimlendirici",
       "shortDesc": "CSV'yi hizalı sütunlar veya RFC 4180 tırnaklarıyla düzenleyin."
     },
     "csv-merge-columns": {
-      "name": "CSV Sütunlarını Birleştirme",
+      "aka": "CSV Sütunlarını Birleştirme",
       "shortDesc": "Birden çok sütunu seçtiğiniz ayırıcıyla tek sütunda toplayın."
     },
     "csv-missing": {
-      "name": "CSV Eksik Değerleri",
+      "aka": "CSV Eksik Değerleri",
       "shortDesc": "Eksik hücreleri görün; satırı silin veya ortalama, ortanca gibi değerle doldurun."
     },
     "csv-sort-filter": {
-      "name": "CSV Sıralama ve Süzme",
+      "aka": "CSV Sıralama ve Süzme",
       "shortDesc": "Satırları metin, sayı veya regex ile süzün ve sütuna göre sıralayın."
     },
     "csv-split-column": {
-      "name": "CSV Sütununu Bölme",
+      "aka": "CSV Sütununu Bölme",
       "shortDesc": "Bir sütunu ayırıcı veya regex ile birden çok sütuna bölün."
     },
     "csv-studio": {
-      "name": "CSV Stüdyosu",
+      "aka": "CSV Stüdyosu",
       "shortDesc": "Tablo, ham metin, JSON, şema ve özet sekmeleriyle CSV üzerinde çalışın."
     },
     "csv-to-json": {
-      "name": "CSV'den JSON'a",
+      "aka": "CSV'den JSON'a",
       "shortDesc": "CSV veya TSV'yi JSON dizisine, anahtarlı nesneye veya NDJSON'a çevirin."
     },
     "csv-to-tsv": {
-      "name": "CSV'den TSV'ye",
+      "aka": "CSV'den TSV'ye",
       "shortDesc": "Virgülle ayrılmış dosyayı sekmeyle ayrılmış TSV'ye çevirin."
     },
     "csv-validator": {
-      "name": "CSV Doğrulayıcı",
+      "aka": "CSV Doğrulayıcı",
       "shortDesc": "Sözdizimini, sütun sayısını, yinelenen başlıkları ve boş hücreleri denetleyin."
     },
     "json-diff": {
-      "name": "JSON Karşılaştırma",
+      "aka": "JSON Karşılaştırma",
       "shortDesc": "İki JSON belgesini yapısal olarak karşılaştırın; sırayı yok sayabilirsiniz."
     },
     "json-formatter": {
-      "name": "JSON Biçimlendirici",
+      "aka": "JSON Biçimlendirici",
       "shortDesc": "JSON'u biçimlendirin, küçültün, sıralayın; ağaç ve tablo olarak inceleyin."
     },
     "json-schema": {
-      "name": "JSON Şema Doğrulama ve Oluşturma",
+      "aka": "JSON Şema Doğrulama ve Oluşturma",
       "shortDesc": "JSON'u şemaya göre doğrulayın veya örnek veriden şema çıkarın."
     },
     "json-studio": {
-      "name": "JSON Stüdyosu",
+      "aka": "JSON Stüdyosu",
       "shortDesc": "Ham, ağaç, tablo, şema, YAML ve CSV sekmeleriyle JSON üzerinde çalışın."
     },
     "json-to-csv": {
-      "name": "JSON'dan CSV'ye",
+      "aka": "JSON'dan CSV'ye",
       "shortDesc": "İç içe JSON'u düzleştirip CSV tablosu olarak indirin."
     },
     "json-validator": {
-      "name": "JSON Doğrulayıcı",
+      "aka": "JSON Doğrulayıcı",
       "shortDesc": "JSON hatalarını satır ve sütunuyla görün; isterseniz yorumlara izin verin."
     },
     "json-viewer": {
-      "name": "JSON Görüntüleyici",
+      "aka": "JSON Görüntüleyici",
       "shortDesc": "JSON'u açılıp kapanan ağaç, arama ve tabloyla inceleyin."
     },
     "percentile-calculator": {
-      "name": "Yüzdelik Dilim Hesaplayıcı",
+      "aka": "Yüzdelik Dilim Hesaplayıcı",
       "shortDesc": "Yüzdelikleri, çeyrekleri ve değerlerin sırasını hesaplayın."
     },
     "standard-deviation": {
-      "name": "Standart Sapma Hesaplayıcı",
+      "aka": "Standart Sapma Hesaplayıcı",
       "shortDesc": "Örneklem ve evren standart sapmasını, varyansı ve z puanlarını hesaplayın."
     },
     "statistics-calculator": {
-      "name": "İstatistik Hesaplayıcı",
+      "aka": "İstatistik Hesaplayıcı",
       "shortDesc": "Ortalama, ortanca, varyans, çeyrek ve aykırı değerleri histogramla görün."
     },
     "tsv-to-csv": {
-      "name": "TSV'den CSV'ye",
+      "aka": "TSV'den CSV'ye",
       "shortDesc": "Sekmeyle ayrılmış dosyayı CSV'ye çevirin."
     },
     "decrypt-file": {
-      "name": "Dosya Şifresini Çözme",
+      "aka": "Dosya Şifresini Çözme",
       "shortDesc": ".jkenc dosyalarını parolayla açın ve özgün adıyla geri alın."
     },
     "decrypt-text": {
-      "name": "Metin Şifresini Çözme",
+      "aka": "Metin Şifresini Çözme",
       "shortDesc": "AES-256-GCM ile şifrelenmiş metni parolayla çözün."
     },
     "encrypt-file": {
-      "name": "Dosya Şifreleme",
+      "aka": "Dosya Şifreleme",
       "shortDesc": "Dosyayı parolayla AES-256-GCM kullanarak .jkenc dosyasına şifreleyin."
     },
     "encrypt-text": {
-      "name": "Metin Şifreleme",
+      "aka": "Metin Şifreleme",
       "shortDesc": "Metni parolayla AES-256-GCM kullanarak şifreleyin."
     },
     "exif-remover": {
-      "name": "EXIF Bilgisini Silme",
+      "aka": "EXIF Bilgisini Silme",
       "shortDesc": "JPEG ve PNG'deki konum ve kamera bilgisini kalite kaybı olmadan silin."
     },
     "exif-viewer": {
-      "name": "EXIF Görüntüleyici",
+      "aka": "EXIF Görüntüleyici",
       "shortDesc": "Fotoğraftaki EXIF, GPS, IPTC, XMP ve kamera ayarlarını görün."
     },
     "file-hash": {
-      "name": "Dosya Özeti (Checksum)",
+      "aka": "Dosya Özeti (Checksum)",
       "shortDesc": "Dosyanın MD5 ve SHA özetlerini hesaplayın, beklenen değerle karşılaştırın."
     },
     "jwt-inspect": {
-      "name": "JWT Güvenlik Denetimi",
+      "aka": "JWT Güvenlik Denetimi",
       "shortDesc": "JWT risklerini inceleyin; HMAC, RSA, ECDSA veya EdDSA imzasını doğrulayın."
     },
     "key-pair-generator": {
-      "name": "Anahtar Çifti Oluşturucu",
+      "aka": "Anahtar Çifti Oluşturucu",
       "shortDesc": "RSA, ECDSA ve Ed25519 anahtar çiftlerini PEM ve JWK olarak üretin."
     },
     "passphrase-generator": {
-      "name": "Parola İfadesi Oluşturucu",
+      "aka": "Parola İfadesi Oluşturucu",
       "shortDesc": "Akılda kalan, güçlü çok sözcüklü parola ifadesi üretin."
     },
     "password-generator": {
-      "name": "Parola Oluşturucu",
+      "aka": "Parola Oluşturucu",
       "shortDesc": "Karakter türlerini seçerek güçlü rastgele parola üretin."
     },
     "pin-generator": {
-      "name": "PIN Oluşturucu",
+      "aka": "PIN Oluşturucu",
       "shortDesc": "Ardışık ve yinelenen rakamlardan kaçınan rastgele PIN üretin."
     },
     "random-base64": {
-      "name": "Rastgele Base64 Oluşturucu",
+      "aka": "Rastgele Base64 Oluşturucu",
       "shortDesc": "Güvenli rastgele baytları Base64 veya Base64URL olarak üretin."
     },
     "random-hex": {
-      "name": "Rastgele Onaltılık Oluşturucu",
+      "aka": "Rastgele Onaltılık Oluşturucu",
       "shortDesc": "Anahtar ve tuz değerleri için rastgele onaltılık dizgi üretin."
     },
     "random-string": {
-      "name": "Rastgele Dizgi Oluşturucu",
+      "aka": "Rastgele Dizgi Oluşturucu",
       "shortDesc": "Seçtiğiniz karakter kümesinden rastgele dizgi üretin."
     },
     "rsa-key-generator": {
-      "name": "RSA Anahtarı Oluşturucu",
+      "aka": "RSA Anahtarı Oluşturucu",
       "shortDesc": "2048 veya 4096 bit RSA anahtar çiftini PEM, JWK ve OpenSSH olarak üretin."
     },
     "secret-generator": {
-      "name": "API ve .env Gizli Değeri Oluşturucu",
+      "aka": "API ve .env Gizli Değeri Oluşturucu",
       "shortDesc": "API anahtarı, JWT ve webhook gizli değerleri ile .env kümeleri üretin."
     },
     "ssh-key-generator": {
-      "name": "SSH Anahtarı Oluşturucu",
+      "aka": "SSH Anahtarı Oluşturucu",
       "shortDesc": "Ed25519, RSA ve ECDSA SSH anahtarlarını parmak izleriyle üretin."
     },
     "text-redactor": {
-      "name": "Metindeki Kişisel Bilgileri Gizleme",
+      "aka": "Metindeki Kişisel Bilgileri Gizleme",
       "shortDesc": "E-posta, telefon, kart, IP ve API anahtarlarını kendiliğinden maskeleyin."
     },
     "totp-generator": {
-      "name": "TOTP (2FA) Kodu Oluşturucu",
+      "aka": "TOTP (2FA) Kodu Oluşturucu",
       "shortDesc": "RFC 6238 tek kullanımlık kodlarını geri sayım ve QR kodla üretin."
     },
     "batch-images": {
-      "name": "Toplu Görsel Dönüştürme ve Boyutlandırma",
+      "aka": "Toplu Görsel Dönüştürme ve Boyutlandırma",
       "shortDesc": "Birden çok görseli PNG, JPEG ve WebP arasında çevirip ZIP olarak indirin."
     },
     "batch-rename": {
-      "name": "Toplu Dosya Adlandırma",
+      "aka": "Toplu Dosya Adlandırma",
       "shortDesc": "Dosyaları bul-değiştir, regex, önek ve numarayla yeniden adlandırın."
     },
     "duplicate-files": {
-      "name": "Yinelenen Dosya Bulucu",
+      "aka": "Yinelenen Dosya Bulucu",
       "shortDesc": "Birebir aynı dosyaları SHA-256 ile bulun ve kazanılacak alanı görün."
     },
     "file-compare": {
-      "name": "Dosya Karşılaştırma",
+      "aka": "Dosya Karşılaştırma",
       "shortDesc": "İki dosyayı bayt veya satır düzeyinde yan yana karşılaştırın."
     },
     "file-inspector": {
-      "name": "Dosya İnceleyici",
+      "aka": "Dosya İnceleyici",
       "shortDesc": "Dosyanın imza baytlarını, entropisini, boyutunu ve SHA-256 özetini görün."
     },
     "file-size-analyzer": {
-      "name": "Dosya Boyutu Çözümleyici",
+      "aka": "Dosya Boyutu Çözümleyici",
       "shortDesc": "Dosyaların kapladığı alanı türe ve boyuta göre inceleyin."
     },
     "file-type-detector": {
-      "name": "Dosya Türü Algılayıcı",
+      "aka": "Dosya Türü Algılayıcı",
       "shortDesc": "Dosyanın gerçek biçimini imza baytlarından bulun."
     },
     "folder-inspector": {
-      "name": "Klasör İnceleyici",
+      "aka": "Klasör İnceleyici",
       "shortDesc": "Klasör ağacını, boyutları ve uzantı dağılımını inceleyin."
     },
     "hex-viewer": {
-      "name": "Onaltılık Görüntüleyici",
+      "aka": "Onaltılık Görüntüleyici",
       "shortDesc": "Büyük dosyaları bile onaltılık ve ASCII olarak sayfa sayfa inceleyin."
     },
     "zip-browser": {
-      "name": "ZIP İçeriğine Göz Atma",
+      "aka": "ZIP İçeriğine Göz Atma",
       "shortDesc": "ZIP klasörlerini gezin, dosyaları önizleyin ve tek tek çıkarın."
     },
     "zip-create": {
-      "name": "ZIP Oluşturma",
+      "aka": "ZIP Oluşturma",
       "shortDesc": "Dosyaları seçtiğiniz sıkıştırma düzeyiyle ZIP arşivinde toplayın."
     },
     "zip-tool": {
-      "name": "ZIP Araç Takımı",
+      "aka": "ZIP Araç Takımı",
       "shortDesc": "ZIP'ten dosya çıkarın, ekleyin, silin ve yeniden sıkıştırın."
     },
     "background-generator": {
-      "name": "CSS Arka Plan Oluşturucu",
+      "aka": "CSS Arka Plan Oluşturucu",
       "shortDesc": "Renk, geçiş, desen ve doku katmanlarıyla CSS arka planı hazırlayın."
     },
     "clamp-generator": {
-      "name": "CSS Clamp Oluşturucu",
+      "aka": "CSS Clamp Oluşturucu",
       "shortDesc": "Akışkan yazı ve boşluklar için clamp() formülü hesaplayın."
     },
     "color-blindness-simulator": {
-      "name": "Renk Körlüğü Benzetimi",
+      "aka": "Renk Körlüğü Benzetimi",
       "shortDesc": "Renklerin farklı renk körlüğü türlerinde nasıl göründüğünü görün."
     },
     "color-tools": {
-      "name": "Renk Dönüştürücü ve Karıştırıcı",
+      "aka": "Renk Dönüştürücü ve Karıştırıcı",
       "shortDesc": "Renkleri HEX, RGB, HSL, HSV, OKLCH ve CMYK arasında çevirin ve karıştırın."
     },
     "contrast-checker": {
-      "name": "WCAG Karşıtlık Denetleyici",
+      "aka": "WCAG Karşıtlık Denetleyici",
       "shortDesc": "Metin ve arka plan karşıtlığını AA/AAA ölçütlerine göre denetleyin."
     },
     "css-pattern-generator": {
-      "name": "CSS Desen Oluşturucu",
+      "aka": "CSS Desen Oluşturucu",
       "shortDesc": "Nokta, ızgara, çizgi ve dama desenlerini saf CSS ile üretin."
     },
     "golden-ratio": {
-      "name": "Altın Oran Hesaplayıcı",
+      "aka": "Altın Oran Hesaplayıcı",
       "shortDesc": "Ölçüleri altın orana (1,618) göre bölün."
     },
     "grid-calculator": {
-      "name": "CSS Izgara Hesaplayıcı",
+      "aka": "CSS Izgara Hesaplayıcı",
       "shortDesc": "Sütun genişliklerini hesaplayın ve CSS Grid kodunu alın."
     },
     "mesh-gradient-generator": {
-      "name": "Ağ Renk Geçişi Oluşturucu",
+      "aka": "Ağ Renk Geçişi Oluşturucu",
       "shortDesc": "Çok noktalı renk geçişleri hazırlayın; CSS, SVG veya PNG alın."
     },
     "noise-texture-generator": {
-      "name": "Gürültü Dokusu Oluşturucu",
+      "aka": "Gürültü Dokusu Oluşturucu",
       "shortDesc": "Tek renkli veya renkli grenli doku üretip PNG olarak indirin."
     },
     "pattern-generator": {
-      "name": "SVG Desen Oluşturucu",
+      "aka": "SVG Desen Oluşturucu",
       "shortDesc": "Kesintisiz döşenen SVG desenleri tasarlayın."
     },
     "px-to-rem": {
-      "name": "PX'ten REM'e",
+      "aka": "PX'ten REM'e",
       "shortDesc": "px, rem, em, pt ve yüzde arasında çevirin; CSS'yi toplu dönüştürün."
     },
     "svg-to-png": {
-      "name": "SVG'den PNG'ye",
+      "aka": "SVG'den PNG'ye",
       "shortDesc": "SVG'yi 1x-4x ölçekte PNG'ye çevirin."
     },
     "viewport-calculator": {
-      "name": "Görünüm Alanı Birimi Hesaplayıcı",
+      "aka": "Görünüm Alanı Birimi Hesaplayıcı",
       "shortDesc": "vw, vh, vmin, vmax ve px değerlerini ekran boyutlarına göre çevirin."
     },
     "og-image-maker": {
-      "name": "OG Görseli Oluşturucu",
+      "aka": "OG Görseli Oluşturucu",
       "shortDesc": "1200×630 bağlantı önizleme görseli tasarlayın ve meta etiketlerini alın."
     },
     "avif-to-jpg": {
-      "name": "AVIF'ten JPG'ye",
+      "aka": "AVIF'ten JPG'ye",
       "shortDesc": "AVIF görselleri kalite ve arka plan seçerek JPG'ye çevirin."
     },
     "avif-to-png": {
-      "name": "AVIF'ten PNG'ye",
+      "aka": "AVIF'ten PNG'ye",
       "shortDesc": "AVIF görselleri saydamlığı koruyarak PNG'ye çevirin."
     },
     "batch-compress": {
-      "name": "Toplu Görsel Sıkıştırma",
+      "aka": "Toplu Görsel Sıkıştırma",
       "shortDesc": "Birden çok PNG, JPG ve WebP'yi sıkıştırıp tek ZIP olarak indirin."
     },
     "batch-convert": {
-      "name": "Toplu Görsel Dönüştürme",
+      "aka": "Toplu Görsel Dönüştürme",
       "shortDesc": "Birden çok görseli PNG, JPG, WebP ve AVIF arasında çevirin."
     },
     "batch-crop": {
-      "name": "Toplu Görsel Kırpma",
+      "aka": "Toplu Görsel Kırpma",
       "shortDesc": "Birden çok görseli aynı oran veya kenar payıyla kırpın."
     },
     "batch-resize": {
-      "name": "Toplu Görsel Boyutlandırma",
+      "aka": "Toplu Görsel Boyutlandırma",
       "shortDesc": "Birden çok görseli genişlik, yükseklik veya yüzdeyle boyutlandırın."
     },
     "batch-rotate": {
-      "name": "Toplu Görsel Döndürme",
+      "aka": "Toplu Görsel Döndürme",
       "shortDesc": "Birden çok görseli döndürün veya çevirin, ZIP olarak indirin."
     },
     "bmp-to-png": {
-      "name": "BMP'den PNG'ye",
+      "aka": "BMP'den PNG'ye",
       "shortDesc": "BMP görselleri kayıpsız PNG'ye çevirin."
     },
     "circle-crop": {
-      "name": "Daire Kırpma",
+      "aka": "Daire Kırpma",
       "shortDesc": "Görseli saydam arka planlı daire biçiminde kırpın."
     },
     "gif-maker": {
-      "name": "Hareketli GIF Oluşturucu",
+      "aka": "Hareketli GIF Oluşturucu",
       "shortDesc": "Görselleri kare süresi ve döngü seçerek GIF yapın."
     },
     "gif-to-png": {
-      "name": "GIF'ten PNG Karelere",
+      "aka": "GIF'ten PNG Karelere",
       "shortDesc": "Hareketli GIF'i PNG karelere ayırın."
     },
     "image-compress": {
-      "name": "Görsel Sıkıştırma",
+      "aka": "Görsel Sıkıştırma",
       "shortDesc": "Kaliteyi ayarlayarak görsel dosya boyutunu küçültün."
     },
     "image-convert": {
-      "name": "Görsel Biçimi Dönüştürme",
+      "aka": "Görsel Biçimi Dönüştürme",
       "shortDesc": "Görselleri PNG, JPG, WebP ve AVIF arasında çevirin."
     },
     "image-crop": {
-      "name": "Görsel Kırpma",
+      "aka": "Görsel Kırpma",
       "shortDesc": "Görseli piksel ölçüsü veya 1:1, 4:3, 16:9 gibi oranla kırpın."
     },
     "image-dimensions": {
-      "name": "Görsel Ölçüleri",
+      "aka": "Görsel Ölçüleri",
       "shortDesc": "Genişlik, yükseklik, oran, megapiksel ve saydamlık bilgisini görün."
     },
     "image-flip": {
-      "name": "Görsel Çevirme",
+      "aka": "Görsel Çevirme",
       "shortDesc": "Görseli yatay veya dikey aynalayın."
     },
     "image-optimizer": {
-      "name": "Görsel Eniyileme",
+      "aka": "Görsel Eniyileme",
       "shortDesc": "Görselleri web için küçültün: palet, ölçü sınırı ve yeni biçimler."
     },
     "image-resize": {
-      "name": "Görsel Boyutlandırma",
+      "aka": "Görsel Boyutlandırma",
       "shortDesc": "Görseli piksel, yüzde veya sığdırma ölçüsüyle boyutlandırın."
     },
     "image-rotate": {
-      "name": "Görsel Döndürme",
+      "aka": "Görsel Döndürme",
       "shortDesc": "Görseli 90°, 180°, 270° veya istediğiniz açıyla döndürün."
     },
     "image-split": {
-      "name": "Görseli Izgaraya Bölme",
+      "aka": "Görseli Izgaraya Bölme",
       "shortDesc": "Görseli eşit satır ve sütunlara bölüp parçaları indirin."
     },
     "image-to-base64": {
-      "name": "Görselden Base64'e",
+      "aka": "Görselden Base64'e",
       "shortDesc": "Görseli Base64, Data URL, CSS veya HTML koduna çevirin."
     },
     "image-to-ico": {
-      "name": "Görselden ICO'ya",
+      "aka": "Görselden ICO'ya",
       "shortDesc": "16-256 piksel boyutlarını içeren .ico dosyası üretin."
     },
     "image-transform": {
-      "name": "Görsel Dönüştürme Stüdyosu",
+      "aka": "Görsel Dönüştürme Stüdyosu",
       "shortDesc": "Kırpma, boyutlandırma, döndürme ve çevirmeyi tek yerde yapın."
     },
     "image-viewer": {
-      "name": "Görsel Görüntüleyici",
+      "aka": "Görsel Görüntüleyici",
       "shortDesc": "Görseli yakınlaştırın, kaydırın ve saydam bölgeleri görün."
     },
     "jpg-to-png": {
-      "name": "JPG'den PNG'ye",
+      "aka": "JPG'den PNG'ye",
       "shortDesc": "JPEG fotoğrafları kayıpsız PNG'ye çevirin."
     },
     "jpg-to-webp": {
-      "name": "JPG'den WebP'ye",
+      "aka": "JPG'den WebP'ye",
       "shortDesc": "JPEG görselleri daha küçük WebP dosyalarına çevirin."
     },
     "png-to-jpg": {
-      "name": "PNG'den JPG'ye",
+      "aka": "PNG'den JPG'ye",
       "shortDesc": "PNG'yi kalite ve arka plan rengi seçerek JPG'ye çevirin."
     },
     "png-to-webp": {
-      "name": "PNG'den WebP'ye",
+      "aka": "PNG'den WebP'ye",
       "shortDesc": "PNG'yi saydamlığı koruyarak WebP'ye çevirin."
     },
     "rounded-corners": {
-      "name": "Yuvarlak Köşeler",
+      "aka": "Yuvarlak Köşeler",
       "shortDesc": "Görselin köşelerini saydam veya renkli zeminle yuvarlatın."
     },
     "sprite-sheet-generator": {
-      "name": "Sprite Sayfası Oluşturucu",
+      "aka": "Sprite Sayfası Oluşturucu",
       "shortDesc": "Görselleri tek PNG'de toplayın; CSS konumlarını ve JSON haritasını alın."
     },
     "webp-to-jpg": {
-      "name": "WebP'den JPG'ye",
+      "aka": "WebP'den JPG'ye",
       "shortDesc": "WebP görselleri JPG'ye çevirin."
     },
     "webp-to-png": {
-      "name": "WebP'den PNG'ye",
+      "aka": "WebP'den PNG'ye",
       "shortDesc": "WebP görselleri saydamlığı koruyarak PNG'ye çevirin."
     },
     "blur-image": {
-      "name": "Görseli Bulanıklaştırma",
+      "aka": "Görseli Bulanıklaştırma",
       "shortDesc": "Görsele Gauss veya hızlı kutu bulanıklığı uygulayın."
     },
     "color-extractor": {
-      "name": "Görselden Renk Çıkarma",
+      "aka": "Görselden Renk Çıkarma",
       "shortDesc": "Baskın renkleri bulun; HEX, CSS veya JSON olarak alın."
     },
     "colorize-image": {
-      "name": "Görseli Renklendirme",
+      "aka": "Görseli Renklendirme",
       "shortDesc": "Fotoğrafı seçtiğiniz ton ve yoğunlukla boyayın."
     },
     "duotone-generator": {
-      "name": "İki Tonlu Görsel",
+      "aka": "İki Tonlu Görsel",
       "shortDesc": "Gölge ve ışıkları seçtiğiniz iki renge dönüştürün."
     },
     "edge-detection": {
-      "name": "Kenar Algılama (Sobel)",
+      "aka": "Kenar Algılama (Sobel)",
       "shortDesc": "Görseldeki kenar ve hatları ortaya çıkarın."
     },
     "emboss-image": {
-      "name": "Kabartma Efekti",
+      "aka": "Kabartma Efekti",
       "shortDesc": "Görsele yönlü kabartma dokusu verin."
     },
     "film-grain": {
-      "name": "Film Greni Efekti",
+      "aka": "Film Greni Efekti",
       "shortDesc": "Fotoğrafa ayarlanabilir film greni ekleyin."
     },
     "gamma-correction": {
-      "name": "Gama Düzeltme",
+      "aka": "Gama Düzeltme",
       "shortDesc": "Orta tonların parlaklığını ışıkları patlatmadan ayarlayın."
     },
     "grayscale-image": {
-      "name": "Gri Tonlama",
+      "aka": "Gri Tonlama",
       "shortDesc": "Fotoğrafı farklı yöntemlerle siyah beyaza çevirin."
     },
     "green-screen-remover": {
-      "name": "Yeşil Perde Silme",
+      "aka": "Yeşil Perde Silme",
       "shortDesc": "Yeşil veya mavi fonu silip saydam PNG alın."
     },
     "halftone-generator": {
-      "name": "Yarım Ton Nokta Efekti",
+      "aka": "Yarım Ton Nokta Efekti",
       "shortDesc": "Fotoğrafı tek renk veya CMYK baskı noktalarına çevirin."
     },
     "hue-shift": {
-      "name": "Ton, Doygunluk ve Açıklık",
+      "aka": "Ton, Doygunluk ve Açıklık",
       "shortDesc": "Görselin renk tonunu, doygunluğunu ve açıklığını ayarlayın."
     },
     "image-color-blindness": {
-      "name": "Görselde Renk Körlüğü Benzetimi",
+      "aka": "Görselde Renk Körlüğü Benzetimi",
       "shortDesc": "Görselin renk körlüğü türlerinde nasıl göründüğünü görün."
     },
     "image-effects": {
-      "name": "Görsel Efekt Stüdyosu",
+      "aka": "Görsel Efekt Stüdyosu",
       "shortDesc": "Parlaklık, karşıtlık, bulanıklık, sepya ve diğer efektleri birleştirin."
     },
     "image-filters": {
-      "name": "Hazır Görsel Filtreleri",
+      "aka": "Hazır Görsel Filtreleri",
       "shortDesc": "Canlı, Noir, Eski, Cyberpunk gibi hazır filtreleri uygulayın."
     },
     "image-palette": {
-      "name": "Görselden Palet Oluşturma",
+      "aka": "Görselden Palet Oluşturma",
       "shortDesc": "Görselden dengeli palet çıkarın; CSS veya JSON olarak kopyalayın."
     },
     "image-pixelate": {
-      "name": "Pikselleştirme",
+      "aka": "Pikselleştirme",
       "shortDesc": "Yüz ve yazıları gizlemek için mozaik efekti uygulayın."
     },
     "invert-image": {
-      "name": "Renkleri Tersine Çevirme",
+      "aka": "Renkleri Tersine Çevirme",
       "shortDesc": "Görselin renklerini negatif görünüm için tersine çevirin."
     },
     "photo-to-sketch": {
-      "name": "Fotoğraftan Karakaleme",
+      "aka": "Fotoğraftan Karakaleme",
       "shortDesc": "Fotoğrafı karakalem çizime dönüştürün."
     },
     "pixel-art-maker": {
-      "name": "Piksel Sanatı Oluşturucu",
+      "aka": "Piksel Sanatı Oluşturucu",
       "shortDesc": "Görseli sınırlı paletli 8 bit piksel sanatına çevirin."
     },
     "posterize-image": {
-      "name": "Posterleştirme",
+      "aka": "Posterleştirme",
       "shortDesc": "Renk basamaklarını azaltarak afiş görünümü verin."
     },
     "remove-background": {
-      "name": "Arka Planı Silme",
+      "aka": "Arka Planı Silme",
       "shortDesc": "Düz renkli veya tıkladığınız arka planı silip saydam PNG alın."
     },
     "remove-white-background": {
-      "name": "Beyaz Arka Planı Silme",
+      "aka": "Beyaz Arka Planı Silme",
       "shortDesc": "Beyaz kâğıt veya stüdyo fonunu saydam yapın."
     },
     "sepia-filter": {
-      "name": "Sepya Filtresi",
+      "aka": "Sepya Filtresi",
       "shortDesc": "Fotoğrafa sıcak sepya tonu verin."
     },
     "sharpen-image": {
-      "name": "Görseli Keskinleştirme",
+      "aka": "Görseli Keskinleştirme",
       "shortDesc": "Ayrıntıları ve kenarları keskinleştirin."
     },
     "signature-extractor": {
-      "name": "İmza Ayıklama",
+      "aka": "İmza Ayıklama",
       "shortDesc": "Kâğıttaki imzayı saydam PNG olarak ayırın."
     },
     "solarize-image": {
-      "name": "Solarizasyon Efekti",
+      "aka": "Solarizasyon Efekti",
       "shortDesc": "Parlaklık eşiğini aşan tonları tersine çevirin."
     },
     "threshold-image": {
-      "name": "Eşikleme (İkili ve Otsu)",
+      "aka": "Eşikleme (İkili ve Otsu)",
       "shortDesc": "Görseli elle, Otsu ile veya uyarlamalı eşikle iki renge indirin."
     },
     "vignette-effect": {
-      "name": "Köşe Karartma",
+      "aka": "Köşe Karartma",
       "shortDesc": "Görselin kenarlarını ayarlanabilir yoğunlukla karartın."
     },
     "add-caption": {
-      "name": "Görsele Altyazı Ekleme",
+      "aka": "Görsele Altyazı Ekleme",
       "shortDesc": "Fotoğrafın üstüne veya altına yazı şeridi ekleyin."
     },
     "add-text-to-image": {
-      "name": "Görsele Yazı Ekleme",
+      "aka": "Görsele Yazı Ekleme",
       "shortDesc": "Görselin istediğiniz yerine biçimlendirilmiş yazılar yerleştirin."
     },
     "app-icon-generator": {
-      "name": "Uygulama Simgesi Oluşturucu",
+      "aka": "Uygulama Simgesi Oluşturucu",
       "shortDesc": "Tüm boyutlarda PNG simge, manifest ve favicon.ico'yu ZIP olarak alın."
     },
     "browser-mockup": {
-      "name": "Tarayıcı Penceresi Çerçevesi",
+      "aka": "Tarayıcı Penceresi Çerçevesi",
       "shortDesc": "Ekran görüntüsünü adres çubuklu tarayıcı çerçevesine yerleştirin."
     },
     "contact-sheet": {
-      "name": "Fotoğraf Dizin Sayfası",
+      "aka": "Fotoğraf Dizin Sayfası",
       "shortDesc": "Görselleri etiketli bir ızgarada tek sayfada toplayın."
     },
     "favicon-generator": {
-      "name": "Favicon Oluşturucu",
+      "aka": "Favicon Oluşturucu",
       "shortDesc": "Favicon boyutlarını, .ico dosyasını ve HTML etiketlerini ZIP olarak alın."
     },
     "image-border": {
-      "name": "Görsele Kenarlık Ekleme",
+      "aka": "Görsele Kenarlık Ekleme",
       "shortDesc": "Düz, paspartu veya Polaroid tarzı çerçeve ekleyin."
     },
     "image-combine": {
-      "name": "Görselleri Birleştirme",
+      "aka": "Görselleri Birleştirme",
       "shortDesc": "Görselleri yatay, dikey veya ızgara düzeninde birleştirin."
     },
     "image-compare": {
-      "name": "Görsel Karşılaştırma",
+      "aka": "Görsel Karşılaştırma",
       "shortDesc": "İki görseli kaydırılabilir ayırıcıyla karşılaştırın."
     },
     "image-metadata": {
-      "name": "Görsel Meta Verisi",
+      "aka": "Görsel Meta Verisi",
       "shortDesc": "Kamera, pozlama, GPS ve ölçü bilgilerini görün."
     },
     "image-redact": {
-      "name": "Görselde Bilgi Gizleme",
+      "aka": "Görselde Bilgi Gizleme",
       "shortDesc": "Siyah, bulanık veya pikselli kutularla bölgeleri kalıcı olarak gizleyin."
     },
     "image-to-ascii": {
-      "name": "Görselden ASCII Sanatına",
+      "aka": "Görselden ASCII Sanatına",
       "shortDesc": "Görseli ayarlanabilir genişlikte ASCII karakterlere çevirin."
     },
     "image-watermark": {
-      "name": "Görsele Filigran Ekleme",
+      "aka": "Görsele Filigran Ekleme",
       "shortDesc": "Görsele çapraz döşeli veya köşede yazı filigranı ekleyin."
     },
     "laptop-mockup": {
-      "name": "Dizüstü Çerçevesi",
+      "aka": "Dizüstü Çerçevesi",
       "shortDesc": "Ekran görüntüsünü dizüstü bilgisayar çizimine yerleştirin."
     },
     "macos-window-frame": {
-      "name": "macOS Pencere Çerçevesi",
+      "aka": "macOS Pencere Çerçevesi",
       "shortDesc": "Ekran görüntüsünü açık veya koyu macOS penceresine yerleştirin."
     },
     "meme-generator": {
-      "name": "Meme Oluşturucu",
+      "aka": "Meme Oluşturucu",
       "shortDesc": "Görselin üstüne ve altına klasik meme yazısı ekleyin."
     },
     "phone-mockup": {
-      "name": "Telefon Çerçevesi",
+      "aka": "Telefon Çerçevesi",
       "shortDesc": "Ekran görüntüsünü telefon çizimine yerleştirin."
     },
     "photo-editor": {
-      "name": "Fotoğraf Düzenleyici",
+      "aka": "Fotoğraf Düzenleyici",
       "shortDesc": "Renk ayarı, kırpma, döndürme, çizim ve yazı ekleyin; geri alabilirsiniz."
     },
     "placeholder-image": {
-      "name": "Yer Tutucu Görsel Oluşturucu",
+      "aka": "Yer Tutucu Görsel Oluşturucu",
       "shortDesc": "İstediğiniz ölçüde SVG veya PNG yer tutucu üretin."
     },
     "remove-metadata": {
-      "name": "Görsel Meta Verisini Silme",
+      "aka": "Görsel Meta Verisini Silme",
       "shortDesc": "EXIF, GPS, XMP ve PNG metin bilgilerini silin."
     },
     "screenshot-stitch-horizontal": {
-      "name": "Ekran Görüntülerini Yatay Birleştirme",
+      "aka": "Ekran Görüntülerini Yatay Birleştirme",
       "shortDesc": "Ekran görüntülerini yan yana tek görselde birleştirin."
     },
     "screenshot-stitch-vertical": {
-      "name": "Ekran Görüntülerini Dikey Birleştirme",
+      "aka": "Ekran Görüntülerini Dikey Birleştirme",
       "shortDesc": "Parçalı ekran görüntülerini alt alta tek görselde birleştirin."
     },
     "screenshot-studio": {
-      "name": "Ekran Görüntüsü Stüdyosu",
+      "aka": "Ekran Görüntüsü Stüdyosu",
       "shortDesc": "Ekran görüntüsünü çerçeve, renk geçişi ve gölgeyle güzelleştirin."
     },
     "text-favicon": {
-      "name": "Yazı ve Emoji Favicon",
+      "aka": "Yazı ve Emoji Favicon",
       "shortDesc": "Yazıdan veya emojiden favicon yapın; SVG, PNG ve ICO alın."
     },
     "windows-window-frame": {
-      "name": "Windows Pencere Çerçevesi",
+      "aka": "Windows Pencere Çerçevesi",
       "shortDesc": "Ekran görüntüsünü Windows 11 penceresine yerleştirin."
     },
     "pdf-booklet": {
-      "name": "PDF Kitapçık Düzeni",
+      "aka": "PDF Kitapçık Düzeni",
       "shortDesc": "Sayfaları ortadan zımbalı kitapçık sırasına dizin."
     },
     "pdf-crop": {
-      "name": "PDF Sayfalarını Kırpma",
+      "aka": "PDF Sayfalarını Kırpma",
       "shortDesc": "Kenar boşluklarını nokta, milimetre veya inç olarak kırpın."
     },
     "pdf-delete-blank": {
-      "name": "Boş PDF Sayfalarını Silme",
+      "aka": "Boş PDF Sayfalarını Silme",
       "shortDesc": "Boş veya boş taranmış sayfaları bulup silin."
     },
     "pdf-delete-pages": {
-      "name": "PDF Sayfası Silme",
+      "aka": "PDF Sayfası Silme",
       "shortDesc": "Küçük resimlerden seçtiğiniz sayfaları silin."
     },
     "pdf-duplicate": {
-      "name": "PDF Sayfası Çoğaltma",
+      "aka": "PDF Sayfası Çoğaltma",
       "shortDesc": "Seçili sayfaları veya tüm belgeyi çoğaltın."
     },
     "pdf-extract": {
-      "name": "PDF Sayfası Ayıklama",
+      "aka": "PDF Sayfası Ayıklama",
       "shortDesc": "Seçtiğiniz sayfalardan yeni bir PDF oluşturun."
     },
     "pdf-extract-odd-even": {
-      "name": "Tek veya Çift Sayfaları Ayırma",
+      "aka": "Tek veya Çift Sayfaları Ayırma",
       "shortDesc": "Tek ve çift numaralı sayfaları ayrı dosyalara ayırın."
     },
     "pdf-flatten": {
-      "name": "PDF Form ve Katmanlarını Düzleştirme",
+      "aka": "PDF Form ve Katmanlarını Düzleştirme",
       "shortDesc": "Form alanlarını sabitleyin veya sayfaları görsele dönüştürün."
     },
     "pdf-interleave": {
-      "name": "İki PDF'i Sayfa Sayfa Harmanlama",
+      "aka": "İki PDF'i Sayfa Sayfa Harmanlama",
       "shortDesc": "İki PDF'in sayfalarını sırayla birleştirin; ters sıralı tarama için uygundur."
     },
     "pdf-margins": {
-      "name": "PDF'e Kenar Boşluğu Ekleme",
+      "aka": "PDF'e Kenar Boşluğu Ekleme",
       "shortDesc": "Sayfalara üst, sağ, alt ve sol boşluk ekleyin."
     },
     "pdf-merge": {
-      "name": "PDF Birleştirme",
+      "aka": "PDF Birleştirme",
       "shortDesc": "Birden çok PDF'i istediğiniz sıra ve sayfa aralığıyla birleştirin."
     },
     "pdf-n-up": {
-      "name": "PDF Çoklu Sayfa Düzeni",
+      "aka": "PDF Çoklu Sayfa Düzeni",
       "shortDesc": "Bir kâğıda 2, 4, 6 veya 9 sayfa yerleştirin."
     },
     "pdf-organizer": {
-      "name": "PDF Sayfa Düzenleyici",
+      "aka": "PDF Sayfa Düzenleyici",
       "shortDesc": "Sayfaları küçük resimlerle sıralayın, döndürün, çoğaltın ve silin."
     },
     "pdf-reorder": {
-      "name": "PDF Sayfalarını Sıralama",
+      "aka": "PDF Sayfalarını Sıralama",
       "shortDesc": "Sayfaları sürükleyerek yeniden sıralayın."
     },
     "pdf-resize": {
-      "name": "PDF Sayfa Boyutu Değiştirme",
+      "aka": "PDF Sayfa Boyutu Değiştirme",
       "shortDesc": "Sayfaları A4, Letter, A3, A5 veya özel ölçüye getirin."
     },
     "pdf-reverse": {
-      "name": "PDF Sayfa Sırasını Ters Çevirme",
+      "aka": "PDF Sayfa Sırasını Ters Çevirme",
       "shortDesc": "Sayfaları sondan başa dizin."
     },
     "pdf-rotate": {
-      "name": "PDF Sayfalarını Döndürme",
+      "aka": "PDF Sayfalarını Döndürme",
       "shortDesc": "Tüm sayfaları veya seçtiklerinizi 90, 180 ya da 270 derece döndürün."
     },
     "pdf-split": {
-      "name": "PDF Bölme",
+      "aka": "PDF Bölme",
       "shortDesc": "PDF'i aralıklara, N sayfada bir veya tek tek sayfalara bölün."
     },
     "docx-to-pdf": {
-      "name": "Word'den PDF'e (DOCX)",
+      "aka": "Word'den PDF'e (DOCX)",
       "shortDesc": "Word belgesinin metnini PDF'e aktarın. Karmaşık sayfa düzeni birebir korunmaz."
     },
     "html-to-pdf": {
-      "name": "HTML'den PDF'e",
+      "aka": "HTML'den PDF'e",
       "shortDesc": "HTML başlık, liste ve kod bloklarını çok sayfalı PDF'e çevirin."
     },
     "images-to-pdf": {
-      "name": "Görsellerden PDF'e",
+      "aka": "Görsellerden PDF'e",
       "shortDesc": "Görselleri sayfa boyutu, yön ve kenar boşluğu seçerek PDF yapın."
     },
     "markdown-to-pdf": {
-      "name": "Markdown'dan PDF'e",
+      "aka": "Markdown'dan PDF'e",
       "shortDesc": "Markdown belgesini biçimlendirilmiş PDF'e çevirin."
     },
     "pdf-images": {
-      "name": "PDF'teki Görselleri Çıkarma",
+      "aka": "PDF'teki Görselleri Çıkarma",
       "shortDesc": "PDF'e gömülü görselleri tek tek veya ZIP olarak indirin."
     },
     "pdf-screenshot": {
-      "name": "PDF Sayfa Görüntüsü",
+      "aka": "PDF Sayfa Görüntüsü",
       "shortDesc": "Sayfaların 1x, 2x veya 3x görüntüsünü alın."
     },
     "pdf-to-html": {
-      "name": "PDF'ten HTML'ye",
+      "aka": "PDF'ten HTML'ye",
       "shortDesc": "PDF metnini başlık ve paragraflarıyla HTML'ye çevirin."
     },
     "pdf-to-images": {
-      "name": "PDF'ten Görsellere",
+      "aka": "PDF'ten Görsellere",
       "shortDesc": "Sayfaları seçtiğiniz DPI ile PNG, JPG veya WebP yapın."
     },
     "pdf-to-jpg": {
-      "name": "PDF'ten JPG'ye",
+      "aka": "PDF'ten JPG'ye",
       "shortDesc": "Sayfaları ayarlanabilir kalitede JPG'ye çevirin."
     },
     "pdf-to-png": {
-      "name": "PDF'ten PNG'ye",
+      "aka": "PDF'ten PNG'ye",
       "shortDesc": "Sayfaları kayıpsız PNG'ye çevirin."
     },
     "pdf-to-text": {
-      "name": "PDF'ten Metne",
+      "aka": "PDF'ten Metne",
       "shortDesc": "PDF'teki metni okuma sırasıyla çıkarın."
     },
     "pdf-to-webp": {
-      "name": "PDF'ten WebP'ye",
+      "aka": "PDF'ten WebP'ye",
       "shortDesc": "Sayfaları küçük boyutlu WebP görsellerine çevirin."
     },
     "pptx-to-pdf": {
-      "name": "PowerPoint'ten PDF'e (PPTX)",
+      "aka": "PowerPoint'ten PDF'e (PPTX)",
       "shortDesc": "Slayt metinlerini ve notları PDF'e aktarın. Tasarım birebir korunmaz."
     },
     "text-to-pdf": {
-      "name": "Metinden PDF'e",
+      "aka": "Metinden PDF'e",
       "shortDesc": "Düz metni yazı tipi, kenar boşluğu ve satır aralığı seçerek PDF yapın."
     },
     "xlsx-to-pdf": {
-      "name": "Excel'den PDF'e",
+      "aka": "Excel'den PDF'e",
       "shortDesc": "XLSX ve CSV tablolarını cihazınızda PDF'e çevirin."
     },
     "pdf-attachments": {
-      "name": "PDF Ekleri",
+      "aka": "PDF Ekleri",
       "shortDesc": "PDF'e gömülü dosyaları görün, indirin veya yeni dosya ekleyin."
     },
     "pdf-change-password": {
-      "name": "PDF Parolasını Değiştirme",
+      "aka": "PDF Parolasını Değiştirme",
       "shortDesc": "Parolalı PDF'i açıp yeni parolayla yeniden şifreleyin."
     },
     "pdf-color-space": {
-      "name": "PDF Renk Uzayı İnceleyici",
+      "aka": "PDF Renk Uzayı İnceleyici",
       "shortDesc": "Sayfalardaki RGB, CMYK, gri ve ICC renk kullanımını bulun."
     },
     "pdf-compare": {
-      "name": "İki PDF'i Karşılaştırma",
+      "aka": "İki PDF'i Karşılaştırma",
       "shortDesc": "PDF'leri görsel piksel farkı ve metin farkıyla karşılaştırın."
     },
     "pdf-compress": {
-      "name": "PDF Sıkıştırma",
+      "aka": "PDF Sıkıştırma",
       "shortDesc": "PDF boyutunu küçültün. 72 ve 150 dpi ayarları sayfaları görsele çevirir, metin seçilemez olur; metni korumak için Lossless seçin."
     },
     "pdf-fonts": {
-      "name": "PDF Yazı Tipleri",
+      "aka": "PDF Yazı Tipleri",
       "shortDesc": "PDF'teki gömülü yazı tiplerini ve kullanıldıkları sayfaları görün."
     },
     "pdf-inspector": {
-      "name": "PDF İnceleyici",
+      "aka": "PDF İnceleyici",
       "shortDesc": "PDF'in meta verisini, yapısını, yazı tiplerini ve renklerini inceleyin."
     },
     "pdf-page-counter": {
-      "name": "PDF Sayfa Sayacı",
+      "aka": "PDF Sayfa Sayacı",
       "shortDesc": "Sayfa sayısını, yönleri ve dosya boyutunu görün."
     },
     "pdf-page-dimensions": {
-      "name": "PDF Sayfa Ölçüleri",
+      "aka": "PDF Sayfa Ölçüleri",
       "shortDesc": "Her sayfanın ölçüsünü nokta, milimetre ve inç olarak görün."
     },
     "pdf-presentation": {
-      "name": "PDF Sunum Kipi",
+      "aka": "PDF Sunum Kipi",
       "shortDesc": "PDF'i tam ekranda klavye ve süre sayacıyla sunun."
     },
     "pdf-protect": {
-      "name": "PDF'e Parola Koyma",
-      "shortDesc": "PDF'e açma parolası koyun. Yöntem eski RC4-128'dir; hassas belgeler için Dosya Şifreleme aracını kullanın."
+      "aka": "PDF'e Parola Koyma",
+      "shortDesc": "PDF'e açma parolası koyun. Yöntem eski RC4-128'dir; hassas belgeler için Encrypt File aracını kullanın."
     },
     "pdf-remove-metadata": {
-      "name": "PDF Meta Verisini Silme",
+      "aka": "PDF Meta Verisini Silme",
       "shortDesc": "Yazar, başlık ve XMP bilgilerini paylaşmadan önce silin."
     },
     "pdf-restrict": {
-      "name": "PDF İzinlerini Kısıtlama",
+      "aka": "PDF İzinlerini Kısıtlama",
       "shortDesc": "Yazdırma, kopyalama ve düzenlemeyi sahip parolasıyla kısıtlayın."
     },
     "pdf-size-analyzer": {
-      "name": "PDF Boyut Çözümleyici",
+      "aka": "PDF Boyut Çözümleyici",
       "shortDesc": "Dosya boyutunu görsel, yazı tipi ve içeriğe göre ayırın."
     },
     "pdf-structure": {
-      "name": "PDF Yapı Ağacı",
+      "aka": "PDF Yapı Ağacı",
       "shortDesc": "PDF'in iç yapısını, yer imlerini ve form alanlarını inceleyin."
     },
     "pdf-unlock": {
-      "name": "PDF Parolasını Kaldırma",
+      "aka": "PDF Parolasını Kaldırma",
       "shortDesc": "Parolasını bildiğiniz PDF'in parolasız kopyasını alın."
     },
     "pdf-version": {
-      "name": "PDF Sürümü Denetleyici",
+      "aka": "PDF Sürümü Denetleyici",
       "shortDesc": "PDF sürümünü ve web için hazırlanıp hazırlanmadığını görün."
     },
     "pdf-viewer": {
-      "name": "PDF Görüntüleyici",
+      "aka": "PDF Görüntüleyici",
       "shortDesc": "PDF'i yakınlaştırma, sayfa gezinme ve metin aramayla okuyun."
     },
     "pdf-word-counter": {
-      "name": "PDF Sözcük Sayacı",
+      "aka": "PDF Sözcük Sayacı",
       "shortDesc": "PDF'teki sözcük, karakter ve tahmini okuma süresini sayfa sayfa görün."
     },
     "pdf-add-date": {
-      "name": "PDF'e Tarih Ekleme",
+      "aka": "PDF'e Tarih Ekleme",
       "shortDesc": "Seçili sayfalara istediğiniz konum ve biçimde tarih basın."
     },
     "pdf-annotate": {
-      "name": "PDF'e Açıklama Ekleme",
+      "aka": "PDF'e Açıklama Ekleme",
       "shortDesc": "Vurgulayın, çizin, şekil ve not ekleyin."
     },
     "pdf-bates": {
-      "name": "PDF Bates Numaralama",
+      "aka": "PDF Bates Numaralama",
       "shortDesc": "Sayfalara önekli, sıralı belge numarası basın."
     },
     "pdf-editor": {
-      "name": "PDF Düzenleyici",
+      "aka": "PDF Düzenleyici",
       "shortDesc": "PDF'e yazı, çizim, şekil, vurgu ve imza ekleyin; geri alabilirsiniz."
     },
     "pdf-header-footer": {
-      "name": "PDF Üstbilgi ve Altbilgi",
+      "aka": "PDF Üstbilgi ve Altbilgi",
       "shortDesc": "Sayfa, toplam, tarih ve başlık içeren üst ve alt bilgi ekleyin."
     },
     "pdf-page-numbers": {
-      "name": "PDF Sayfa Numarası",
+      "aka": "PDF Sayfa Numarası",
       "shortDesc": "Altı konumdan birine Arap veya Roma rakamıyla sayfa numarası ekleyin."
     },
     "pdf-redact": {
-      "name": "PDF'te Bilgi Gizleme",
+      "aka": "PDF'te Bilgi Gizleme",
       "shortDesc": "Aradığınız veya işaretlediğiniz bölgeleri altında metin kalmayacak biçimde karartın."
     },
     "pdf-sign": {
-      "name": "PDF İmzalama",
+      "aka": "PDF İmzalama",
       "shortDesc": "İmzanızı çizin, yazın veya PNG olarak ekleyip sayfaya yerleştirin."
     },
     "pdf-studio": {
-      "name": "PDF Stüdyosu",
+      "aka": "PDF Stüdyosu",
       "shortDesc": "İmza, yazı, açıklama, döndürme, sıralama ve silmeyi tek yerde yapın."
     },
     "pdf-watermark": {
-      "name": "PDF Filigranı",
+      "aka": "PDF Filigranı",
       "shortDesc": "Sayfalara çapraz, ortalı veya döşeli yazı filigranı ekleyin."
     }
   }

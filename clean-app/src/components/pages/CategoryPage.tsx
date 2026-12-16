@@ -26,6 +26,7 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
       const meta = toolMeta(tool.slug);
       return (
         foldForSearch(meta.name).includes(q) ||
+        foldForSearch(meta.aka).includes(q) ||
         tool.slug.toLowerCase().includes(q) ||
         tool.keywords.some((k) => k.toLowerCase().includes(q))
       );

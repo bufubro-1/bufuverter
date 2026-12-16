@@ -85,16 +85,17 @@ describe('i18n runtime and locale completeness', () => {
     expect(buildRoutePath('/tools/word-counter/', 'en')).toBe('/en/tools/word-counter/');
   });
 
-  it('translates UI strings and tool names', () => {
+  it('translates UI strings and descriptions but keeps tool and category names in English', () => {
     expect(translate('tr', 'nav.home')).toBe('Ana sayfa');
     expect(translate('en', 'nav.home')).toBe('Home');
     expect(translate('tr', 'pages.category.toolsCount', { count: 42 })).toBe('42 araç');
-    expect(getToolMeta('pdf-merge', 'tr').name).toBe('PDF Birleştirme');
+    expect(getToolMeta('pdf-merge', 'tr').name).toBe('Merge PDF Files');
     expect(getToolMeta('pdf-merge', 'en').name).toBe('Merge PDF Files');
-    expect(getToolMeta('xlsx-to-pdf', 'tr').name).toBe("Excel'den PDF'e");
+    expect(getToolMeta('pdf-merge', 'tr').shortDesc).toMatch(/PDF'i/);
+    expect(translate('tr', 'categories.security.name')).toBe('Security');
   });
 
-  it('finds tools by Turkish name regardless of case and diacritics', () => {
+  it('finds tools by a Turkish search term regardless of case and diacritics', () => {
     setSavedLocale('tr');
     for (const q of ['birleştirme', 'BİRLEŞTİRME', 'birlestirme', 'BIRLESTIRME']) {
       expect(searchTools(q).map((t) => t.slug), q).toContain('pdf-merge');
@@ -105,7 +106,10 @@ describe('i18n runtime and locale completeness', () => {
   it('ensures all existing locale JSONs in src/i18n/locales/*.json match en.json + src/i18n/tools/*.json keys', () => {
     const canonicalEn = loadCanonicalEnglish();
     const expectedEntries = collectLeafEntries(canonicalEn);
-    const expectedKeys = expectedEntries.map((e) => e.key);
+    // Turkish entries carry a search-only `aka` in place of the English name.
+    const expectedKeys = expectedEntries
+      .map((e) => e.key.replace(/^(tools\..+)\.name$/, '$1.aka'))
+      .sort();
     const expectedPlaceholders = new Map(
       expectedEntries.map((e) => [e.key, extractPlaceholders(e.value)])
     );
@@ -120,7 +124,7 @@ describe('i18n runtime and locale completeness', () => {
     for (const file of localeFiles) {
       const data = JSON.parse(fs.readFileSync(path.join(localesDir, file), 'utf8')) as unknown;
       const actualEntries = collectLeafEntries(data);
-      const actualKeys = actualEntries.map((e) => e.key);
+      const actualKeys = actualEntries.map((e) => e.key).sort();
 
       expect(actualKeys, `${file} key set mismatch`).toEqual(expectedKeys);
 

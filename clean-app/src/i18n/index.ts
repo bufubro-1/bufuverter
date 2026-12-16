@@ -15,8 +15,9 @@ export const SUPPORTED_LOCALES: readonly LocaleInfo[] = [
   { code: 'en', nativeName: 'English' }
 ];
 
+// Tool names stay English; `aka` is the Turkish name, used only for search.
 export type LocaleDict = typeof enDict & {
-  tools: Record<string, { name: string; shortDesc?: string }>;
+  tools: Record<string, { aka?: string; shortDesc?: string }>;
 };
 
 const DICTS: Record<LocaleCode, LocaleDict> = { tr: trDict, en: enDict };
@@ -26,9 +27,7 @@ const discoveredToolLocaleModules = import.meta.glob<{
   default: Record<string, { name: string; shortDesc: string }>;
 }>('./tools/*.json', { eager: true });
 
-const mergedEnglishTools: Record<string, { name: string; shortDesc?: string }> = {
-  ...((enDict as LocaleDict).tools || {})
-};
+const mergedEnglishTools: Record<string, { name: string; shortDesc?: string }> = {};
 
 for (const mod of Object.values(discoveredToolLocaleModules)) {
   if (mod?.default && typeof mod.default === 'object') {
@@ -85,15 +84,15 @@ export function translate(
 export function getToolMeta(
   slug: string,
   locale: LocaleCode = getLocale()
-): { name: string; shortDesc: string } {
+): { name: string; shortDesc: string; aka: string } {
   const localizedEntry = DICTS[locale].tools[slug];
   const fallbackEntry = mergedEnglishTools[slug];
-  const name = localizedEntry?.name || fallbackEntry?.name || titleCaseSlug(slug);
+  const name = fallbackEntry?.name || titleCaseSlug(slug);
   const shortDesc =
     localizedEntry?.shortDesc ||
     fallbackEntry?.shortDesc ||
     `Run ${name} locally in your browser with zero uploads.`;
-  return { name, shortDesc };
+  return { name, shortDesc, aka: localizedEntry?.aka ?? '' };
 }
 
 // Case- and diacritic-insensitive, so BIRLESTIRME, birleştirme and BİRLEŞTİRME all match.

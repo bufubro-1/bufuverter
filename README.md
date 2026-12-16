@@ -46,7 +46,7 @@ Yeniden derleyin ve `dist-web/` klasörünü Pi'ye kopyalayın. Yeni sürüm, ci
 ## Bilinmesi gerekenler
 
 - Araçların içindeki bazı düğmeler İngilizcedir.
-- "HTTP İstemcisi" aracı, Gönder'e basıldığında yazılan adrese istek atar. Başka hiçbir araç dışarı bağlanmaz.
+- "HTTP Request Client" aracı, Send'e basıldığında yazılan adrese istek atar. Başka hiçbir araç dışarı bağlanmaz.
 - Listeden çıkarılan biri yeniden giriş yapamaz, ama cihazında önbelleğe alınmış araçları kullanmayı sürdürebilir.
 - Word→PDF metni ve temel biçimi aktarır, karmaşık sayfa düzenini korumaz.
 
@@ -60,6 +60,6 @@ MIT. [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) (Vishal A
 
 ## Bilinen sınırlar
 
-- "PDF'e Parola Koyma" eski RC4-128 yöntemini kullanır. Önemli dosyalar için "Dosya Şifreleme" (AES-256-GCM) aracını kullanın. Parolayı unutursanız dosya geri açılamaz.
-- PDF Sıkıştırma'nın 72 ve 150 dpi ayarları sayfaları görsele çevirir, metin seçilemez olur. Metni korumak için "Lossless" seçin.
-- Word'den PDF'e çevirme metni aktarır, karmaşık sayfa düzenini tam korumaz.
+- "Protect PDF with Password" eski RC4-128 yöntemini kullanır. Önemli dosyalar için "Encrypt File" (AES-256-GCM) aracını kullanın. Parolayı unutursanız dosya geri açılamaz.
+- "Compress PDF" aracının 72 ve 150 dpi ayarları sayfaları görsele çevirir, metin seçilemez olur. Metni korumak için "Lossless" seçin.
+- "DOCX to PDF Converter" metni aktarır, karmaşık sayfa düzenini tam korumaz.
