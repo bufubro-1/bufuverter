@@ -12,6 +12,7 @@ import {
   sortLines, stripHtmlTags, trimWhitespace,
   type DiffMode, type LoremUnit, type MarkdownDiffResult, type SortLinesMode, type TrimMode
 } from '../../engines/markdown-text';
+import { readTextFile } from '../../utils/read-text';
 
 function useCopyButton() {
   const [copied, setCopied] = useState(false);
@@ -95,7 +96,7 @@ function DiffTool({ slug, initialFile, onClearInitialFile }: { slug: string; ini
 
   useEffect(() => {
     if (!initialFile) return;
-    void initialFile.text().then((txt) => { setBefore(txt); onClearInitialFile?.(); });
+    void readTextFile(initialFile).then((txt) => { setBefore(txt); onClearInitialFile?.(); });
   }, [initialFile, onClearInitialFile]);
 
   const diffRes = useMemo(() => (isMd ? computeMarkdownDiff(before, after, mode) : computeTextDiff(before, after, mode)), [before, after, isMd, mode]);
@@ -167,7 +168,7 @@ function MarkdownSuiteTool({ slug, initialFile, onClearInitialFile }: { slug: st
 
   useEffect(() => {
     if (!initialFile) return;
-    void initialFile.text().then((txt) => { setInput(txt); onClearInitialFile?.(); });
+    void readTextFile(initialFile).then((txt) => { setInput(txt); onClearInitialFile?.(); });
   }, [initialFile, onClearInitialFile]);
 
   const sanitizedHtml = useMemo(() => renderMarkdownToSanitizedHtml(input, { gfm, breaks, math: true }), [input, gfm, breaks]);
@@ -243,7 +244,7 @@ function MarkdownSuiteTool({ slug, initialFile, onClearInitialFile }: { slug: st
           onDownload={() => downloadTextOrBytes(slug === 'markdown-to-html' ? 'output.html' : 'output.md', primaryOutput)}
           onSample={() => setInput(M33_TOOL_SAMPLES[slug] ?? M33_TOOL_SAMPLES['markdown-editor'])}
           onClear={() => setInput('')}
-          onUpload={(f) => void f.text().then(setInput)}
+          onUpload={(f) => void readTextFile(f).then(setInput)}
         />
       </div>
 
@@ -314,7 +315,7 @@ function LineOpsTool({ slug, initialFile, onClearInitialFile }: { slug: string; 
 
   useEffect(() => {
     if (!initialFile) return;
-    void initialFile.text().then((txt) => { setInput(txt); onClearInitialFile?.(); });
+    void readTextFile(initialFile).then((txt) => { setInput(txt); onClearInitialFile?.(); });
   }, [initialFile, onClearInitialFile]);
 
   const computed = useMemo(() => {
@@ -417,7 +418,7 @@ function LineOpsTool({ slug, initialFile, onClearInitialFile }: { slug: string; 
           {slug === 'text-cleaner' && <label className="inline-flex items-center gap-1 text-xs font-bold cursor-pointer"><input type="checkbox" checked={stripHtmlInClean} onChange={(e) => setStripHtmlInClean(e.target.checked)} /> Strip HTML</label>}
           <span className="jk-pill jk-pill-yellow">{computed.note}</span>
         </div>
-        <ActionBar copied={copied} onCopy={() => void copy(computed.output)} onDownload={() => downloadTextOrBytes(`${slug}.txt`, computed.output)} onSample={() => setInput(M33_TOOL_SAMPLES[slug] ?? '')} onClear={() => setInput('')} onUpload={(f) => void f.text().then(setInput)} />
+        <ActionBar copied={copied} onCopy={() => void copy(computed.output)} onDownload={() => downloadTextOrBytes(`${slug}.txt`, computed.output)} onSample={() => setInput(M33_TOOL_SAMPLES[slug] ?? '')} onClear={() => setInput('')} onUpload={(f) => void readTextFile(f).then(setInput)} />
       </div>
 
       {computed.error && <div role="alert" className="p-2.5 bg-[var(--accent-coral)] text-[#111111] border border-[var(--line)] rounded text-xs font-extrabold">{computed.error}</div>}

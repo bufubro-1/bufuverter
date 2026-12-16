@@ -10,6 +10,7 @@ import * as pdfjsLib from 'pdfjs-dist';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { resolveAssetUrl } from '../utils/assets';
 import { embedPdfFont, toPdfText, type PdfFontName } from './pdf-fonts';
+import { isolatePages, loadEditablePdf, pageXObjects } from './pdf-load';
 
 // ---------------------------------------------------------------------------
 // 1. PDF.js Offline Configuration & Document Loader
@@ -302,12 +303,14 @@ export async function findTextRedactionMatches(
   query: string,
   opts: { caseSensitive?: boolean; color?: 'black' | 'white' } = {}
 ): Promise<RedactionRect[]> {
-  const needleRaw = query.trim();
-  if (!needleRaw) return [];
-  // "İ".toLowerCase() is two characters long, which would shift every box after it.
-  const fold = (text: string) =>
-    opts.caseSensitive ? text : text.replace(/[İIı]/g, 'i').toLowerCase();
-  const needle = fold(needleRaw);
+  // PDFs split words and lines into pieces at will, so spaces are ignored.
+  // "İ".toLowerCase() is two characters long, which would shift every match after it.
+  const fold = (text: string) => {
+    const compact = text.replace(/\s+/g, '');
+    return opts.caseSensitive ? compact : compact.replace(/[İIı]/g, 'i').toLowerCase();
+  };
+  const needle = fold(query);
+  if (!needle) return [];
   const color = opts.color ?? 'black';
 
   const pdfDoc = await loadPdfJsDocument(pdfBytes);
@@ -319,55 +322,54 @@ export async function findTextRedactionMatches(
       const viewport = page.getViewport({ scale: 1 });
       const textContent = await page.getTextContent();
 
-      for (let i = 0; i < textContent.items.length; i++) {
-        const item = textContent.items[i] as {
-          str?: string;
-          transform?: number[];
-          width?: number;
-          height?: number;
-        };
-        if (!item?.str || !item.transform) continue;
-        const hay = fold(item.str);
-        let searchFrom = 0;
-        while (searchFrom < hay.length) {
-          const matchIdx = hay.indexOf(needle, searchFrom);
-          if (matchIdx === -1) break;
+      const items = textContent.items as Array<{
+        str?: string;
+        transform?: number[];
+        width?: number;
+        height?: number;
+      }>;
+      let hay = '';
+      const ownerOfChar: number[] = [];
+      items.forEach((item, i) => {
+        const text = fold(item.str ?? '');
+        hay += text;
+        for (let c = 0; c < text.length; c++) ownerOfChar.push(i);
+      });
+      const matched = new Set<number>();
+      for (let at = hay.indexOf(needle); at !== -1; at = hay.indexOf(needle, at + 1)) {
+        for (let c = at; c < at + needle.length; c++) matched.add(ownerOfChar[c]);
+      }
 
-          const tx = pdfjsLib.Util.transform(viewport.transform, item.transform);
-          const itemX = tx[4];
-          const baselineY = tx[5];
-          const fontH = Math.max(item.height || Math.hypot(tx[2], tx[3]) || 11, 8);
-          const itemW = Math.max(item.width || needle.length * fontH * 0.55, 6);
-
-          const totalChars = Math.max(1, item.str.length);
-          const startFrac = matchIdx / totalChars;
-          const lenFrac = needleRaw.length / totalChars;
-
-          const padX = 2.5;
-          const padY = 2;
-          const boxX = itemX + startFrac * itemW - padX;
-          const boxW = itemW * lenFrac + padX * 2;
-          const boxY = baselineY - fontH * 0.9 - padY;
-          const boxH = fontH * 1.2 + padY * 2;
-
-          const normX = clamp(boxX / Math.max(1, viewport.width), 0, 1);
-          const normY = clamp(boxY / Math.max(1, viewport.height), 0, 1);
-          const normW = clamp(boxW / Math.max(1, viewport.width), 0.008, 1 - normX);
-          const normH = clamp(boxH / Math.max(1, viewport.height), 0.01, 1 - normY);
-
-          rects.push({
-            id: `match-${pageNum - 1}-${i}-${matchIdx}-${Math.random().toString(36).slice(2, 6)}`,
-            pageIndex: pageNum - 1,
-            x: normX,
-            y: normY,
-            width: normW,
-            height: normH,
-            color,
-            label: item.str.slice(matchIdx, matchIdx + needleRaw.length)
-          });
-
-          searchFrom = matchIdx + Math.max(1, needle.length);
+      for (const i of matched) {
+        const { str = '', transform, width = 0, height = 0 } = items[i];
+        if (!transform) continue;
+        // Letter widths inside a piece are unknown, so cover all of it: too much is safer than too little.
+        const [a, b, c, d, x, y] = pdfjsLib.Util.transform(viewport.transform, transform);
+        const fontH = Math.max(height || Math.hypot(c, d) || 11, 8);
+        const runW = Math.max(width || str.length * fontH * 0.55, 6);
+        const along = Math.hypot(a, b) || 1;
+        const up = Math.hypot(c, d) || 1;
+        const xs: number[] = [];
+        const ys: number[] = [];
+        for (const w of [0, runW]) {
+          for (const h of [-0.3 * fontH, 0.9 * fontH]) {
+            xs.push(x + (a / along) * w + (c / up) * h);
+            ys.push(y + (b / along) * w + (d / up) * h);
+          }
         }
+        const pad = 2.5;
+        const left = clamp((Math.min(...xs) - pad) / viewport.width, 0, 1);
+        const top = clamp((Math.min(...ys) - pad) / viewport.height, 0, 1);
+        rects.push({
+          id: `match-${pageNum - 1}-${i}-${Math.random().toString(36).slice(2, 6)}`,
+          pageIndex: pageNum - 1,
+          x: left,
+          y: top,
+          width: clamp((Math.max(...xs) + pad) / viewport.width, 0, 1) - left,
+          height: clamp((Math.max(...ys) + pad) / viewport.height, 0, 1) - top,
+          color,
+          label: str
+        });
       }
     }
   } finally {
@@ -433,7 +435,9 @@ export async function exportSecureRedactedPdf(
     rectsByPage.set(r.pageIndex, arr);
   }
 
-  const srcDoc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+  const srcDoc = await loadEditablePdf(pdfBytes);
+  isolatePages(srcDoc);
+  const redactedXObjects = new Set([...rectsByPage.keys()].flatMap((i) => pageXObjects(srcDoc, i)));
   const totalPages = srcDoc.getPageCount();
   const outDoc = await PDFDocument.create();
 
@@ -459,7 +463,11 @@ export async function exportSecureRedactedPdf(
     for (let pageIndex = 0; pageIndex < totalPages; pageIndex++) {
       opts.onProgress?.(pageIndex + 1, totalPages);
       const pageRects = rectsByPage.get(pageIndex) ?? [];
-      const shouldRasterize = Boolean(opts.rasterizeAllPages || pageRects.length > 0);
+      // Pages may share one resource list, so a copied page could carry a redacted page's images.
+      const shouldRasterize =
+        opts.rasterizeAllPages ||
+        pageRects.length > 0 ||
+        pageXObjects(srcDoc, pageIndex).some((ref) => redactedXObjects.has(ref));
 
       if (!shouldRasterize) {
         const [copied] = await outDoc.copyPages(srcDoc, [pageIndex]);
@@ -684,7 +692,7 @@ export async function bakePdfAnnotations(
   items: PdfAnnotationItem[],
   pagePlan?: PdfStudioPageState[]
 ): Promise<Uint8Array> {
-  const srcDoc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+  const srcDoc = await loadEditablePdf(pdfBytes);
   const srcCount = srcDoc.getPageCount();
 
   const effectivePlan: PdfStudioPageState[] =
@@ -916,7 +924,7 @@ export async function applyWatermarkToPdf(
   pdfBytes: Uint8Array,
   opts: WatermarkOptions
 ): Promise<Uint8Array> {
-  const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+  const doc = await loadEditablePdf(pdfBytes);
   const font = await embedPdfFont(doc, 'sans-bold');
   const text = stampText(opts.text.trim() || 'CONFIDENTIAL', font);
   const layout = opts.layout ?? 'diagonal';
@@ -987,7 +995,7 @@ export async function applyPageNumbersToPdf(
   pdfBytes: Uint8Array,
   opts: PageNumberOptions = {}
 ): Promise<Uint8Array> {
-  const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+  const doc = await loadEditablePdf(pdfBytes);
   const font = await embedPdfFont(doc, 'sans');
   const total = doc.getPageCount();
   const startNumber = Math.max(1, Math.floor(opts.startNumber ?? 1));
@@ -1063,7 +1071,7 @@ export async function applyHeaderFooterToPdf(
   pdfBytes: Uint8Array,
   opts: HeaderFooterOptions
 ): Promise<Uint8Array> {
-  const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+  const doc = await loadEditablePdf(pdfBytes);
   const font = await embedPdfFont(doc, 'sans');
   const total = doc.getPageCount();
   const fontSize = clamp(opts.fontSize ?? 10, 7, 28);
@@ -1172,7 +1180,7 @@ export async function applyBatesNumberingToPdf(
   pdfBytes: Uint8Array,
   opts: BatesOptions = {}
 ): Promise<BatesResult> {
-  const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+  const doc = await loadEditablePdf(pdfBytes);
   const font = await embedPdfFont(doc, 'mono-bold');
   const prefix = opts.prefix ?? 'EXHIBIT-';
   const digits = clamp(opts.digits ?? 4, 1, 10);
@@ -1267,7 +1275,7 @@ export async function applyDateStampToPdf(
   pdfBytes: Uint8Array,
   opts: AddDateOptions = {}
 ): Promise<{ bytes: Uint8Array; stampText: string; stampedPages: number }> {
-  const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true });
+  const doc = await loadEditablePdf(pdfBytes);
   const font = await embedPdfFont(doc, 'sans-bold');
   const dateText = formatStampDate(
     opts.dateValue || new Date().toISOString().slice(0, 10),

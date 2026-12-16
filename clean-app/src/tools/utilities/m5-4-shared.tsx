@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
 import { useToolShell } from '../../components/shell/ToolShell';
+import { readTextFile } from '../../utils/read-text';
 
 export interface ExportSpec {
   content: string;
@@ -10,13 +11,7 @@ export interface ExportSpec {
 }
 
 export function readFileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') return file.text();
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
-    reader.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 export function triggerDownload(spec: ExportSpec): void {

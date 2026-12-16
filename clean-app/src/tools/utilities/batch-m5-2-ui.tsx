@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { AlertTriangle, Check, Copy, Download } from 'lucide-react';
 import type { ToolComponentProps } from '../../types/tool';
 import { useToolShell } from '../../components/shell/ToolShell';
+import { readTextFile } from '../../utils/read-text';
 
 const BatchM52UiA = lazy(() => import('./batch-m5-2-ui-a'));
 const BatchM52UiB = lazy(() => import('./batch-m5-2-ui-b'));
@@ -20,13 +21,7 @@ export const M52_GROUP_A_SLUGS = new Set([
 ]);
 
 export function readM52FileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') return file.text();
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(typeof r.result === 'string' ? r.result : '');
-    r.onerror = () => reject(r.error ?? new Error('Failed to read file'));
-    r.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 export function M52ErrorBox({ message }: { message: string }) {

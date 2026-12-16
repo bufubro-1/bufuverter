@@ -9,6 +9,7 @@ import { BatchM53GrowthPanel, type GrowthMode } from './batch-m5-3-growth-ui';
 import { BatchM53RatesPanel, type RatesMode } from './batch-m5-3-rates-ui';
 import { BatchM53EverydayPanel, type EverydayMode } from './batch-m5-3-everyday-ui';
 import { BatchM53BillsPanel, type BillsMode } from './batch-m5-3-bills-ui';
+import { readTextFile } from '../../utils/read-text';
 
 const CURRENCY_SYMBOLS = [
   { symbol: '$', label: '$ USD' },
@@ -19,13 +20,7 @@ const CURRENCY_SYMBOLS = [
 ] as const;
 
 function readFileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') return file.text();
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
-    reader.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 export default function BatchM53Ui({ tool, initialFile, onClearInitialFile }: ToolComponentProps) {

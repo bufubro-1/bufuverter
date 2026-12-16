@@ -21,6 +21,7 @@ import {
   type DuplicateFileInput
 } from '../../engines/zip-binary-engine';
 import { useToolShell } from '../../components/shell/ToolShell';
+import { readTextFile } from '../../utils/read-text';
 
 function downloadBytes(bytes: Uint8Array, name: string, mime: string) {
   const copy = new Uint8Array(bytes.byteLength);
@@ -50,7 +51,7 @@ export function FileCompareTool({ initialFile, onClearInitialFile }: { initialFi
   const loadIntoSlot = useCallback(async (slot: 'a' | 'b', f: File) => {
     if (slot === 'a') setFileA(f);
     else setFileB(f);
-    const txt = f.size <= 2 * 1024 * 1024 ? await f.text() : '';
+    const txt = f.size <= 2 * 1024 * 1024 ? await readTextFile(f) : '';
     if (slot === 'a') setTextA(txt);
     else setTextB(txt);
     setOffset(0);

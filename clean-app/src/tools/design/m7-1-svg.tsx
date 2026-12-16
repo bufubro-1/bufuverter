@@ -17,15 +17,10 @@ import {
   downloadTextFile,
   rasterizeSvgToPngBlob
 } from './m7-1-shared';
+import { readTextFile } from '../../utils/read-text';
 
 function readFileAsText(file: File): Promise<string> {
-  if (typeof file.text === 'function') return file.text();
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(typeof r.result === 'string' ? r.result : '');
-    r.onerror = () => reject(r.error ?? new Error('Failed to read SVG'));
-    r.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 function parseSvgDimensions(safeSvg: string): { width: number; height: number } {

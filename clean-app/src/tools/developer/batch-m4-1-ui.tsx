@@ -6,6 +6,7 @@ import {
   ASCII_TABLE, M41_TOOL_CONFIGS, UNICODE_QUICK_REF, encodeBase64Bytes, inspectUnicode, playMorseAudio, runM41Conversion,
   type AsciiFormat, type HexSeparator, type HtmlEncodeMode, type M41Direction, type M41RunOptions, type MorsePlaybackHandle, type UnicodeEscapeStyle
 } from '../../engines/encoding-base';
+import { readTextFile } from '../../utils/read-text';
 
 const SM_RADIUS = { borderRadius: 'var(--radius-sm)' } as const;
 
@@ -167,7 +168,7 @@ function UnicodeInspectorView({ initialFile, onClearInitialFile }: { initialFile
 
   useEffect(() => {
     if (initialFile) {
-      void initialFile.text().then((c) => setText(c.slice(0, 4096))).finally(() => onClearInitialFile?.());
+      void readTextFile(initialFile).then((c) => setText(c.slice(0, 4096))).finally(() => onClearInitialFile?.());
     }
   }, [initialFile]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -316,7 +317,7 @@ function ConverterWorkspace({ slug, initialFile, onClearInitialFile }: { slug: s
       return;
     }
     setBinaryFile(null);
-    setInput(await file.text());
+    setInput(await readTextFile(file));
   };
 
   useEffect(() => {

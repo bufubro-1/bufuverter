@@ -77,6 +77,8 @@ export interface TextTransformOptions {
   stripCombining?: boolean;
   unflipUpsideDown?: boolean;
   foldAccents?: boolean;
+  /** i/İ and ı/I instead of i/I; prose modes only, never identifiers. */
+  turkish?: boolean;
 }
 
 const TITLE_MINOR_WORDS = new Set([
@@ -233,15 +235,15 @@ export function toPathCase(input: string, perLine = true): string {
   );
 }
 
-export function toSentenceCase(input: string): string {
+export function toSentenceCase(input: string, locale = 'en'): string {
   if (!input) return '';
-  const lower = input.toLowerCase();
+  const lower = input.toLocaleLowerCase(locale);
   let capNext = true;
   let result = '';
 
   for (const ch of lower) {
     if (capNext && /\p{L}/u.test(ch)) {
-      result += ch.toUpperCase();
+      result += ch.toLocaleUpperCase(locale);
       capNext = false;
     } else {
       result += ch;
@@ -255,7 +257,7 @@ export function toSentenceCase(input: string): string {
   return result;
 }
 
-export function toTitleCase(input: string): string {
+export function toTitleCase(input: string, locale = 'en'): string {
   if (!input) return '';
   return input
     .split(/(\r?\n)/)
@@ -277,11 +279,11 @@ export function toTitleCase(input: string): string {
         const isFirst = idx === 0;
         const isLast = idx === wordMatches.length - 1;
         const afterMajorPunct = /[:.!?—–]\s*$/.test(prefix);
-        const lowerWord = rawWord.toLowerCase();
+        const lowerWord = rawWord.toLocaleLowerCase(locale);
 
         if (isFirst || isLast || afterMajorPunct || !TITLE_MINOR_WORDS.has(lowerWord)) {
           const chars = [...lowerWord];
-          out += chars[0].toUpperCase() + chars.slice(1).join('');
+          out += chars[0].toLocaleUpperCase(locale) + chars.slice(1).join('');
         } else {
           out += lowerWord;
         }
@@ -293,12 +295,12 @@ export function toTitleCase(input: string): string {
     .join('');
 }
 
-export function toAlternatingCase(input: string): string {
+export function toAlternatingCase(input: string, locale = 'en'): string {
   let upper = false;
   let result = '';
   for (const ch of input) {
     if (/\p{L}/u.test(ch)) {
-      result += upper ? ch.toUpperCase() : ch.toLowerCase();
+      result += upper ? ch.toLocaleUpperCase(locale) : ch.toLocaleLowerCase(locale);
       upper = !upper;
     } else {
       result += ch;
@@ -307,11 +309,11 @@ export function toAlternatingCase(input: string): string {
   return result;
 }
 
-export function toInverseCase(input: string): string {
+export function toInverseCase(input: string, locale = 'en'): string {
   let result = '';
   for (const ch of input) {
-    const up = ch.toUpperCase();
-    const low = ch.toLowerCase();
+    const up = ch.toLocaleUpperCase(locale);
+    const low = ch.toLocaleLowerCase(locale);
     if (ch === up && ch !== low) {
       result += low;
     } else if (ch === low && ch !== up) {
@@ -349,7 +351,7 @@ export function toSlug(
   });
 }
 
-export function convertCase(input: string, mode: CaseMode, perLine = true): string {
+export function convertCase(input: string, mode: CaseMode, perLine = true, locale = 'en'): string {
   switch (mode) {
     case 'camel':
       return toCamelCase(input, perLine);
@@ -366,17 +368,17 @@ export function convertCase(input: string, mode: CaseMode, perLine = true): stri
     case 'path':
       return toPathCase(input, perLine);
     case 'sentence':
-      return toSentenceCase(input);
+      return toSentenceCase(input, locale);
     case 'title':
-      return toTitleCase(input);
+      return toTitleCase(input, locale);
     case 'upper':
-      return input.toUpperCase();
+      return input.toLocaleUpperCase(locale);
     case 'lower':
-      return input.toLowerCase();
+      return input.toLocaleLowerCase(locale);
     case 'alternating':
-      return toAlternatingCase(input);
+      return toAlternatingCase(input, locale);
     case 'inverse':
-      return toInverseCase(input);
+      return toInverseCase(input, locale);
   }
 }
 
@@ -927,6 +929,7 @@ export function transformText(
   options: TextTransformOptions = {}
 ): string {
   const perLine = options.perLine ?? true;
+  const locale = options.turkish ? 'tr' : 'en';
 
   switch (slug) {
     case 'camel-case':
@@ -944,13 +947,13 @@ export function transformText(
     case 'path-case':
       return toPathCase(input, perLine);
     case 'lowercase':
-      return input.toLowerCase();
+      return input.toLocaleLowerCase(locale);
     case 'uppercase':
-      return input.toUpperCase();
+      return input.toLocaleUpperCase(locale);
     case 'sentence-case':
-      return toSentenceCase(input);
+      return toSentenceCase(input, locale);
     case 'title-case':
-      return toTitleCase(input);
+      return toTitleCase(input, locale);
     case 'slug-generator':
       return toSlug(input, {
         separator: options.separator,
@@ -959,7 +962,7 @@ export function transformText(
         perLine
       });
     case 'case-converter':
-      return convertCase(input, options.caseMode ?? 'title', perLine);
+      return convertCase(input, options.caseMode ?? 'title', perLine, locale);
     case 'bold-text-generator':
       return toBoldText(input, options.boldVariant ?? 'serif');
     case 'italic-text-generator':

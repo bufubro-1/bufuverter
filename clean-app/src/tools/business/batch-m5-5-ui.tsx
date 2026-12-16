@@ -5,15 +5,10 @@ import { useToolShell } from '../../components/shell/ToolShell';
 import { M55_CURRENCIES, type M55ResultMeta } from './m5-5-shared';
 import { M55CalcCommercePanel, type CommerceCalcMode } from './m5-5-calc-commerce';
 import { M55CalcCompPanel, type CompCalcMode } from './m5-5-calc-comp';
+import { readTextFile } from '../../utils/read-text';
 
 function readFileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') return file.text();
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
-    reader.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: ToolComponentProps) {

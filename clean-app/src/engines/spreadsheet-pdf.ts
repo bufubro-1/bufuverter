@@ -1,6 +1,7 @@
 import ExcelJS from 'exceljs';
 import Papa from 'papaparse';
 import { PDFDocument } from 'pdf-lib';
+import { readTextFile } from '../utils/read-text';
 
 export interface SpreadsheetCell {
   text: string;
@@ -40,7 +41,7 @@ export async function readSpreadsheet(file: File): Promise<SpreadsheetSheet[]> {
   if (!/\.(xlsx|csv)$/i.test(file.name)) throw new Error('Choose an .xlsx or .csv file.');
   if (file.size > 20 * 1024 * 1024) throw new Error('Choose a spreadsheet smaller than 20 MB.');
   if (/\.csv$/i.test(file.name)) {
-    const result = Papa.parse<string[]>(await file.text(), { skipEmptyLines: true, transform: (v) => v });
+    const result = Papa.parse<string[]>(await readTextFile(file), { skipEmptyLines: true, transform: (v) => v });
     if (result.errors.some((error) => error.type !== 'Delimiter')) throw new Error('The CSV could not be parsed.');
     const rows = result.data;
     const width = rows.reduce((max, row) => Math.max(max, row.length), 0);

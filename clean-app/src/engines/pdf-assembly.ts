@@ -2,6 +2,7 @@ import { PDFDocument, PageSizes, StandardFonts, degrees, rgb, type PDFFont } fro
 import { zipSync } from 'fflate';
 import * as pdfjsLib from 'pdfjs-dist';
 import { resolveAssetUrl } from '../utils/assets';
+import { isolatePages, loadEditablePdf } from './pdf-load';
 
 export type PdfUnit = 'pt' | 'mm' | 'in';
 
@@ -344,7 +345,7 @@ export async function mergePdfs(
   }
   const merged = await PDFDocument.create();
   for (const item of items) {
-    const src = await PDFDocument.load(item.bytes, { ignoreEncryption: true });
+    const src = await loadEditablePdf(item.bytes);
     const count = src.getPageCount();
     let indices = Array.from({ length: count }, (_, i) => i);
     if (item.pageRange && item.pageRange.trim() && !/^all$/i.test(item.pageRange.trim())) {
@@ -353,6 +354,7 @@ export async function mergePdfs(
         indices = parsed.indices;
       }
     }
+    if (indices.length < count) isolatePages(src);
     const copied = await merged.copyPages(src, indices);
     for (const p of copied) merged.addPage(p);
   }
@@ -371,7 +373,7 @@ export async function splitPdf(
     baseName?: string;
   }
 ): Promise<PdfSplitOutput[]> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
   const total = src.getPageCount();
   const base = (options.baseName || 'document').replace(/\.pdf$/i, '');
   const groups: Array<{ indices: number[]; label: string }> = [];
@@ -407,6 +409,7 @@ export async function splitPdf(
     }
   }
 
+  isolatePages(src);
   const outputs: PdfSplitOutput[] = [];
   for (let i = 0; i < groups.length; i++) {
     const g = groups[i];
@@ -436,7 +439,7 @@ export async function rotatePdfPages(
   bytes: Uint8Array,
   perPageDelta: Record<number, number> | number
 ): Promise<Uint8Array> {
-  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const doc = await loadEditablePdf(bytes);
   const pages = doc.getPages();
   pages.forEach((page, idx) => {
     const delta = typeof perPageDelta === 'number' ? perPageDelta : (perPageDelta[idx] ?? 0);
@@ -460,7 +463,8 @@ export async function organizePdfPages(
   if (items.length === 0) {
     throw new Error('At least one page must remain in the output PDF.');
   }
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
+  isolatePages(src);
   const total = src.getPageCount();
   const firstSize = total > 0 ? src.getPage(0).getSize() : { width: PageSizes.Letter[0], height: PageSizes.Letter[1] };
 
@@ -493,7 +497,7 @@ export async function reorderPdfPages(bytes: Uint8Array, order0Based: number[]):
 }
 
 export async function deletePdfPages(bytes: Uint8Array, deleteIndices0Based: number[]): Promise<Uint8Array> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
   const total = src.getPageCount();
   const removeSet = new Set(deleteIndices0Based);
   const kept = Array.from({ length: total }, (_, i) => i).filter((i) => !removeSet.has(i));
@@ -511,7 +515,7 @@ export async function extractPdfPages(bytes: Uint8Array, extractIndices0Based: n
 }
 
 export async function extractOddEvenPdf(bytes: Uint8Array, mode: 'odd' | 'even'): Promise<Uint8Array> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
   const total = src.getPageCount();
   const indices: number[] = [];
   for (let i = 0; i < total; i++) {
@@ -526,7 +530,7 @@ export async function extractOddEvenPdf(bytes: Uint8Array, mode: 'odd' | 'even')
 }
 
 export async function reversePdfPages(bytes: Uint8Array): Promise<Uint8Array> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
   const total = src.getPageCount();
   const reversed = Array.from({ length: total }, (_, i) => total - 1 - i);
   return reorderPdfPages(bytes, reversed);
@@ -540,7 +544,7 @@ export async function duplicatePdfPages(
     pageCopies?: number[];
   }
 ): Promise<Uint8Array> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
   const total = src.getPageCount();
   const indices: number[] = [];
 
@@ -568,8 +572,10 @@ export async function interleavePdfs(
   bytesB: Uint8Array,
   options: { reverseB?: boolean } = {}
 ): Promise<Uint8Array> {
-  const docA = await PDFDocument.load(bytesA, { ignoreEncryption: true });
-  const docB = await PDFDocument.load(bytesB, { ignoreEncryption: true });
+  const docA = await loadEditablePdf(bytesA);
+  const docB = await loadEditablePdf(bytesB);
+  isolatePages(docA);
+  isolatePages(docB);
   const countA = docA.getPageCount();
   const countB = docB.getPageCount();
 
@@ -605,7 +611,7 @@ export async function cropPdfPages(
     syncMediaBox?: boolean;
   }
 ): Promise<Uint8Array> {
-  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const doc = await loadEditablePdf(bytes);
   const unit = options.unit ?? 'pt';
   const topPt = Math.max(0, unitToPoints(options.top, unit));
   const rightPt = Math.max(0, unitToPoints(options.right, unit));
@@ -653,7 +659,8 @@ export async function addPdfMargins(
     pageIndices?: number[];
   }
 ): Promise<Uint8Array> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
+  isolatePages(src);
   const out = await PDFDocument.create();
   const unit = options.unit ?? 'pt';
   const topPt = Math.max(0, unitToPoints(options.top, unit));
@@ -724,7 +731,7 @@ export async function resizePdfPages(
     fit?: 'contain' | 'cover' | 'stretch';
   }
 ): Promise<Uint8Array> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
   const out = await PDFDocument.create();
   const [baseW, baseH] = resolvePageSizeDimensions(
     options.preset,
@@ -788,7 +795,7 @@ export async function createNUpPdf(
     drawBorders?: boolean;
   }
 ): Promise<Uint8Array> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
   const out = await PDFDocument.create();
   const [baseW, baseH] = resolvePageSizeDimensions(options.sheetPreset ?? 'A4');
 
@@ -913,7 +920,7 @@ export async function createBookletPdf(
     drawFoldLine?: boolean;
   } = {}
 ): Promise<{ bytes: Uint8Array; plan: BookletSheetPlan[]; paddedCount: number }> {
-  const src = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const src = await loadEditablePdf(bytes);
   const sourceCount = src.getPageCount();
   const { paddedCount, sides } = computeBookletImposition(sourceCount);
   const out = await PDFDocument.create();
@@ -973,7 +980,7 @@ export async function flattenPdfForms(bytes: Uint8Array): Promise<{
   flattenedFieldCount: number;
   hadForms: boolean;
 }> {
-  const doc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const doc = await loadEditablePdf(bytes);
   let flattenedFieldCount = 0;
   let hadForms = false;
   try {

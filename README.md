@@ -41,7 +41,7 @@ Gizli pencerede adresi açın: araçlar değil, giriş ekranı gelmeli.
 
 ## Güncelleme
 
-Yeniden derleyin ve `dist-web/` klasörünü Pi'ye kopyalayın. Yeni sürüm, cihazdaki açık Bufuverter sekmeleri kapatılınca etkinleşir.
+Yeniden derleyin ve `dist-web/` klasörünü Pi'ye kopyalayın. Ardından Pi'de `docker compose restart web` çalıştırın; klasör silinip yeniden oluşturulduysa sunucu eskisini göstermeyi sürdürür. Yeni sürüm, cihazdaki açık Bufuverter sekmeleri kapatılınca etkinleşir.
 
 ## Bilinmesi gerekenler
 

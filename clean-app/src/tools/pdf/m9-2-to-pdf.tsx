@@ -21,6 +21,7 @@ import {
   revokeThumbs,
   type BuiltPdfPreview
 } from './m9-2-shared';
+import { readTextFile } from '../../utils/read-text';
 
 export { DocxToPdfTool, PptxToPdfTool } from './m9-2-office-to-pdf';
 
@@ -403,8 +404,7 @@ export function MarkupTextToPdfTool({
   useEffect(() => {
     if (initialFile && initialFile !== handledInitialRef.current) {
       handledInitialRef.current = initialFile;
-      void initialFile
-        .text()
+      void readTextFile(initialFile)
         .then((txt) => {
           setSourceText(txt);
           setFileName(initialFile.name);
@@ -436,7 +436,7 @@ export function MarkupTextToPdfTool({
         onChange={(e) => {
           const f = e.target.files?.[0];
           if (f) {
-            void f.text().then((txt) => {
+            void readTextFile(f).then((txt) => {
               setSourceText(txt);
               setFileName(f.name);
               void convertNow(txt, f.name, opts);

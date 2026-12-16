@@ -12,6 +12,7 @@ import {
   type SqlFormatLanguage,
   type SqlInsertDialect
 } from '../../engines/code-formatters';
+import { readTextFile } from '../../utils/read-text';
 
 const TOKEN_CLASSES: Record<HighlightTokenType, string> = {
   plain: 'text-[var(--ink)]',
@@ -52,15 +53,7 @@ const INITIAL_OPTS: M42RunOptions = {
 };
 
 function readFileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') {
-    return file.text();
-  }
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
-    reader.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 function ToggleOpt({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {

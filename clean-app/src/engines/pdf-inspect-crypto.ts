@@ -23,6 +23,7 @@ import {
 import * as pdfjsLib from 'pdfjs-dist';
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import { resolveAssetUrl } from '../utils/assets';
+import { loadEditablePdf } from './pdf-load';
 
 interface PromiseWithResolversPolyfill<T> {
   promise: Promise<T>;
@@ -594,10 +595,7 @@ export async function compressPdf(
   const originalBytes = pdfBytes.byteLength;
 
   if (preset === 'lossless') {
-    const doc = await PDFDocument.load(pdfBytes, {
-      ignoreEncryption: true,
-      updateMetadata: false
-    });
+    const doc = await loadEditablePdf(pdfBytes, { updateMetadata: false });
     if (options.pruneMetadata !== false && doc.catalog.has(PDFName.of('Metadata'))) {
       const ref = doc.catalog.get(PDFName.of('Metadata'));
       doc.catalog.delete(PDFName.of('Metadata'));
@@ -1397,7 +1395,7 @@ export interface PdfMetadataSnapshot {
 }
 
 export async function inspectPdfMetadata(pdfBytes: Uint8Array): Promise<PdfMetadataSnapshot> {
-  const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true, updateMetadata: false });
+  const doc = await loadEditablePdf(pdfBytes, { updateMetadata: false });
   const xmpObj = doc.catalog.lookup(PDFName.of('Metadata'));
   const hasXmpMetadata = doc.catalog.has(PDFName.of('Metadata'));
   const xmpBytes = xmpObj instanceof PDFStream ? xmpObj.sizeInBytes() : 0;
@@ -1431,7 +1429,7 @@ export async function removePdfMetadata(pdfBytes: Uint8Array): Promise<{
   removedFields: string[];
 }> {
   const before = await inspectPdfMetadata(pdfBytes);
-  const doc = await PDFDocument.load(pdfBytes, { ignoreEncryption: true, updateMetadata: false });
+  const doc = await loadEditablePdf(pdfBytes, { updateMetadata: false });
   const removedFields: string[] = [];
 
   if (doc.catalog.has(PDFName.of('Metadata'))) {
@@ -1531,7 +1529,7 @@ export async function addPdfAttachment(
   fileBytes: Uint8Array,
   options: { mimeType?: string; description?: string } = {}
 ): Promise<Uint8Array> {
-  const doc = await PDFDocument.load(pdfBytes, { updateMetadata: false });
+  const doc = await loadEditablePdf(pdfBytes, { updateMetadata: false });
   await doc.attach(fileBytes, filename, {
     mimeType: options.mimeType || 'application/octet-stream',
     description: options.description || ''

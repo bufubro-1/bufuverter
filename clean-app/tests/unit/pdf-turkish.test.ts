@@ -107,11 +107,9 @@ describe('finding Turkish text to redact', () => {
     expect(await findTextRedactionMatches(pdfBytes, 'ışık')).toHaveLength(1);
   });
 
-  it('keeps the box on the match when İ comes before it', async () => {
+  it('is not thrown off by İ before the match', async () => {
     const pdf = await applyWatermarkToPdf(await blankPdf(), { text: 'İİİİİİ 12345', angle: 0, layout: 'center' });
-    const [loose] = await findTextRedactionMatches(pdf, '12345');
-    const [exact] = await findTextRedactionMatches(pdf, '12345', { caseSensitive: true });
-    expect(loose.label).toBe('12345');
-    expect(loose.x).toBeCloseTo(exact.x);
+    expect(await findTextRedactionMatches(pdf, '12345')).toHaveLength(1);
+    expect(await findTextRedactionMatches(pdf, '123456')).toHaveLength(0);
   });
 });

@@ -10,6 +10,7 @@ import {
   Trash2
 } from 'lucide-react';
 import type { ToolComponentProps } from '../../types/tool';
+import { getLocale } from '../../i18n';
 import { useToolShell } from '../../components/shell/ToolShell';
 import {
   FANCY_STYLES,
@@ -22,6 +23,7 @@ import {
   type TextToolSlug,
   type TextTransformOptions
 } from '../../engines/text-transform';
+import { readTextFile } from '../../utils/read-text';
 
 const CASE_MODES: readonly { id: CaseMode; label: string }[] = [
   { id: 'camel', label: 'camelCase' },
@@ -47,6 +49,14 @@ const IDENTIFIER_SLUGS = new Set<TextToolSlug>([
   'kebab-case',
   'dot-case',
   'path-case'
+]);
+
+const PROSE_CASE_SLUGS = new Set<TextToolSlug>([
+  'uppercase',
+  'lowercase',
+  'title-case',
+  'sentence-case',
+  'case-converter'
 ]);
 
 const DEFAULT_OPTIONS: TextTransformOptions = {
@@ -103,7 +113,10 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [input, setInput] = useState<string>(() => getDefaultSample(slug));
-  const [options, setOptions] = useState<TextTransformOptions>(DEFAULT_OPTIONS);
+  const [options, setOptions] = useState<TextTransformOptions>(() => ({
+    ...DEFAULT_OPTIONS,
+    turkish: getLocale() === 'tr'
+  }));
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [loadedFileName, setLoadedFileName] = useState<string | null>(null);
 
@@ -116,7 +129,7 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
   const loadFile = useCallback(
     async (file: File) => {
       try {
-        setInput(await file.text());
+        setInput(await readTextFile(file));
         setLoadedFileName(file.name);
       } catch {
         setStatusText(`Failed to read ${file.name}`);
@@ -142,10 +155,10 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
       slug === 'case-converter'
         ? CASE_MODES.map((m) => ({
             ...m,
-            output: convertCase(input, m.id, options.perLine ?? true)
+            output: convertCase(input, m.id, options.perLine ?? true, options.turkish ? 'tr' : 'en')
           }))
         : [],
-    [slug, input, options.perLine]
+    [slug, input, options.perLine, options.turkish]
   );
 
   useEffect(() => {
@@ -304,6 +317,11 @@ export function BatchM31Tool({ tool, initialFile, onClearInitialFile }: ToolComp
         {(IDENTIFIER_SLUGS.has(slug) || slug === 'case-converter' || slug === 'slug-generator') &&
           renderToggle('Line-by-line', options.perLine ?? true, (v) =>
             setOptions((o) => ({ ...o, perLine: v }))
+          )}
+
+        {PROSE_CASE_SLUGS.has(slug) &&
+          renderToggle('Turkish letters (i → İ, I → ı)', options.turkish ?? false, (v) =>
+            setOptions((o) => ({ ...o, turkish: v }))
           )}
 
         {slug === 'slug-generator' && (

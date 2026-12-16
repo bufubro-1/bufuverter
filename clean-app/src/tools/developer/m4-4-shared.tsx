@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { AlertTriangle, Check, Copy, Download } from 'lucide-react';
+import { readTextFile } from '../../utils/read-text';
 
 export const SM_RADIUS = { borderRadius: 'var(--radius-sm)' } as const;
 
@@ -16,15 +17,7 @@ export function downloadTextFile(filename: string, content: string, mime = 'text
 }
 
 export function readFileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') {
-    return file.text();
-  }
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
-    reader.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 export function readFileBytes(file: File): Promise<Uint8Array> {

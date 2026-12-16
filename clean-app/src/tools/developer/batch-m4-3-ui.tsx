@@ -20,17 +20,10 @@ import {
   UrlParserTool,
   UtmBuilderTool
 } from './batch-m4-3-ui-b';
+import { readTextFile } from '../../utils/read-text';
 
 function readFileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') {
-    return file.text();
-  }
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
-    reader.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 export default function BatchM43Ui({ tool, initialFile, onClearInitialFile }: ToolComponentProps) {

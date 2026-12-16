@@ -389,7 +389,7 @@ export default function App() {
 
       {globalDragOver && (
         <div className="jk-global-drop-overlay">
-          <div className="text-center space-y-2 p-6 bg-white border border-[var(--line)] rounded-xl">
+          <div className="text-center space-y-2 p-6 bg-[var(--surface)] border border-[var(--line)] rounded-xl">
             <div className="text-2xl font-black">{t('home.dropTitle')}</div>
             <div className="text-sm font-bold">{t('home.dropSubtitle')}</div>
           </div>

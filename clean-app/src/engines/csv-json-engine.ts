@@ -1,6 +1,7 @@
 import Papa from 'papaparse';
 import { diffJson as diffJsonLib, diffLines } from 'diff';
 import { dump as yamlDump, load as yamlLoad } from 'js-yaml';
+import { readTextFile } from '../utils/read-text';
 
 // ============================================================================
 // Common Helpers
@@ -17,15 +18,7 @@ export function formatByteSize(bytes: number): string {
 }
 
 export function readFileAsText(file: File): Promise<string> {
-  if (typeof file.text === 'function') {
-    return file.text();
-  }
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
-    reader.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 export function decodeDelimiterToken(token: string): string {

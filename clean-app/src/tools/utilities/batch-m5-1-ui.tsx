@@ -24,6 +24,7 @@ import {
   type BytesStandard,
   type UnitFamilyId
 } from '../../engines/unit-converters';
+import { readTextFile } from '../../utils/read-text';
 
 const FAMILY_ORDER: readonly UnitFamilyId[] = [
   'length',
@@ -61,13 +62,7 @@ const RES_PRESETS = [
 ] as const;
 
 function readFileText(file: File): Promise<string> {
-  if (typeof file.text === 'function') return file.text();
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(typeof reader.result === 'string' ? reader.result : '');
-    reader.onerror = () => reject(reader.error ?? new Error('Failed to read file'));
-    reader.readAsText(file);
-  });
+  return readTextFile(file);
 }
 
 function formatByteEstimate(bytes: number): string {

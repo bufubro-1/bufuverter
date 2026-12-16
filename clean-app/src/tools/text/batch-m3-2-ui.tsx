@@ -22,6 +22,7 @@ import {
   type NumberExtractResult,
   type WhitespaceToken
 } from '../../engines/text-analyze';
+import { readTextFile } from '../../utils/read-text';
 
 function isNumberResult(res: unknown): res is NumberExtractResult {
   return Boolean(res && typeof res === 'object' && 'numericValues' in res);
@@ -199,7 +200,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
   useEffect(() => {
     if (!initialFile) return;
     let cancelled = false;
-    initialFile.text().then((content) => {
+    readTextFile(initialFile).then((content) => {
       if (cancelled) return;
       setText(content);
       setLoadedFileName(initialFile.name);
@@ -253,7 +254,7 @@ export default function TextAnalyzeToolsUi({ tool, initialFile, onClearInitialFi
         aria-label="Load text file"
         onChange={(e) => {
           const f = e.target.files?.[0];
-          if (f) void f.text().then((c) => { setText(c); setLoadedFileName(f.name); });
+          if (f) void readTextFile(f).then((c) => { setText(c); setLoadedFileName(f.name); });
           e.target.value = '';
         }}
       />
