@@ -1,71 +1,106 @@
 # Bufuverter
 
-Görsel, PDF, veri, geliştirici, metin, dosya, yardımcı ve güvenlik kategorilerinde 458 araç.
-Dosyalar tarayıcıda işlenir, sunucuya gönderilmez. Site bir kez açıldıktan sonra internetsiz de çalışır.
+458 file, text and developer tools that run entirely in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline.
 
-## Derleme
+![Bufuverter home page](docs/screenshot.png)
 
-Node kurmak gerekmez; derleme Docker içinde yapılır.
+## Tools
 
-```bash
-docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/clean-app:/app" -w /app node:22-slim sh -c "npm ci --ignore-scripts && npm run build"
-```
+| Category | Tools | Examples |
+| --- | ---: | --- |
+| Images | 98 | Convert, compress, resize, crop, annotate, redact |
+| PDF | 62 | Merge, split, compress, sign, redact, Word/Excel/Markdown to PDF |
+| Data | 25 | Format, validate and convert JSON, CSV and TSV |
+| Developer | 106 | Encoders, formatters, regex tester, JWT tools, playgrounds |
+| Text | 63 | Case conversion, word count, diff, Markdown |
+| Files | 13 | ZIP archives, hex viewer, batch rename, file comparison |
+| Utilities | 90 | Unit converters, calculators, timers, QR codes and barcodes |
+| Security | 21 | File encryption, password and key generators, TOTP, EXIF removal |
 
-Çıktı `clean-app/dist-web/` klasörüne yazılır.
+Some tools appear in more than one category.
 
-## Bu bilgisayarda deneme
+## Features
 
-```bash
-docker run --rm -p 127.0.0.1:8080:8080 -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" -v "$PWD/clean-app/dist-web:/srv:ro" caddy:2.11.9-alpine
-```
+- **Private:** no uploads, accounts, analytics or external APIs. The only tool that contacts another server is HTTP Request Client, and only when you press Send.
+- **Offline:** a service worker stores the whole app (about 18 MB) on the first visit.
+- **Turkish and English:** the Turkish interface keeps tool names in English; controls inside the tools are in English in both languages. Generated PDFs support Turkish characters.
+- **Convenient:** search with <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, drop a file to see matching tools, save favorites, and switch between light and dark themes.
 
-Ardından <http://localhost:8080> adresini açın.
+## Run it locally
 
-## Raspberry Pi'de yayın
+You only need Docker. Run these commands from the repository root.
 
-Pi'de panelden yönetilen bir Cloudflare Tunnel'ın (`cloudflared`, host ağında) çalıştığı varsayılır. Sıra önemli: önce giriş ekranı, sonra adres.
+1. Build the app. The output goes to `clean-app/dist-web/`.
 
-1. **Dosyalar:** `compose.yaml`, `Caddyfile` ve derlenmiş `dist-web/` Pi'de aynı klasörde durur. Orada başlatın:
+   ```bash
+   docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD/clean-app:/app" -w /app node:22-slim sh -c "npm ci --ignore-scripts && npm run build"
+   ```
+
+2. Serve it, then open <http://localhost:8080>.
+
+   ```bash
+   docker run --rm -p 127.0.0.1:8080:8080 -v "$PWD/Caddyfile:/etc/caddy/Caddyfile:ro" -v "$PWD/clean-app/dist-web:/srv:ro" caddy:2.11.9-alpine
+   ```
+
+## Self-host it
+
+The server only delivers static files, so a Raspberry Pi is enough. This setup publishes the app through Cloudflare Tunnel and limits access to an email allowlist, without opening any router ports.
+
+You need a domain on Cloudflare and a dashboard-managed `cloudflared` tunnel running on the server with host networking.
+
+1. Put `compose.yaml`, `Caddyfile` and the built `dist-web/` folder in one directory on the server, then start it there:
 
    ```bash
    docker compose up -d
    ```
 
-   Site yalnızca Pi'nin içinden, `http://localhost:8088` adresinden açılır.
+   The app is now available only on the server itself, at `http://localhost:8088`.
 
-2. **Giriş ekranı** (Zero Trust > Access > Applications): Self-hosted uygulama, adres `<altalan>.<domain>`. Tek kural: Allow, Emails, izinli adresler. Giriş yöntemi: One-time PIN.
-3. **Adres** (Networking > Tunnels > tüneliniz > Routes > Add route > Published application): `<altalan>.<domain>` → `http://localhost:8088`. Additional application settings altında **Protect with Access** açık olsun.
-4. Bu adreste Web Analytics ve Rocket Loader kapalı olsun; ikisi de sayfaya betik ekler.
+2. **Before publishing the address**, create a self-hosted application for your hostname under **Zero Trust > Access controls > Applications**. Add a single **Allow** policy that lists the permitted **Emails**, and use **One-time PIN** to sign in.
 
-Gizli pencerede adresi açın: araçlar değil, giriş ekranı gelmeli.
+3. Under **Networking > Tunnels > your tunnel > Routes**, add a published application that points your hostname to `http://localhost:8088`. In **Additional application settings**, turn on **Protect with Access** and enter your team name and the application's AUD tag.
 
-## Güncelleme
+4. Turn off Web Analytics and Rocket Loader for the hostname. Both inject scripts into the pages.
 
-Yeniden derleyin, sonra dosyaları Pi'ye gönderin (sunucuyu yeniden başlatmak gerekmez):
+5. Open the address in a private window. You should see the Cloudflare sign-in page, not the app.
+
+### Update
+
+Rebuild the app and copy the new files. The server does not need a restart.
 
 ```bash
-rsync -a --delete clean-app/dist-web/ <pi>:services/bufuverter/dist-web/
+rsync -a --delete clean-app/dist-web/ <server>:<app-directory>/dist-web/
 ```
 
-Yeni sürüm, cihazdaki açık Bufuverter sekmeleri kapatılınca etkinleşir.
+Browsers switch to the new version once all open Bufuverter tabs are closed.
 
-## Bilinmesi gerekenler
+## Known limitations
 
-- Araçların içindeki bazı düğmeler İngilizcedir.
-- "HTTP Request Client" aracı, Send'e basıldığında yazılan adrese istek atar. Başka hiçbir araç dışarı bağlanmaz.
-- Listeden çıkarılan biri yeniden giriş yapamaz, ama cihazında önbelleğe alınmış araçları kullanmayı sürdürebilir.
-- Word→PDF metni ve temel biçimi aktarır, karmaşık sayfa düzenini korumaz.
+- **PDF passwords** use the outdated RC4-128 cipher. Use Encrypt File (AES-256-GCM) for sensitive files. A forgotten password cannot be recovered.
+- **PDF compression** at 72 or 150 DPI turns pages into images, so their text can no longer be selected. Choose Lossless to keep it.
+- **Protected PDFs** must go through Unlock PDF before editing. Unlocking also turns pages into images.
+- **Excel to PDF** produces image-based pages, and **Word to PDF** does not preserve complex layouts.
+- **Large files** are limited by the memory of your device.
+- **Removed users** cannot sign in again, but the copy cached in their browser keeps working.
 
-## Geliştirme
+## Development
 
-`clean-app/` içinde: `npm run dev`, `npm run test:unit`, `npm run test:e2e`.
+Requires Node.js 22. Run these commands in `clean-app/`:
 
-## Lisans
+| Command | Purpose |
+| --- | --- |
+| `npm ci` | Install dependencies |
+| `npm run dev` | Start the development server |
+| `npm run build` | Type-check and build into `dist-web/` |
+| `npm run test:unit` | Run the unit tests |
+| `npm run test:e2e` | Run the browser tests against the latest build |
 
-MIT. [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) (Vishal Arora) temel alınmıştır; bkz. [LICENSE](LICENSE). Gömülü Noto yazı tipleri [SIL Open Font License](clean-app/src/assets/fonts/OFL.txt) ile dağıtılır.
+The browser tests need Chromium (`npx playwright install chromium`).
 
-## Bilinen sınırlar
+Built with React, TypeScript, Vite and Tailwind CSS. The conversion code is in `src/engines/`, the tool interfaces are in `src/tools/`, and the translations are in `src/i18n/`.
 
-- "Protect PDF with Password" eski RC4-128 yöntemini kullanır. Önemli dosyalar için "Encrypt File" (AES-256-GCM) aracını kullanın. Parolayı unutursanız dosya geri açılamaz.
-- "Compress PDF" aracının 72 ve 150 dpi ayarları sayfaları görsele çevirir, metin seçilemez olur. Metni korumak için "Lossless" seçin.
-- "DOCX to PDF Converter" metni aktarır, karmaşık sayfa düzenini tam korumaz.
+## License and credits
+
+Released under the [MIT License](LICENSE). Bufuverter is based on [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) by Vishal Arora, and its category list follows [jellykit.dev](https://jellykit.dev). It is not affiliated with either project.
+
+The embedded Noto fonts are licensed under the [SIL Open Font License](clean-app/src/assets/fonts/OFL.txt).
