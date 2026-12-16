@@ -78,7 +78,7 @@ Browsers load the new version on the next reload. Tabs that stay open show a not
 
 - **PDF passwords** use the outdated RC4-128 cipher. Use Encrypt File (AES-256-GCM) for sensitive files. A forgotten password cannot be recovered.
 - **PDF compression** shrinks JPEG and plain RGB or gray images. CMYK, JPEG 2000 and other special images keep their size, and a PDF without images barely gets smaller.
-- **Protected PDFs** must go through Unlock PDF before editing. Unlocking also turns pages into images.
+- **Protected PDFs** must go through Unlock PDF before editing.
 - **Excel to PDF** produces image-based pages, and **Word to PDF** does not preserve complex layouts.
 - **PDF to Word, Excel and Markdown** keep text, headings, lists and simple tables, but not images, bold or italic text, or exact layout. Scanned PDFs do not work because there is no OCR. Check converted tables before relying on them.
 - **Large files** are limited by the memory of your device.
@@ -105,3 +105,5 @@ Built with React, TypeScript, Vite and Tailwind CSS. The conversion code is in `
 Released under the [MIT License](LICENSE). Bufuverter is based on [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) by Vishal Arora, and its category list follows [jellykit.dev](https://jellykit.dev). It is not affiliated with either project.
 
 The embedded Noto fonts are licensed under the [SIL Open Font License](clean-app/src/assets/fonts/OFL.txt).
+
+Unlock PDF uses [qpdf](https://github.com/qpdf/qpdf), licensed under the [Apache License 2.0](clean-app/public/licenses/qpdf.txt).

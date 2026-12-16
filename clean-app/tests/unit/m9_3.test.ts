@@ -26,10 +26,8 @@ import {
   protectPdf,
   removePdfMetadata,
   restrictPdf,
-  unlockPdf,
-  type PageRasterizer
+  unlockPdf
 } from '../../src/engines/pdf-inspect-crypto';
-import { createSolidSamplePngBytes } from '../../src/engines/pdf-convert';
 
 const EXPECTED_SLUGS = [
   'pdf-attachments',
@@ -52,16 +50,6 @@ const EXPECTED_SLUGS = [
   'pdf-viewer',
   'pdf-word-counter'
 ] as const;
-
-const mockRasterizer: PageRasterizer = async (page) => {
-  const vp = page.getViewport({ scale: 1 });
-  return {
-    bytes: createSolidSamplePngBytes(32, 32, [255, 216, 77]),
-    format: 'png',
-    widthPt: vp.width,
-    heightPt: vp.height
-  };
-};
 
 describe('M9.3 catalog and i18n registration', () => {
   it('registers all 19 exact M9.3 pdf slugs with locale metadata', () => {
@@ -105,16 +93,16 @@ describe('pdf-inspect-crypto engine', () => {
 
     // Wrong password rejects with PdfPasswordError
     await expect(
-      unlockPdf(protectedBytes, 'wrong-password', { rasterizer: mockRasterizer })
+      unlockPdf(protectedBytes, 'wrong-password')
     ).rejects.toBeInstanceOf(PdfPasswordError);
 
-    // Correct password unlocks via rasterizer
-    const unlocked = await unlockPdf(protectedBytes, 'open123', { rasterizer: mockRasterizer });
+    // Correct password unlocks
+    const unlocked = await unlockPdf(protectedBytes, 'open123');
     expect(unlocked.wasEncrypted).toBe(true);
     expect(unlocked.pageCount).toBe(2);
     expect((await inspectPdfVersion(unlocked.bytes)).isEncrypted).toBe(false);
 
-    // Unencrypted fast-path copies without rasterizing
+    // Unencrypted fast path
     const fastUnlock = await unlockPdf(basePdf, '');
     expect(fastUnlock.wasEncrypted).toBe(false);
     expect(fastUnlock.pageCount).toBe(2);
@@ -123,13 +111,12 @@ describe('pdf-inspect-crypto engine', () => {
     const sampleEnc = await createSampleEncryptedPdf('bufuverter', 'bufuverter-owner');
     const changed = await changePdfPassword(sampleEnc, {
       oldPassword: 'bufuverter',
-      newUserPassword: 'rotated-pw',
-      rasterizer: mockRasterizer
+      newUserPassword: 'rotated-pw'
     });
     expect(changed.wasEncrypted).toBe(true);
     expect(changed.pageCount).toBe(2);
     expect((await inspectPdfVersion(changed.bytes)).isEncrypted).toBe(true);
-    const reunlocked = await unlockPdf(changed.bytes, 'rotated-pw', { rasterizer: mockRasterizer });
+    const reunlocked = await unlockPdf(changed.bytes, 'rotated-pw');
     expect(reunlocked.pageCount).toBe(2);
   });
 

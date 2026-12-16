@@ -21,8 +21,9 @@ import {
   rgb
 } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
-import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
+import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { resolveAssetUrl } from '../utils/assets';
+import { decryptPdf } from './pdf-decrypt';
 import { shrinkPdfImages, type JpegEncoder } from './pdf-image-shrink';
 import { loadEditablePdf } from './pdf-load';
 
@@ -453,54 +454,11 @@ export async function restrictPdf(
   }
 }
 
-export type PageRasterizer = (
-  page: PDFPageProxy,
-  scale: number
-) => Promise<{ bytes: Uint8Array; format: 'png' | 'jpeg'; widthPt: number; heightPt: number }>;
-
-async function defaultBrowserRasterizer(
-  page: PDFPageProxy,
-  scale: number,
-  jpegQuality?: number
-): Promise<{ bytes: Uint8Array; format: 'png' | 'jpeg'; widthPt: number; heightPt: number }> {
-  const baseVp = page.getViewport({ scale: 1 });
-  const renderVp = page.getViewport({ scale });
-  if (typeof document === 'undefined') {
-    throw new Error('Canvas rendering requires a browser DOM context.');
-  }
-  const canvas = document.createElement('canvas');
-  canvas.width = Math.max(1, Math.round(renderVp.width));
-  canvas.height = Math.max(1, Math.round(renderVp.height));
-  const ctx = canvas.getContext('2d');
-  if (!ctx) {
-    throw new Error('Unable to acquire 2D canvas context for PDF rendering.');
-  }
-  ctx.fillStyle = '#ffffff';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
-
-  const mime = jpegQuality !== undefined ? 'image/jpeg' : 'image/png';
-  const blob = await new Promise<Blob>((resolve, reject) => {
-    canvas.toBlob(
-      (b) => (b ? resolve(b) : reject(new Error('Canvas image encoding failed.'))),
-      mime,
-      jpegQuality
-    );
-  });
-  return {
-    bytes: new Uint8Array(await blob.arrayBuffer()),
-    format: jpegQuality !== undefined ? 'jpeg' : 'png',
-    widthPt: baseVp.width,
-    heightPt: baseVp.height
-  };
-}
-
 export async function unlockPdf(
   pdfBytes: Uint8Array,
-  password: string,
-  options: { scale?: number; rasterizer?: PageRasterizer } = {}
+  password: string
 ): Promise<{ bytes: Uint8Array; wasEncrypted: boolean; pageCount: number }> {
-  // Fast path: if unencrypted, copy pages cleanly via pdf-lib without rasterizing
+  // Fast path: if unencrypted, copy pages cleanly via pdf-lib
   try {
     const plain = await PDFDocument.load(pdfBytes);
     const out = await PDFDocument.create();
@@ -509,35 +467,15 @@ export async function unlockPdf(
     const bytes = await out.save();
     return { bytes, wasEncrypted: false, pageCount: pages.length };
   } catch {
-    // Encrypted (or malformed) — authenticate via pdfjs-dist
+    // Encrypted (or malformed): qpdf handles both
   }
 
-  const pdfDoc = await openPdfJsDocument(pdfBytes, password);
-  const scale = options.scale ?? 2;
-  const rasterize = options.rasterizer ?? ((p, s) => defaultBrowserRasterizer(p, s));
-
-  try {
-    const unlocked = await PDFDocument.create();
-    for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
-      const page = await pdfDoc.getPage(pageNum);
-      const rendered = await rasterize(page, scale);
-      const pdfPage = unlocked.addPage([rendered.widthPt, rendered.heightPt]);
-      const embedded =
-        rendered.format === 'jpeg'
-          ? await unlocked.embedJpg(rendered.bytes)
-          : await unlocked.embedPng(rendered.bytes);
-      pdfPage.drawImage(embedded, {
-        x: 0,
-        y: 0,
-        width: rendered.widthPt,
-        height: rendered.heightPt
-      });
-    }
-    const bytes = await unlocked.save();
-    return { bytes, wasEncrypted: true, pageCount: pdfDoc.numPages };
-  } finally {
-    await pdfDoc.destroy();
-  }
+  const bytes = await decryptPdf(pdfBytes, password).catch(async (error) => {
+    // qpdf gives every failure the same code; pdf.js tells a missing password from a wrong one.
+    await (await openPdfJsDocument(pdfBytes, password)).destroy();
+    throw error;
+  });
+  return { bytes, wasEncrypted: true, pageCount: (await PDFDocument.load(bytes)).getPageCount() };
 }
 
 export async function changePdfPassword(
@@ -547,16 +485,12 @@ export async function changePdfPassword(
     newUserPassword: string;
     newOwnerPassword?: string;
     permissions?: Partial<PdfPermissionsOptions>;
-    rasterizer?: PageRasterizer;
   }
 ): Promise<{ bytes: Uint8Array; wasEncrypted: boolean; pageCount: number }> {
   if (!options.newUserPassword && !options.newOwnerPassword) {
     throw new Error('Provide a new user password or owner password.');
   }
-  const unlocked = await unlockPdf(pdfBytes, options.oldPassword ?? '', {
-    scale: 2,
-    rasterizer: options.rasterizer
-  });
+  const unlocked = await unlockPdf(pdfBytes, options.oldPassword ?? '');
   try {
     const encrypted = await encryptPDF(
       unlocked.bytes,

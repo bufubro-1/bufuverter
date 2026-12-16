@@ -179,3 +179,19 @@ test('Scan to PDF straightens photos on a phone-sized screen', async ({ page }) 
   await page.getByRole('button', { name: 'Build PDF', exact: true }).click();
   await expect(page.getByRole('alert')).toContainText('broken.jpg');
 });
+
+test('Unlock PDF keeps the text, even offline', async ({ page, context }) => {
+  await page.goto('/en/tools/pdf-unlock/');
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload();
+  await context.setOffline(true);
+  await page.getByRole('button', { name: 'Load Sample Encrypted PDF', exact: true }).first().click();
+  await page.locator('#unlock-pw').fill('wrong');
+  await page.getByRole('button', { name: 'Unlock PDF', exact: true }).click();
+  await expect(page.locator('main')).toContainText('Incorrect PDF password');
+  await page.locator('#unlock-pw').fill('bufuverter');
+  await page.getByRole('button', { name: 'Unlock PDF', exact: true }).click();
+  const unlocked = await downloadFrom(page, 'Download Unlocked PDF');
+  expect((await PDFDocument.load(unlocked)).isEncrypted).toBe(false);
+  await expectPdfText(page, unlocked, 'Executive Summary');
+});

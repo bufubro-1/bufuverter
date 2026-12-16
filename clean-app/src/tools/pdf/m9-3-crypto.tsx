@@ -271,7 +271,6 @@ export function PdfUnlockTool({ initialFile, onClearInitialFile }: PdfToolProps)
   const pdf = usePdfInput(initialFile, onClearInitialFile);
   const { busy, run } = useAsyncOp(pdf);
   const [password, setPassword] = useState('');
-  const [scale, setScale] = useState(2);
   const [result, setResult] = useState<{ bytes: Uint8Array; wasEncrypted: boolean; pageCount: number } | null>(null);
 
   useEffect(() => { setResult(null); }, [pdf.bytes]);
@@ -281,23 +280,13 @@ export function PdfUnlockTool({ initialFile, onClearInitialFile }: PdfToolProps)
     <CryptoShell pdf={pdf} withEncryptedSample title="Unlock a password-protected PDF locally in browser memory" onDownload={result ? () => downloadBytes(result.bytes, outName) : undefined} downloadLabel="Download Unlocked PDF">
       <div className="space-y-4">
         <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-[1fr_180px] gap-3">
-            <PasswordInput id="unlock-pw" label="PDF Password" value={password} onChange={setPassword} placeholder="Sample file: bufuverter" />
-            <div className="space-y-1">
-              <label htmlFor="unlock-scale" className="block text-[11px] font-bold">Decrypt Render Scale</label>
-              <select id="unlock-scale" value={scale} onChange={(e) => setScale(Number(e.target.value))} className="jk-select w-full">
-                <option value={1}>1x (Fast / 72 DPI)</option>
-                <option value={1.5}>1.5x (Balanced)</option>
-                <option value={2}>2x (Sharp / 144 DPI)</option>
-              </select>
-            </div>
-          </div>
+          <PasswordInput id="unlock-pw" label="PDF Password" value={password} onChange={setPassword} placeholder="Sample file: bufuverter" />
           <ActionRow
             busy={busy}
             busyLabel="Unlocking..."
             label="Unlock PDF"
             icon={<Unlock className="w-3.5 h-3.5" />}
-            onRun={() => void run(() => unlockPdf(pdf.bytes!, password, { scale }), (res) => { setResult(res); setStatusText(`Unlocked ${pdf.fileName} (${res.pageCount} pages)`); }, 'Unable to unlock PDF.')}
+            onRun={() => void run(() => unlockPdf(pdf.bytes!, password), (res) => { setResult(res); setStatusText(`Unlocked ${pdf.fileName} (${res.pageCount} pages)`); }, 'Unable to unlock PDF.')}
             copyText={result ? `File: ${outName}\nWas Encrypted: ${result.wasEncrypted}\nPages: ${result.pageCount}\nOutput: ${formatBytes(result.bytes.byteLength)}` : undefined}
           />
         </div>
