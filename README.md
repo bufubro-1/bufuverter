@@ -72,7 +72,7 @@ Rebuild the app and copy the new files. The server does not need a restart.
 rsync -a --delete clean-app/dist-web/ <server>:<app-directory>/dist-web/
 ```
 
-Browsers switch to the new version once all open Bufuverter tabs are closed.
+Browsers load the new version on the next reload. Tabs that stay open show a notice with a Reload button when you return to them.
 
 ## Known limitations
 

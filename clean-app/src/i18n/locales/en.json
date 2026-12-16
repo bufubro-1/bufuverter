@@ -164,5 +164,9 @@
   "footer": {
     "tagline": "Runs in your browser · Files stay on this device"
   },
+  "update": {
+    "ready": "A new version is ready.",
+    "reload": "Reload"
+  },
   "tools": {}
 }

@@ -4,6 +4,7 @@ import { Footer } from './Footer';
 import { MobileNav } from './MobileNav';
 import { Sidebar } from './Sidebar';
 import { TopBar } from './TopBar';
+import { UpdateNotice } from './UpdateNotice';
 
 export interface AppLayoutProps {
   route: ParsedRoute;
@@ -60,6 +61,8 @@ export function AppLayout({
         onNavigate={onNavigate}
         onOpenSearch={onOpenCommandPalette}
       />
+
+      <UpdateNotice />
     </div>
   );
 }

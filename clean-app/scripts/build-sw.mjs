@@ -9,21 +9,30 @@ export function renderServiceWorker(version, urls) {
 const URLS = ${JSON.stringify(urls)};
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(URLS)));
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((cache) => cache.addAll(URLS))
+      .then(() => self.skipWaiting())
+  );
 });
 
-// No skipWaiting: open tabs keep the old version's files until they are closed.
+// The version before this one stays cached, because open tabs still load their tools from it.
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).slice(0, -1).map((key) => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
 
+async function current(request) {
+  return (await caches.open(CACHE)).match(request);
+}
+
 async function page(request) {
-  const cached = async () => (await caches.match(request)) ?? caches.match('/');
+  const cached = async () => (await current(request)) ?? current('/');
   try {
     const response = await fetch(request);
     // Cloudflare answers 5xx when the tunnel or the Pi is down.
@@ -36,7 +45,7 @@ async function page(request) {
 }
 
 async function asset(request) {
-  return (await caches.match(request)) ?? fetch(request);
+  return (await current(request)) ?? (await caches.match(request)) ?? fetch(request);
 }
 
 self.addEventListener('fetch', (event) => {

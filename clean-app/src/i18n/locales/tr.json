@@ -164,6 +164,10 @@
   "footer": {
     "tagline": "Tarayıcınızda çalışır · Dosyalar bu cihazda kalır"
   },
+  "update": {
+    "ready": "Yeni sürüm hazır.",
+    "reload": "Yenile"
+  },
   "tools": {
     "metronome": {
       "aka": "Metronom ve Vuruş Ölçer",
