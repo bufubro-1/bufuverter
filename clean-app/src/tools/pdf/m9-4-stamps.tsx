@@ -354,17 +354,17 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                     <input id="wm-width" type="range" min={5} max={100} step={5} value={wmImageWidth} onChange={(e) => setWmImageWidth(Number(e.target.value))} className="w-full" />
                   </div>
                 ) : (
-                <div>
-                  <label htmlFor="wm-text" className="block text-[11px] font-bold mb-1">Watermark Text</label>
-                  <input id="wm-text" type="text" value={wmText} onChange={(e) => setWmText(e.target.value)} placeholder="CONFIDENTIAL" className="jk-input text-xs py-1.5" />
-                  <div className="flex flex-wrap gap-1 mt-1.5">
-                    {['CONFIDENTIAL', 'DRAFT', 'DO NOT COPY', 'SAMPLE'].map((preset) => (
-                      <button key={preset} type="button" onClick={() => setWmText(preset)} className="px-2 py-0.5 text-[10px] font-bold bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer">
-                        {preset}
-                      </button>
-                    ))}
+                  <div>
+                    <label htmlFor="wm-text" className="block text-[11px] font-bold mb-1">Watermark Text</label>
+                    <input id="wm-text" type="text" value={wmText} onChange={(e) => setWmText(e.target.value)} placeholder="CONFIDENTIAL" className="jk-input text-xs py-1.5" />
+                    <div className="flex flex-wrap gap-1 mt-1.5">
+                      {['CONFIDENTIAL', 'DRAFT', 'DO NOT COPY', 'SAMPLE'].map((preset) => (
+                        <button key={preset} type="button" onClick={() => setWmText(preset)} className="px-2 py-0.5 text-[10px] font-bold bg-[var(--bg-subtle)] border border-[var(--line)] rounded cursor-pointer">
+                          {preset}
+                        </button>
+                      ))}
+                    </div>
                   </div>
-                </div>
                 )}
                 <div>
                   <span className="block text-[11px] font-bold mb-1">Layout</span>
@@ -548,16 +548,16 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
             )}
 
             {!imageMode && (
-            <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--line)]">
-              <div>
-                <label htmlFor="stamp-size" className="block text-[11px] font-bold mb-1">Font Size ({fontSize}pt)</label>
-                <input id="stamp-size" type="number" min={variant === 'watermark' ? 10 : 7} max={variant === 'watermark' ? 140 : 36} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value) || meta.defaultSize)} className="jk-input text-xs py-1" />
+              <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--line)]">
+                <div>
+                  <label htmlFor="stamp-size" className="block text-[11px] font-bold mb-1">Font Size ({fontSize}pt)</label>
+                  <input id="stamp-size" type="number" min={variant === 'watermark' ? 10 : 7} max={variant === 'watermark' ? 140 : 36} value={fontSize} onChange={(e) => setFontSize(Number(e.target.value) || meta.defaultSize)} className="jk-input text-xs py-1" />
+                </div>
+                <div>
+                  <label htmlFor="stamp-color" className="block text-[11px] font-bold mb-1">Color</label>
+                  <input id="stamp-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-full h-8 border border-[var(--line)] rounded cursor-pointer bg-transparent" />
+                </div>
               </div>
-              <div>
-                <label htmlFor="stamp-color" className="block text-[11px] font-bold mb-1">Color</label>
-                <input id="stamp-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-full h-8 border border-[var(--line)] rounded cursor-pointer bg-transparent" />
-              </div>
-            </div>
             )}
 
             {variant !== 'watermark' && (

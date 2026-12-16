@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,8 +21,11 @@ import {
   PdfOutputCard,
   PdfPageThumbPreview,
   PdfSourceToolbar,
+  buildPdfSession,
   deriveOutputName,
+  readFileBytes,
   useSinglePdfLoader,
+  type LoadedPdfSession,
   type PdfOutputState
 } from './m9-1-shared';
 
@@ -374,6 +377,8 @@ interface OrganizerCard {
   uid: string;
   sourceIndex: number | null;
   rotateDelta: number;
+  /** Set when the page was added from another PDF. */
+  added?: LoadedPdfSession;
 }
 
 export function PdfOrganizerTool({
@@ -384,6 +389,7 @@ export function PdfOrganizerTool({
   onClearInitialFile?: () => void;
 }) {
   const { setStatusText } = useToolShell();
+  const addInputRef = useRef<HTMLInputElement>(null);
   const [cards, setCards] = useState<OrganizerCard[]>([]);
   const [dragPos, setDragPos] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
@@ -404,6 +410,25 @@ export function PdfOrganizerTool({
       setStatusText(`Loaded ${loaded.meta.pageCount} pages into visual organizer`);
     }
   });
+
+  const addPdf = async (file: File) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const added = await buildPdfSession(await readFileBytes(file), file.name);
+      const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      setCards((prev) => [
+        ...prev,
+        ...added.meta.pages.map((p) => ({ uid: `add-${stamp}-${p.index}`, sourceIndex: p.index, rotateDelta: 0, added }))
+      ]);
+      setOutput(null);
+      setStatusText(`Added ${added.meta.pageCount} pages from ${file.name}`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to add this PDF.');
+    } finally {
+      setBusy(false);
+    }
+  };
 
   const moveCard = (pos: number, dir: -1 | 1) => {
     setCards((prev) => {
@@ -463,7 +488,7 @@ export function PdfOrganizerTool({
     try {
       const bytes = await organizePdfPages(
         session.bytes,
-        cards.map((c) => ({ sourceIndex: c.sourceIndex, rotateDelta: c.rotateDelta }))
+        cards.map((c) => ({ sourceIndex: c.sourceIndex, rotateDelta: c.rotateDelta, source: c.added?.bytes }))
       );
       const meta = await inspectPdfMetadata(bytes);
       setOutput({
@@ -490,16 +515,40 @@ export function PdfOrganizerTool({
         onLoadSample={() => void loadSample()}
         extraActions={
           session && (
-            <button
-              type="button"
-              onClick={() => void saveOrganized()}
-              disabled={busy || cards.length === 0}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
-              style={{ borderRadius: 'var(--radius-sm)' }}
-            >
-              <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Export Organized PDF ({cards.length})</span>
-            </button>
+            <>
+              <input
+                ref={addInputRef}
+                type="file"
+                accept=".pdf,application/pdf"
+                aria-label="Add pages from another PDF"
+                className="sr-only"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) void addPdf(file);
+                  e.target.value = '';
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => addInputRef.current?.click()}
+                disabled={loading || busy}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-60"
+                style={{ borderRadius: 'var(--radius-sm)' }}
+              >
+                <FilePlus className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Add PDF</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => void saveOrganized()}
+                disabled={busy || cards.length === 0}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer"
+                style={{ borderRadius: 'var(--radius-sm)' }}
+              >
+                <Layers className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Export Organized PDF ({cards.length})</span>
+              </button>
+            </>
           )
         }
       />
@@ -528,7 +577,7 @@ export function PdfOrganizerTool({
             >
               {card.sourceIndex !== null ? (
                 <PdfPageThumbPreview
-                  thumb={session.thumbnails[card.sourceIndex]}
+                  thumb={(card.added ?? session).thumbnails[card.sourceIndex]}
                   pageNumber={card.sourceIndex + 1}
                   rotation={card.rotateDelta}
                   badge={`#${pos + 1}${card.rotateDelta ? ` · ${card.rotateDelta}°` : ''}`}
@@ -539,6 +588,11 @@ export function PdfOrganizerTool({
                   style={{ borderRadius: 'var(--radius-sm)' }}
                 >
                   BLANK #{pos + 1}
+                </div>
+              )}
+              {card.added && (
+                <div className="text-[11px] font-bold truncate" title={card.added.fileName}>
+                  {card.added.fileName}
                 </div>
               )}
 

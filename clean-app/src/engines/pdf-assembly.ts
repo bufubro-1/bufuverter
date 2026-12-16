@@ -454,6 +454,8 @@ export async function rotatePdfPages(
 export interface OrganizePageItem {
   sourceIndex: number | null;
   rotateDelta?: number;
+  /** The PDF this page comes from, when it is not the main one. */
+  source?: Uint8Array;
 }
 
 export async function organizePdfPages(
@@ -463,10 +465,14 @@ export async function organizePdfPages(
   if (items.length === 0) {
     throw new Error('At least one page must remain in the output PDF.');
   }
-  const src = await loadEditablePdf(bytes);
-  isolatePages(src);
-  const total = src.getPageCount();
-  const firstSize = total > 0 ? src.getPage(0).getSize() : { width: PageSizes.Letter[0], height: PageSizes.Letter[1] };
+  const sources = new Map<Uint8Array, PDFDocument>();
+  for (const source of new Set([bytes, ...items.map((item) => item.source ?? bytes)])) {
+    const doc = await loadEditablePdf(source);
+    isolatePages(doc);
+    sources.set(source, doc);
+  }
+  const main = sources.get(bytes)!;
+  const firstSize = main.getPageCount() > 0 ? main.getPage(0).getSize() : { width: PageSizes.Letter[0], height: PageSizes.Letter[1] };
 
   const out = await PDFDocument.create();
   for (const item of items) {
@@ -474,7 +480,8 @@ export async function organizePdfPages(
       out.addPage([firstSize.width, firstSize.height]);
       continue;
     }
-    if (item.sourceIndex < 0 || item.sourceIndex >= total) continue;
+    const src = sources.get(item.source ?? bytes)!;
+    if (item.sourceIndex < 0 || item.sourceIndex >= src.getPageCount()) continue;
     const [copied] = await out.copyPages(src, [item.sourceIndex]);
     if (item.rotateDelta) {
       const current = copied.getRotation().angle;

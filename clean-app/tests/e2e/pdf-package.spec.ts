@@ -96,3 +96,30 @@ test('PDF Watermark stamps an image', async ({ page }) => {
   await download.click();
   await expect(page.getByTestId('pdf-stamp-status')).toContainText('Image watermark (diagonal)');
 });
+
+test('PDF Organizer adds pages from another PDF', async ({ page }) => {
+  await page.goto('/en/tools/pdf-organizer/');
+  await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
+  const cards = page.getByTestId('pdf-organizer-grid').locator('> div');
+  await expect(cards).toHaveCount(4);
+
+  const add = page.getByLabel('Add pages from another PDF');
+  await add.setInputFiles(pdfFile('broken.pdf', new Uint8Array([1, 2, 3])));
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(cards).toHaveCount(4);
+
+  const other = await PDFDocument.create();
+  other.addPage([500, 500]).drawText('From the other file', { x: 40, y: 400, font: await other.embedFont(StandardFonts.Helvetica) });
+  await add.setInputFiles(pdfFile('other.pdf', await other.save()));
+  await expect(cards).toHaveCount(5);
+  await expect(page.getByRole('alert')).toBeHidden();
+  await expect(cards.last()).toContainText('other.pdf');
+  await expect(cards.last().getByRole('img')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Move card 5 left' }).click();
+  await page.getByRole('button', { name: /^Export Organized PDF/ }).click();
+  const output = await downloadFrom(page, 'Download Output');
+  const widths = (await PDFDocument.load(output)).getPages().map((p) => p.getWidth());
+  expect(widths).toEqual([612, 612, 612, 500, 612]);
+  await expectPdfText(page, output, 'From the other file');
+});

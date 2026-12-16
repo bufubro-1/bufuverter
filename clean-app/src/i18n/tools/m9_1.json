@@ -49,7 +49,7 @@
   },
   "pdf-organizer": {
     "name": "Visual PDF Page Organizer",
-    "shortDesc": "Reorder, rotate, duplicate, insert blank pages, and remove pages using live local thumbnails."
+    "shortDesc": "Reorder, rotate, duplicate and delete pages, or add blank pages and pages from another PDF, using thumbnails."
   },
   "pdf-reorder": {
     "name": "Reorder PDF Pages",

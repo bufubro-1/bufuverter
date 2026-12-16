@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { unzipSync } from 'fflate';
-import { PDFDocument } from 'pdf-lib';
+import { PDFDocument, StandardFonts } from 'pdf-lib';
 import TOOLS from '../../src/tools/pdf/batch-m9-1';
 import m91Locale from '../../src/i18n/tools/m9_1.json';
 import {
@@ -30,6 +30,14 @@ import {
   unitToPoints,
   zipSplitOutputs
 } from '../../src/engines/pdf-assembly';
+import { extractPdfPagesText, protectPdf } from '../../src/engines/pdf-inspect-crypto';
+
+beforeAll(async () => {
+  (globalThis as Record<string, unknown>).pdfjsWorker = await import(
+    // @ts-expect-error the worker bundle ships without types
+    'pdfjs-dist/build/pdf.worker.min.mjs'
+  );
+});
 
 const EXPECTED_SLUGS = [
   'pdf-booklet',
@@ -227,5 +235,36 @@ describe('pdf-assembly engine', () => {
     const inkReport = analyzeCanvasBlankness(inkRgba);
     expect(inkReport.isLikelyBlank).toBe(false);
     expect(inkReport.nonWhiteRatio).toBeGreaterThan(0.1);
+  });
+});
+
+describe('organizing pages from two PDFs', () => {
+  const pdfOf = async (label: string, side: number) => {
+    const doc = await PDFDocument.create();
+    const font = await doc.embedFont(StandardFonts.Helvetica);
+    for (let i = 0; i < 2; i++) doc.addPage([side, side]).drawText(`${label}${i}`, { x: 20, y: 20, font });
+    return doc.save();
+  };
+
+  it('takes each page from its own file', async () => {
+    const a = await pdfOf('AAA', 300);
+    const b = await pdfOf('BBB', 500);
+    const out = await organizePdfPages(a, [
+      { sourceIndex: 1 },
+      { sourceIndex: 1, source: b },
+      { sourceIndex: null },
+      { sourceIndex: 0 }
+    ]);
+    const sizes = (await PDFDocument.load(out)).getPages().map((p) => p.getWidth());
+    expect(sizes).toEqual([300, 500, 300, 300]);
+    const texts = (await extractPdfPagesText(out)).map((p) => p.text.trim());
+    expect(texts).toEqual(['AAA1', 'BBB1', '', 'AAA0']);
+  });
+
+  it('says how to handle a protected second file', async () => {
+    const locked = await protectPdf(await pdfOf('BBB', 500), 'secret');
+    await expect(
+      organizePdfPages(await pdfOf('AAA', 300), [{ sourceIndex: 0 }, { sourceIndex: 0, source: locked }])
+    ).rejects.toThrow('Unlock PDF');
   });
 });
