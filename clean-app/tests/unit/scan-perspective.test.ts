@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PixelBuffer } from '../../src/engines/image-filters';
-import { flattenPerspective, type Corners } from '../../src/engines/scan-perspective';
+import { flattenPerspective, toBlackAndWhite, type Corners } from '../../src/engines/scan-perspective';
 
 const FULL: Corners = [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }];
 
@@ -58,5 +58,25 @@ describe('straightening a photographed page', () => {
     expect(() => flattenPerspective(paint(4, 4, () => 0), corners)).toThrow(
       'Move the corners so they form a four-sided page.'
     );
+  });
+});
+
+describe('black and white scans', () => {
+  // A 200 dpi page: a dark table header, a thin letter stroke, and paper that is half in a hard shadow.
+  const inHeader = (x: number, y: number) => x >= 100 && x < 900 && y >= 100 && y < 180;
+  const page = toBlackAndWhite(
+    paint(1000, 800, (x, y) => {
+      const light = x < 500 ? 1 : 0.62;
+      return (inHeader(x, y) || (x >= 300 && x < 305 && y >= 400 && y < 440) ? 60 : 215) * light;
+    })
+  );
+  const at = (x: number, y: number) => page.data[(y * page.width + x) * 4];
+
+  it('fills large dark areas and keeps thin strokes', () => {
+    expect([at(300, 140), at(700, 140), at(302, 420)]).toEqual([0, 0, 0]);
+  });
+
+  it('keeps paper white, also in and beside a shadow', () => {
+    expect([at(200, 600), at(480, 600), at(530, 600), at(800, 600), at(450, 250)]).toEqual([255, 255, 255, 255, 255]);
   });
 });

@@ -1,4 +1,4 @@
-import type { PixelBuffer } from './image-filters';
+import { applyBoxBlur, applyThreshold, type PixelBuffer } from './image-filters';
 
 /** 0..1 of the picture. */
 export interface Pt {
@@ -62,4 +62,17 @@ export function flattenPerspective(src: PixelBuffer, corners: Corners, maxSide =
     }
   }
   return { width, height, data };
+}
+
+// shortcut: solid dark areas far over an inch wide may still come out hollow, compare with the paper's own white when that matters.
+export function toBlackAndWhite(buf: PixelBuffer): PixelBuffer {
+  // Well below the usual 128, so camera noise on plain paper stays white.
+  const { buffer } = applyThreshold(buf, 90, 'adaptive');
+  // The first step sees only edges of large letters and filled boxes. A shadow is never this much darker than its surroundings.
+  const around = applyBoxBlur(buf, 60, 4).data;
+  const brightness = (data: Uint8ClampedArray, i: number) => data[i] + data[i + 1] + data[i + 2];
+  for (let i = 0; i < buf.data.length; i += 4) {
+    if (brightness(buf.data, i) < 0.6 * brightness(around, i)) buffer.data.fill(0, i, i + 3);
+  }
+  return buffer;
 }

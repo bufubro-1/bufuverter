@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Check, Copy, Download, Eraser, Eye, EyeOff, FilePlus2, KeyRound, Lock,
   Minimize2, Paperclip, ShieldAlert, Unlock
@@ -115,13 +115,19 @@ function ActionRow({ busy, disabled, busyLabel, label, icon, onRun, copyText }: 
 
 function useAsyncOp(pdf: ReturnType<typeof usePdfInput>) {
   const [busy, setBusy] = useState(false);
+  const currentBytes = useRef(pdf.bytes);
+  currentBytes.current = pdf.bytes;
   const run = async <T,>(fn: () => Promise<T>, onSuccess: (res: T) => void, fallbackErr: string) => {
+    const startedWith = pdf.bytes;
+    // Another file may have been opened meanwhile; this result would get its name.
+    const replaced = () => currentBytes.current !== startedWith;
     setBusy(true);
     pdf.setError(null);
     try {
-      onSuccess(await fn());
+      const result = await fn();
+      if (!replaced()) onSuccess(result);
     } catch (err) {
-      pdf.setError(err instanceof Error ? err.message : fallbackErr);
+      if (!replaced()) pdf.setError(err instanceof Error ? err.message : fallbackErr);
     } finally {
       setBusy(false);
     }

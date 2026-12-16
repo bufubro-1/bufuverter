@@ -195,3 +195,33 @@ test('Unlock PDF keeps the text, even offline', async ({ page, context }) => {
   expect((await PDFDocument.load(unlocked)).isEncrypted).toBe(false);
   await expectPdfText(page, unlocked, 'Executive Summary');
 });
+
+test('Compress PDF ignores a result for a file that was replaced meanwhile', async ({ page }) => {
+  await page.goto('/en/tools/pdf-compress/');
+  const photo = await samplePng(page);
+  const pdfWith = async (pages: number) => {
+    const doc = await PDFDocument.create();
+    for (let i = 0; i < pages; i++) doc.addPage([400, 400]).drawImage(await doc.embedPng(photo), { x: 0, y: 0, width: 300, height: 200 });
+    return doc.save();
+  };
+  await choosePdf(page, pdfFile('slow.pdf', await pdfWith(3)));
+  // Hold the first run until the second file is in place.
+  await page.evaluate(() => {
+    const original = HTMLCanvasElement.prototype.toBlob;
+    HTMLCanvasElement.prototype.toBlob = function (...args) {
+      (window as unknown as { release: () => void }).release = () => {
+        HTMLCanvasElement.prototype.toBlob = original;
+        original.apply(this, args);
+      };
+    };
+  });
+  await page.getByRole('button', { name: 'Compress PDF', exact: true }).click();
+  await page.waitForFunction(() => 'release' in window);
+  await choosePdf(page, pdfFile('next.pdf', await pdfWith(1)));
+  await expect(page.locator('main')).toContainText('next.pdf');
+  await page.evaluate(() => (window as unknown as { release: () => void }).release());
+  await expect(page.getByRole('button', { name: 'Compress PDF', exact: true })).toBeEnabled();
+  await expect(page.getByText('Images shrunk')).toBeHidden();
+  await page.getByRole('button', { name: 'Compress PDF', exact: true }).click();
+  await expect(page.getByText('Images shrunk')).toBeVisible();
+});

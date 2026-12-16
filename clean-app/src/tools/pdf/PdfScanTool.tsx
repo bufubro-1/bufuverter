@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { Camera, ChevronDown, ChevronUp, FileText, ImagePlus, Trash2 } from 'lucide-react';
 import { useToolShell } from '../../components/shell/ToolShell';
-import { applyGrayscale, applyThreshold } from '../../engines/image-filters';
+import { applyGrayscale } from '../../engines/image-filters';
 import { convertImagesToPdf, type ImagePdfInput } from '../../engines/pdf-convert';
-import { flattenPerspective, type Corners } from '../../engines/scan-perspective';
+import { flattenPerspective, toBlackAndWhite, type Corners } from '../../engines/scan-perspective';
 import type { ToolComponentProps } from '../../types/tool';
 import { decodeImageFile, encodePixelBufferToBlob } from '../images/m8-2-shared';
 import {
@@ -33,8 +33,7 @@ const clamp01 = (value: number) => Math.max(0, Math.min(1, value));
 async function scanPage(page: ScanPage, look: Look): Promise<ImagePdfInput> {
   let pixels = flattenPerspective(await decodeImageFile(page.file), page.corners);
   if (look === 'Gray') pixels = applyGrayscale(pixels);
-  // Well below the usual 128, so camera noise on plain paper stays white.
-  if (look === 'Black & white') pixels = applyThreshold(pixels, 90, 'adaptive').buffer;
+  if (look === 'Black & white') pixels = toBlackAndWhite(pixels);
   const format = look === 'Black & white' ? 'png' : 'jpeg';
   const blob = await encodePixelBufferToBlob(pixels, format, 0.85);
   return { name: page.file.name, bytes: new Uint8Array(await blob.arrayBuffer()), mime: blob.type };

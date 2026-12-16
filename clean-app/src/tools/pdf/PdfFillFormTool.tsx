@@ -10,15 +10,17 @@ import { EmptyPdfDropPrompt, PdfPageCanvas, PdfUploadBar, usePdfInput } from './
 
 const FIELD_CLASS = 'absolute bg-white text-[#111111] border border-[#1d4ed8] focus:outline-2 focus:outline-[#1d4ed8] disabled:bg-[#eeeeee] disabled:border-[#888888]';
 
-function FormField({ widget, value, pageHeight, onChange }: {
+function FormField({ widget, shared, value, pageHeight, onChange }: {
   widget: PdfFormWidget;
+  /** Several buttons belong to the same field. */
+  shared: boolean;
   value: string | string[] | boolean;
   pageHeight: number;
-  onChange: (value: string | string[] | boolean) => void;
+  onChange: (value: string | string[]) => void;
 }) {
   const { rect, kind, options } = widget;
   const common = {
-    'aria-label': kind === 'radio' ? `${widget.name}: ${widget.onValue}` : widget.name,
+    'aria-label': shared ? `${widget.name}: ${widget.onValue}` : widget.name,
     title: widget.name,
     disabled: widget.readOnly,
     className: FIELD_CLASS,
@@ -38,9 +40,9 @@ function FormField({ widget, value, pageHeight, onChange }: {
       <input
         {...common}
         type={kind}
-        name={widget.name}
-        checked={kind === 'radio' ? value === true || value === widget.onValue : value === true}
-        onChange={(e) => onChange(kind === 'radio' ? widget.onValue! : e.target.checked)}
+        name={widget.field}
+        checked={value === true || value === widget.onValue}
+        onChange={(e) => onChange(e.target.checked ? widget.onValue! : '')}
       />
     );
   }
@@ -85,7 +87,7 @@ export default function PdfFillFormTool({ initialFile, onClearInitialFile }: Too
       (result) => {
         if (cancelled) return;
         setForm(result);
-        setStatusText(`${new Set(result.widgets.map((w) => w.name)).size} fields found`);
+        setStatusText(`${new Set(result.widgets.map((w) => w.field)).size} fields found`);
       },
       (err) => {
         if (!cancelled) setError(err instanceof Error ? err.message : 'Unable to read this form.');
@@ -166,9 +168,10 @@ export default function PdfFillFormTool({ initialFile, onClearInitialFile }: Too
                 <FormField
                   key={i}
                   widget={widget}
-                  value={values[widget.name] ?? widget.value}
+                  shared={widget.onValue !== undefined && form.widgets.some((w) => w.field === widget.field && w.onValue !== widget.onValue)}
+                  value={values[widget.field] ?? widget.value}
                   pageHeight={pageHeight}
-                  onChange={(value) => setValues((prev) => ({ ...prev, [widget.name]: value }))}
+                  onChange={(value) => setValues((prev) => ({ ...prev, [widget.field]: value }))}
                 />
               )
             )}

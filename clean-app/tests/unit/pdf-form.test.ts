@@ -1,8 +1,9 @@
-import { degrees, PDFBool, PDFDict, PDFDocument, PDFName, PDFNumber, PDFString } from 'pdf-lib';
+import { degrees, PDFBool, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNumber, PDFString } from 'pdf-lib';
 import type { TextItem } from 'pdfjs-dist/types/src/display/api';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { extractPdfTextAndHtml } from '../../src/engines/pdf-convert';
-import { fillPdfForm, readPdfForm, type PdfFormWidget } from '../../src/engines/pdf-form';
+import { fillPdfForm, readPdfForm, type PdfFormValues, type PdfFormWidget } from '../../src/engines/pdf-form';
+import { mergePdfs } from '../../src/engines/pdf-assembly';
 import { openPdfJsDocument, protectPdf } from '../../src/engines/pdf-inspect-crypto';
 
 beforeAll(async () => {
@@ -40,7 +41,8 @@ async function sampleForm(edit?: (doc: PDFDocument) => void): Promise<Uint8Array
   extras.enableMultiselect();
   extras.addToPage(page, { ...at(300), height: 60 });
   edit?.(doc);
-  return doc.save();
+  // Otherwise pdf-lib fixes automatic sizes and draws what the test left undrawn.
+  return doc.save({ updateFieldAppearances: false });
 }
 
 function addSignature(doc: PDFDocument, value?: Record<string, string>) {
@@ -53,6 +55,15 @@ function addSignature(doc: PDFDocument, value?: Record<string, string>) {
   doc.getForm().acroForm.addField(ref);
   page.node.addAnnot(ref);
 }
+
+// Values by field name; the engine itself wants the field's id, because names can repeat.
+async function fill(bytes: Uint8Array, values: PdfFormValues, flatten: boolean) {
+  const { widgets } = await readPdfForm(bytes);
+  const entries = Object.entries(values).map(([key, value]) => [widgets.find((w) => w.name === key)!.field, value]);
+  return fillPdfForm(bytes, Object.fromEntries(entries), flatten);
+}
+
+const valuesOf = async (bytes: Uint8Array) => (await readPdfForm(bytes)).widgets.map((w) => [w.name, w.value]);
 
 const byName = (widgets: PdfFormWidget[], name: string) => widgets.filter((w) => w.name === name);
 
@@ -93,9 +104,9 @@ describe('filling a PDF form', () => {
       doc.getForm().acroForm.dict.set(PDFName.of('NeedAppearances'), PDFBool.True)
     );
     const yearly = byName((await readPdfForm(input)).widgets, 'plan')[1].onValue!;
-    const out = await fillPdfForm(
+    const out = await fill(
       input,
-      { 'person.name': NAME, agree: true, plan: yearly, country: ['Türkiye'], extras: ['A', 'C'] },
+      { 'person.name': NAME, agree: 'Yes', plan: yearly, country: ['Türkiye'], extras: ['A', 'C'] },
       false
     );
     const { widgets } = await readPdfForm(out);
@@ -114,13 +125,13 @@ describe('filling a PDF form', () => {
   });
 
   it('empties fields', async () => {
-    const out = await fillPdfForm(await sampleForm(), { city: '', extras: [], country: [] }, false);
+    const out = await fill(await sampleForm(), { city: '', extras: [], country: [] }, false);
     expect(byName((await readPdfForm(out)).widgets, 'city')[0].value).toBe('');
   });
 
   it('flattens to readable text, even with an empty signature box', async () => {
     const input = await sampleForm((doc) => addSignature(doc));
-    const out = await fillPdfForm(input, { 'person.name': NAME }, true);
+    const out = await fill(input, { 'person.name': NAME }, true);
     const doc = await PDFDocument.load(out);
     expect(doc.getForm().getFields()).toHaveLength(0);
     const annots = doc.getPage(0).node.Annots()?.asArray() ?? [];
@@ -142,7 +153,7 @@ describe('filling a PDF form', () => {
       }
       city.setFontSize(size);
     });
-    const doc = await openPdfJsDocument(await fillPdfForm(input, { city: 'ŞĞİ' }, true));
+    const doc = await openPdfJsDocument(await fill(input, { city: 'ŞĞİ' }, true));
     const { items } = await (await doc.getPage(1)).getTextContent();
     await doc.destroy();
     const text = items.find((item): item is TextItem => 'str' in item && item.str.includes('Ş'))!;
@@ -162,7 +173,7 @@ describe('filling a PDF form', () => {
       city.updateAppearances(form.getDefaultFont());
       city.acroField.getWidgets()[0].dict.set(PDFName.of('F'), PDFNumber.of(2));
     });
-    const out = await fillPdfForm(input, { 'person.name': NAME }, true);
+    const out = await fill(input, { 'person.name': NAME }, true);
     const text = (await extractPdfTextAndHtml(out)).plainText;
     expect(text).toContain(NAME);
     expect(text).not.toContain('Ankara');
@@ -176,5 +187,122 @@ describe('filling a PDF form', () => {
 
   it('says how to handle a protected form', async () => {
     await expect(readPdfForm(await protectPdf(await sampleForm(), 'secret'))).rejects.toThrow('Unlock PDF');
+  });
+
+  it('saves the box that was ticked when several boxes share one field', async () => {
+    const input = await sampleForm((doc) => {
+      const plan = doc.getForm().getRadioGroup('plan').acroField;
+      // Without the radio flag and with named states, this is how "Yes / No" check boxes are built.
+      plan.dict.set(PDFName.of('Ff'), PDFNumber.of(0));
+      plan.dict.delete(PDFName.of('Opt'));
+      plan.dict.set(PDFName.of('V'), PDFName.of('Off'));
+      plan.getWidgets().forEach(({ dict }, i) => {
+        const states = dict.lookup(PDFName.of('AP'), PDFDict).lookup(PDFName.of('N'), PDFDict);
+        const on = states.keys().find((key) => key !== PDFName.of('Off'))!;
+        states.set(PDFName.of(i ? 'No' : 'Yes'), states.get(on)!);
+        states.delete(on);
+        states.delete(PDFName.of('Off'));
+        dict.set(PDFName.of('AS'), PDFName.of('Off'));
+      });
+    });
+    const boxes = byName((await readPdfForm(input)).widgets, 'plan');
+    expect(boxes.map((w) => [w.kind, w.onValue, w.value])).toEqual([['checkbox', 'Yes', false], ['checkbox', 'No', false]]);
+    const no = await fill(input, { plan: 'No' }, false);
+    expect(byName((await readPdfForm(no)).widgets, 'plan').map((w) => w.value)).toEqual([false, true]);
+    const none = await fill(no, { plan: '' }, false);
+    expect(byName((await readPdfForm(none)).widgets, 'plan').map((w) => w.value)).toEqual([false, false]);
+  });
+
+  it('keeps values that another program stored without drawing them', async () => {
+    const input = await sampleForm((doc) => {
+      const form = doc.getForm();
+      const city = form.getTextField('city');
+      city.setText('');
+      city.updateAppearances(form.getDefaultFont());
+      city.acroField.dict.set(PDFName.of('V'), PDFString.of('Prefilled'));
+      form.acroForm.dict.set(PDFName.of('NeedAppearances'), PDFBool.True);
+      form.markFieldAsClean(city.ref);
+    });
+    expect((await extractPdfTextAndHtml(await fill(input, { 'person.name': NAME }, true))).plainText).toContain('Prefilled');
+  });
+
+  it('leaves the size of a field open, so longer text still fits the next time', async () => {
+    const input = await sampleForm((doc) => {
+      const city = doc.getForm().getTextField('city');
+      city.enableMultiline();
+      city.setFontSize(0);
+      doc.getForm().getTextField('person.name').setFontSize(0);
+    });
+    const styles = async (bytes: Uint8Array) =>
+      (await PDFDocument.load(bytes)).getForm().getFields().slice(0, 2).map((f) => f.acroField.getDefaultAppearance());
+    const once = await fill(input, { 'person.name': 'Ali', city: 'Adres' }, false);
+    expect(await styles(once)).toEqual(await styles(input));
+  });
+
+  it('writes short text in a large box at a normal size', async () => {
+    const input = await sampleForm((doc) => {
+      const form = doc.getForm();
+      const note = form.createTextField('note');
+      note.enableMultiline();
+      note.addToPage(doc.getPage(0), { x: 50, y: 400, width: 300, height: 120 });
+      note.setFontSize(0);
+    });
+    const doc = await openPdfJsDocument(await fill(input, { note: 'Adres' }, true));
+    const { items } = await (await doc.getPage(1)).getTextContent();
+    await doc.destroy();
+    expect(items.find((item): item is TextItem => 'str' in item && item.str === 'Adres')!.transform[3]).toBe(12);
+  });
+
+  it('fills a form that went through Merge PDF, and both copies of a field on their own', async () => {
+    const sample = await sampleForm();
+    const merged = await mergePdfs([{ bytes: sample }, { bytes: sample }]);
+    const cities = byName((await readPdfForm(merged)).widgets, 'city');
+    expect(cities.map((w) => w.pageIndex)).toEqual([0, 1]);
+    const out = await fillPdfForm(merged, { [cities[0].field]: 'Iğdır', [cities[1].field]: 'Muş' }, false);
+    expect(byName((await readPdfForm(out)).widgets, 'city').map((w) => w.value)).toEqual(['Iğdır', 'Muş']);
+  });
+
+  it('ticks a check box that has no drawing yet', async () => {
+    const input = await sampleForm((doc) => {
+      const { dict } = doc.getForm().getCheckBox('agree').acroField.getWidgets()[0];
+      dict.delete(PDFName.of('AP'));
+      dict.delete(PDFName.of('AS'));
+    });
+    const out = await fill(input, { agree: 'Yes' }, false);
+    expect(byName((await readPdfForm(out)).widgets, 'agree')[0].value).toBe(true);
+  });
+
+  it('keeps the tick of an undrawn check box that was left alone', async () => {
+    const input = await sampleForm((doc) => {
+      const { acroField } = doc.getForm().getCheckBox('agree');
+      const { dict } = acroField.getWidgets()[0];
+      dict.delete(PDFName.of('AP'));
+      dict.set(PDFName.of('AS'), PDFName.of('On'));
+      acroField.dict.set(PDFName.of('V'), PDFName.of('On'));
+    });
+    const out = await fill(input, { city: 'x' }, false);
+    expect(byName((await readPdfForm(out)).widgets, 'agree')[0].value).toBe(true);
+  });
+
+  it('does not offer hidden fields', async () => {
+    const input = await sampleForm((doc) =>
+      doc.getForm().getTextField('city').acroField.getWidgets()[0].dict.set(PDFName.of('F'), PDFNumber.of(2))
+    );
+    expect(byName((await readPdfForm(input)).widgets, 'city')).toEqual([]);
+  });
+
+  it('stores the code of a list choice and shows its label', async () => {
+    const input = await sampleForm((doc) => {
+      const { dict } = doc.getForm().getDropdown('country').acroField;
+      dict.set(PDFName.of('Opt'), doc.context.obj([
+        [PDFString.of('TR'), PDFHexString.fromText('Türkiye')],
+        [PDFString.of('DE'), PDFHexString.fromText('Deutschland')]
+      ]));
+    });
+    const out = await fill(input, { country: ['Türkiye'] }, false);
+    const stored = (await PDFDocument.load(out)).getForm().getDropdown('country').acroField.getValues();
+    expect(stored.map((v) => v.decodeText())).toEqual(['TR']);
+    expect(await valuesOf(out)).toContainEqual(['country', ['Türkiye']]);
+    expect((await extractPdfTextAndHtml(await fill(out, { city: 'x' }, true))).plainText).toContain('Türkiye');
   });
 });
