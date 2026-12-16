@@ -1,6 +1,6 @@
 # Bufuverter
 
-458 file, text and developer tools that run entirely in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline.
+461 file, text and developer tools that run entirely in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline.
 
 ![Bufuverter home page](docs/screenshot.png)
 
@@ -9,7 +9,7 @@
 | Category | Tools | Examples |
 | --- | ---: | --- |
 | Images | 98 | Convert, compress, resize, crop, annotate, redact |
-| PDF | 62 | Merge, split, compress, sign, redact, Word/Excel/Markdown to PDF |
+| PDF | 65 | Merge, split, compress, sign, redact, convert to and from Word, Excel and Markdown |
 | Data | 25 | Format, validate and convert JSON, CSV and TSV |
 | Developer | 106 | Encoders, formatters, regex tester, JWT tools, playgrounds |
 | Text | 63 | Case conversion, word count, diff, Markdown |
@@ -80,6 +80,7 @@ Browsers switch to the new version once all open Bufuverter tabs are closed.
 - **PDF compression** at 72 or 150 DPI turns pages into images, so their text can no longer be selected. Choose Lossless to keep it.
 - **Protected PDFs** must go through Unlock PDF before editing. Unlocking also turns pages into images.
 - **Excel to PDF** produces image-based pages, and **Word to PDF** does not preserve complex layouts.
+- **PDF to Word, Excel and Markdown** keep text, headings, lists and simple tables, but not images, bold or italic text, or exact layout. Scanned PDFs do not work because there is no OCR. Check converted tables before relying on them.
 - **Large files** are limited by the memory of your device.
 - **Removed users** cannot sign in again, but the copy cached in their browser keeps working.
 

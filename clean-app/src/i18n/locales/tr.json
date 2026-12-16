@@ -1845,6 +1845,10 @@
       "aka": "PDF Sayfa Görüntüsü",
       "shortDesc": "Sayfaların 1x, 2x veya 3x görüntüsünü alın."
     },
+    "pdf-to-excel": {
+      "aka": "PDF'ten Excel'e",
+      "shortDesc": "PDF'teki tabloları, her sayfa ayrı sayfada olacak şekilde XLSX dosyasına çevirin."
+    },
     "pdf-to-html": {
       "aka": "PDF'ten HTML'ye",
       "shortDesc": "PDF metnini başlık ve paragraflarıyla HTML'ye çevirin."
@@ -1857,6 +1861,10 @@
       "aka": "PDF'ten JPG'ye",
       "shortDesc": "Sayfaları ayarlanabilir kalitede JPG'ye çevirin."
     },
+    "pdf-to-markdown": {
+      "aka": "PDF'ten Markdown'a",
+      "shortDesc": "PDF'teki metni, başlıkları, listeleri ve basit tabloları Markdown'a çevirin."
+    },
     "pdf-to-png": {
       "aka": "PDF'ten PNG'ye",
       "shortDesc": "Sayfaları kayıpsız PNG'ye çevirin."
@@ -1868,6 +1876,10 @@
     "pdf-to-webp": {
       "aka": "PDF'ten WebP'ye",
       "shortDesc": "Sayfaları küçük boyutlu WebP görsellerine çevirin."
+    },
+    "pdf-to-word": {
+      "aka": "PDF'ten Word'e",
+      "shortDesc": "PDF'teki metni, başlıkları, listeleri ve basit tabloları düzenlenebilir DOCX'e çevirin. Görseller aktarılmaz."
     },
     "pptx-to-pdf": {
       "aka": "PowerPoint'ten PDF'e (PPTX)",

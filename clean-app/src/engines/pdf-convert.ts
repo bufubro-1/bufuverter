@@ -510,6 +510,8 @@ export async function extractPdfEmbeddedImages(
 export interface PdfReconstructedBlock {
   kind: 'h1' | 'h2' | 'h3' | 'p' | 'li';
   text: string;
+  /** "1." or "a)" of a numbered item; bullets have none. */
+  marker?: string;
 }
 
 export interface PdfPageTextResult {
@@ -529,7 +531,7 @@ export interface PdfTextHtmlExtraction {
   totalWords: number;
 }
 
-interface PositionedTextRun {
+export interface PositionedTextRun {
   str: string;
   x: number;
   y: number;
@@ -537,9 +539,11 @@ interface PositionedTextRun {
   fontSize: number;
 }
 
-interface VisualTextLine {
+export interface VisualTextLine {
   y: number;
   xStart: number;
+  xEnd: number;
+  runs: PositionedTextRun[];
   fontSize: number;
   text: string;
 }
@@ -573,48 +577,55 @@ function reconstructLinesFromRuns(runs: PositionedTextRun[]): VisualTextLine[] {
     }
   }
 
-  const lines: VisualTextLine[] = [];
-  for (const bucket of buckets) {
-    bucket.sort((a, b) => a.x - b.x);
-    let lineText = '';
-    let prevEndX = bucket[0].x;
-    let sizeWeightedSum = 0;
-    let charLenSum = 0;
-
-    for (let i = 0; i < bucket.length; i++) {
-      const r = bucket[i];
-      const text = r.str;
-      if (i > 0) {
-        const gap = r.x - prevEndX;
-        const spaceThreshold = Math.max(1.5, r.fontSize * 0.22);
-        if (gap > spaceThreshold && !lineText.endsWith(' ') && !text.startsWith(' ')) {
-          lineText += ' ';
-        }
-      }
-      lineText += text;
-      const runWidth = r.width > 0 ? r.width : text.length * r.fontSize * 0.5;
-      prevEndX = Math.max(prevEndX, r.x + runWidth);
-      const len = text.trim().length;
-      if (len > 0) {
-        sizeWeightedSum += r.fontSize * len;
-        charLenSum += len;
-      }
-    }
-
-    const cleaned = lineText.replace(/\s+/g, ' ').trim();
-    if (cleaned) {
-      lines.push({
-        y: bucket[0].y,
-        xStart: bucket[0].x,
-        fontSize: charLenSum > 0 ? sizeWeightedSum / charLenSum : bucket[0].fontSize,
-        text: cleaned
-      });
-    }
-  }
-  return lines;
+  return buckets.flatMap((bucket) => lineFromRuns(bucket) ?? []);
 }
 
-function classifyLinesToBlocks(lines: VisualTextLine[], medianSize: number): PdfReconstructedBlock[] {
+export function lineFromRuns(bucket: PositionedTextRun[]): VisualTextLine | null {
+  bucket.sort((a, b) => a.x - b.x);
+  let lineText = '';
+  let prevEndX = bucket[0].x;
+  let sizeWeightedSum = 0;
+  let charLenSum = 0;
+
+  for (let i = 0; i < bucket.length; i++) {
+    const r = bucket[i];
+    const text = r.str;
+    if (i > 0) {
+      const gap = r.x - prevEndX;
+      const spaceThreshold = Math.max(1.5, r.fontSize * 0.22);
+      if (gap > spaceThreshold && !lineText.endsWith(' ') && !text.startsWith(' ')) {
+        lineText += ' ';
+      }
+    }
+    lineText += text;
+    prevEndX = Math.max(prevEndX, runEnd(r));
+    const len = text.trim().length;
+    if (len > 0) {
+      sizeWeightedSum += r.fontSize * len;
+      charLenSum += len;
+    }
+  }
+
+  const cleaned = lineText.replace(/\s+/g, ' ').trim();
+  if (!cleaned) return null;
+  return {
+    y: bucket[0].y,
+    xStart: bucket[0].x,
+    xEnd: prevEndX,
+    runs: bucket,
+    fontSize: charLenSum > 0 ? sizeWeightedSum / charLenSum : bucket[0].fontSize,
+    text: cleaned
+  };
+}
+
+export function runEnd(run: PositionedTextRun): number {
+  return run.x + (run.width > 0 ? run.width : run.str.length * run.fontSize * 0.5);
+}
+
+const joinWrapped = (text: string, next: string) =>
+  text.endsWith('-') && !text.endsWith(' -') ? text.slice(0, -1) + next : `${text} ${next}`;
+
+export function classifyLinesToBlocks(lines: VisualTextLine[], medianSize: number): PdfReconstructedBlock[] {
   if (lines.length === 0) return [];
 
   const yGaps: number[] = [];
@@ -628,6 +639,7 @@ function classifyLinesToBlocks(lines: VisualTextLine[], medianSize: number): Pdf
   const blocks: PdfReconstructedBlock[] = [];
   let paraBuffer = '';
   let prevLine: VisualTextLine | null = null;
+  let openItem: { block: PdfReconstructedBlock; xStart: number } | null = null;
 
   const flushParagraph = () => {
     if (paraBuffer.trim()) {
@@ -637,9 +649,11 @@ function classifyLinesToBlocks(lines: VisualTextLine[], medianSize: number): Pdf
   };
 
   for (const line of lines) {
+    const item: typeof openItem = openItem;
+    openItem = null;
     const ratio = medianSize > 0 ? line.fontSize / medianSize : 1;
     const isShort = line.text.length <= 120;
-    const bulletMatch = line.text.match(/^(?:[\u2022\u25AA\u25CF\u25E6\-*]|\d+[.)])\s+(.+)$/);
+    const bulletMatch = line.text.match(/^(?:[\u2022\u25AA\u25CF\u25E6\uF0B7\-*]|(\d+[.)]))\s+(.+)$/);
 
     if (isShort && ratio >= 1.5) {
       flushParagraph();
@@ -661,7 +675,10 @@ function classifyLinesToBlocks(lines: VisualTextLine[], medianSize: number): Pdf
     }
     if (bulletMatch) {
       flushParagraph();
-      blocks.push({ kind: 'li', text: bulletMatch[1].trim() });
+      const block: PdfReconstructedBlock = { kind: 'li', text: bulletMatch[2].trim() };
+      if (bulletMatch[1]) block.marker = bulletMatch[1];
+      blocks.push(block);
+      openItem = { block, xStart: line.xStart };
       prevLine = line;
       continue;
     }
@@ -674,15 +691,14 @@ function classifyLinesToBlocks(lines: VisualTextLine[], medianSize: number): Pdf
 
     if (isNewPara) {
       flushParagraph();
+    } else if (item && line.xStart > item.xStart + 1) {
+      item.block.text = joinWrapped(item.block.text, line.text);
+      openItem = item;
+      prevLine = line;
+      continue;
     }
 
-    if (!paraBuffer) {
-      paraBuffer = line.text;
-    } else if (paraBuffer.endsWith('-') && !paraBuffer.endsWith(' -')) {
-      paraBuffer = paraBuffer.slice(0, -1) + line.text;
-    } else {
-      paraBuffer += ' ' + line.text;
-    }
+    paraBuffer = paraBuffer ? joinWrapped(paraBuffer, line.text) : line.text;
     prevLine = line;
   }
 
@@ -690,129 +706,135 @@ function classifyLinesToBlocks(lines: VisualTextLine[], medianSize: number): Pdf
   return blocks;
 }
 
-export async function extractPdfTextAndHtml(
+export interface PdfPageLines {
+  pageNumber: number;
+  width: number;
+  height: number;
+  lines: VisualTextLine[];
+}
+
+export async function readPdfLines(
   pdfBytes: Uint8Array,
-  opts: { pageRange?: string; includePageMarkers?: boolean; title?: string } = {}
-): Promise<PdfTextHtmlExtraction> {
+  pageRange = ''
+): Promise<{ totalPages: number; pages: PdfPageLines[]; medianSize: number }> {
   const pdfDoc = await pdfjsLib.getDocument(buildPdfJsLoadParams(pdfBytes)).promise;
   try {
-    const selected = parsePageRangeSpec(opts.pageRange ?? '', pdfDoc.numPages);
-    const rawPageLines: Array<{ pageNumber: number; lines: VisualTextLine[] }> = [];
-    const allFontSizes: number[] = [];
-
-    for (const pageNum of selected) {
-      const page = await pdfDoc.getPage(pageNum);
+    const pages: PdfPageLines[] = [];
+    const sizes: number[] = [];
+    for (const pageNumber of parsePageRangeSpec(pageRange, pdfDoc.numPages)) {
+      const page = await pdfDoc.getPage(pageNumber);
+      const { width, height, transform } = page.getViewport({ scale: 1 });
       const content = await page.getTextContent();
       const runs: PositionedTextRun[] = [];
       for (const item of content.items) {
         if (!('str' in item) || typeof item.str !== 'string') continue;
-        const tr = item.transform;
+        // The viewport undoes page rotation; its y axis points down.
+        const tr = pdfjsLib.Util.transform(transform, item.transform) as number[];
         const fontSize = Math.max(6, Math.hypot(tr[0], tr[1]) || item.height || 11);
-        runs.push({
-          str: item.str,
-          x: tr[4],
-          y: tr[5],
-          width: item.width ?? 0,
-          fontSize
-        });
-        if (item.str.trim()) allFontSizes.push(fontSize);
+        runs.push({ str: item.str, x: tr[4], y: height - tr[5], width: item.width ?? 0, fontSize });
+        if (item.str.trim()) sizes.push(fontSize);
       }
-      rawPageLines.push({ pageNumber: pageNum, lines: reconstructLinesFromRuns(runs) });
+      pages.push({ pageNumber, width, height, lines: reconstructLinesFromRuns(runs) });
     }
-
-    allFontSizes.sort((a, b) => a - b);
-    const medianSize =
-      allFontSizes.length > 0 ? allFontSizes[Math.floor(allFontSizes.length / 2)] : 11;
-
-    const pages: PdfPageTextResult[] = [];
-    const bodySections: string[] = [];
-    const textChunks: string[] = [];
-
-    for (const entry of rawPageLines) {
-      const blocks = classifyLinesToBlocks(entry.lines, medianSize);
-      const pageText = blocks
-        .map((b) => (b.kind === 'li' ? `- ${b.text}` : b.text))
-        .join('\n\n');
-      const words = pageText.trim() ? pageText.trim().split(/\s+/).length : 0;
-      pages.push({
-        pageNumber: entry.pageNumber,
-        text: pageText,
-        blocks,
-        wordCount: words,
-        charCount: pageText.length
-      });
-
-      if (opts.includePageMarkers !== false && selected.length > 1) {
-        textChunks.push(`--- Page ${entry.pageNumber} ---\n\n${pageText}`);
-      } else {
-        textChunks.push(pageText);
-      }
-
-      // Build semantic HTML for page
-      const htmlParts: string[] = [];
-      let inList = false;
-      for (const b of blocks) {
-        if (b.kind === 'li') {
-          if (!inList) {
-            htmlParts.push('<ul>');
-            inList = true;
-          }
-          htmlParts.push(`  <li>${escapeHtml(b.text)}</li>`);
-        } else {
-          if (inList) {
-            htmlParts.push('</ul>');
-            inList = false;
-          }
-          htmlParts.push(`<${b.kind}>${escapeHtml(b.text)}</${b.kind}>`);
-        }
-      }
-      if (inList) htmlParts.push('</ul>');
-
-      bodySections.push(
-        `<section data-page="${entry.pageNumber}">\n${htmlParts.join('\n')}\n</section>`
-      );
-    }
-
-    const bodyHtml = DOMPurify.sanitize(bodySections.join('\n\n'), {
-      FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form'],
-      ALLOW_UNKNOWN_PROTOCOLS: false
-    });
-
-    const docTitle = escapeHtml(opts.title || 'Converted PDF Document');
-    const fullHtmlDocument = [
-      '<!doctype html>',
-      '<html lang="en">',
-      '<head>',
-      '  <meta charset="utf-8">',
-      '  <meta name="viewport" content="width=device-width, initial-scale=1">',
-      `  <title>${docTitle}</title>`,
-      '  <style>',
-      '    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 78ch; margin: 2.5rem auto; padding: 0 1.25rem; color: #111; }',
-      '    section { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e5e5; }',
-      '    h1, h2, h3 { line-height: 1.25; margin-top: 1.5rem; }',
-      '    ul { padding-left: 1.4rem; }',
-      '  </style>',
-      '</head>',
-      '<body>',
-      bodyHtml,
-      '</body>',
-      '</html>'
-    ].join('\n');
-
-    const plainText = textChunks.filter(Boolean).join('\n\n');
-    const totalWords = pages.reduce((acc, p) => acc + p.wordCount, 0);
-
-    return {
-      totalPages: pdfDoc.numPages,
-      pages,
-      plainText,
-      bodyHtml,
-      fullHtmlDocument,
-      totalWords
-    };
+    sizes.sort((a, b) => a - b);
+    return { totalPages: pdfDoc.numPages, pages, medianSize: sizes[Math.floor(sizes.length / 2)] ?? 11 };
   } finally {
     await pdfDoc.destroy();
   }
+}
+
+export async function extractPdfTextAndHtml(
+  pdfBytes: Uint8Array,
+  opts: { pageRange?: string; includePageMarkers?: boolean; title?: string } = {}
+): Promise<PdfTextHtmlExtraction> {
+  const { totalPages, pages: pageLines, medianSize } = await readPdfLines(pdfBytes, opts.pageRange);
+
+  const pages: PdfPageTextResult[] = [];
+  const bodySections: string[] = [];
+  const textChunks: string[] = [];
+
+  for (const entry of pageLines) {
+    const blocks = classifyLinesToBlocks(entry.lines, medianSize);
+    const pageText = blocks
+      .map((b) => (b.kind === 'li' ? `- ${b.text}` : b.text))
+      .join('\n\n');
+    const words = pageText.trim() ? pageText.trim().split(/\s+/).length : 0;
+    pages.push({
+      pageNumber: entry.pageNumber,
+      text: pageText,
+      blocks,
+      wordCount: words,
+      charCount: pageText.length
+    });
+
+    if (opts.includePageMarkers !== false && pageLines.length > 1) {
+      textChunks.push(`--- Page ${entry.pageNumber} ---\n\n${pageText}`);
+    } else {
+      textChunks.push(pageText);
+    }
+
+    // Build semantic HTML for page
+    const htmlParts: string[] = [];
+    let inList = false;
+    for (const b of blocks) {
+      if (b.kind === 'li') {
+        if (!inList) {
+          htmlParts.push('<ul>');
+          inList = true;
+        }
+        htmlParts.push(`  <li>${escapeHtml(b.text)}</li>`);
+      } else {
+        if (inList) {
+          htmlParts.push('</ul>');
+          inList = false;
+        }
+        htmlParts.push(`<${b.kind}>${escapeHtml(b.text)}</${b.kind}>`);
+      }
+    }
+    if (inList) htmlParts.push('</ul>');
+
+    bodySections.push(
+      `<section data-page="${entry.pageNumber}">\n${htmlParts.join('\n')}\n</section>`
+    );
+  }
+
+  const bodyHtml = DOMPurify.sanitize(bodySections.join('\n\n'), {
+    FORBID_TAGS: ['script', 'iframe', 'object', 'embed', 'form'],
+    ALLOW_UNKNOWN_PROTOCOLS: false
+  });
+
+  const docTitle = escapeHtml(opts.title || 'Converted PDF Document');
+  const fullHtmlDocument = [
+    '<!doctype html>',
+    '<html lang="en">',
+    '<head>',
+    '  <meta charset="utf-8">',
+    '  <meta name="viewport" content="width=device-width, initial-scale=1">',
+    `  <title>${docTitle}</title>`,
+    '  <style>',
+    '    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 78ch; margin: 2.5rem auto; padding: 0 1.25rem; color: #111; }',
+    '    section { margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid #e5e5e5; }',
+    '    h1, h2, h3 { line-height: 1.25; margin-top: 1.5rem; }',
+    '    ul { padding-left: 1.4rem; }',
+    '  </style>',
+    '</head>',
+    '<body>',
+    bodyHtml,
+    '</body>',
+    '</html>'
+  ].join('\n');
+
+  const plainText = textChunks.filter(Boolean).join('\n\n');
+  const totalWords = pages.reduce((acc, p) => acc + p.wordCount, 0);
+
+  return {
+    totalPages,
+    pages,
+    plainText,
+    bodyHtml,
+    fullHtmlDocument,
+    totalWords
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -2126,6 +2148,12 @@ export async function createSamplePdfBytes(): Promise<Uint8Array> {
   p2.drawText(
     'Positioned text runs are clustered into headings, paragraphs, and list items cleanly.',
     { x: 48, y: 696, size: 11, font: fontReg, color: rgb(0.15, 0.15, 0.15) }
+  );
+  [['Product', 'Quantity', 'Price'], ['Notebook', '12', '3.50'], ['Pencil', '40', '0.75'], ['Backpack', '2', '49.90']].forEach(
+    (row, r) =>
+      row.forEach((text, c) =>
+        p2.drawText(text, { x: 48 + c * 140, y: 650 - r * 20, size: 11, font: r ? fontReg : fontBold, color: rgb(0.15, 0.15, 0.15) })
+      )
   );
 
   return await pdfDoc.save();

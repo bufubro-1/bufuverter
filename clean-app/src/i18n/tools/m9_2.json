@@ -58,5 +58,17 @@
   "xlsx-to-pdf": {
     "name": "Excel to PDF",
     "shortDesc": "Convert XLSX and CSV spreadsheets to PDF on your device."
+  },
+  "pdf-to-word": {
+    "name": "PDF to Word",
+    "shortDesc": "Turn PDF text, headings, lists and simple tables into an editable DOCX file. Images are left out."
+  },
+  "pdf-to-excel": {
+    "name": "PDF to Excel",
+    "shortDesc": "Turn PDF tables into an XLSX workbook with one sheet per page."
+  },
+  "pdf-to-markdown": {
+    "name": "PDF to Markdown",
+    "shortDesc": "Turn PDF text, headings, lists and simple tables into Markdown."
   }
 }
