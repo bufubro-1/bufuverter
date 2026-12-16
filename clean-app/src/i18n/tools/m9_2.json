@@ -54,5 +54,9 @@
   "text-to-pdf": {
     "name": "Text to PDF Converter",
     "shortDesc": "Convert plain text into a paginated A4 or US Letter PDF with selectable fonts, margins, and line spacing."
+  },
+  "xlsx-to-pdf": {
+    "name": "Excel to PDF",
+    "shortDesc": "Convert XLSX and CSV spreadsheets to PDF on your device."
   }
 }

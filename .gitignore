@@ -18,3 +18,4 @@ scripts/package*.py
 
 .directory
 .env
+.superpowers/

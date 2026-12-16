@@ -4,7 +4,6 @@ import type { LocaleCode, ThemeMode } from '../../types/tool';
 import { SUPPORTED_LOCALES, useT } from '../../i18n';
 import {
   clearAllLocalData,
-  resetSupportDismissed,
   setSidebarCollapsed,
   setTheme,
   usePreferences
@@ -12,13 +11,9 @@ import {
 
 export interface SettingsPageProps {
   onChangeLocale: (locale: LocaleCode) => void;
-  onOpenSupportDialog: () => void;
 }
 
-export function SettingsPage({
-  onChangeLocale,
-  onOpenSupportDialog
-}: SettingsPageProps) {
+export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
   const { t } = useT();
   const { theme, locale, sidebarCollapsed } = usePreferences();
   const [cleared, setCleared] = useState(false);
@@ -29,8 +24,8 @@ export function SettingsPage({
     { mode: 'system', label: t('pages.settings.themeSystem'), icon: Monitor }
   ];
 
-  const handleClear = async () => {
-    await clearAllLocalData();
+  const handleClear = () => {
+    clearAllLocalData();
     setCleared(true);
   };
 
@@ -89,7 +84,7 @@ export function SettingsPage({
         >
           {SUPPORTED_LOCALES.map((loc) => (
             <option key={loc.code} value={loc.code}>
-              {loc.code.toUpperCase()} — {loc.nativeName} ({loc.englishName}) [{loc.dir.toUpperCase()}]
+              {loc.nativeName}
             </option>
           ))}
         </select>
@@ -110,21 +105,6 @@ export function SettingsPage({
             className="w-5 h-5 accent-[#111111] cursor-pointer"
           />
         </label>
-
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
-          <span className="text-sm font-semibold">{t('pages.settings.supportResetLabel')}</span>
-          <button
-            type="button"
-            onClick={() => {
-              resetSupportDismissed();
-              onOpenSupportDialog();
-            }}
-            className="px-3.5 py-2 text-xs font-extrabold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
-            style={{ border: '2px solid #111111', borderRadius: 'var(--radius-sm)' }}
-          >
-            {t('pages.settings.supportResetBtn')}
-          </button>
-        </div>
       </section>
 
       {/* Data Wipe */}

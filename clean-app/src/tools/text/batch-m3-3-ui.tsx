@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, Copy, Download, FileUp, RefreshCw, Shuffle, Trash2 } from 'lucide-react';
 import 'katex/dist/katex.min.css';
 import type { ToolComponentProps } from '../../types/tool';
@@ -11,9 +11,7 @@ import {
   removeExtraSpaces, renderMarkdownToSanitizedHtml, reverseLines, shuffleLines,
   sortLines, stripHtmlTags, trimWhitespace,
   type DiffMode, type LoremUnit, type MarkdownDiffResult, type SortLinesMode, type TrimMode
-} from '../../engines/markdown-latex';
-
-const LatexEditorTool = lazy(() => import('./LatexEditorTool'));
+} from '../../engines/markdown-text';
 
 function useCopyButton() {
   const [copied, setCopied] = useState(false);
@@ -440,13 +438,6 @@ function LineOpsTool({ slug, initialFile, onClearInitialFile }: { slug: string; 
 
 export default function BatchM33ToolUI(props: ToolComponentProps) {
   const { slug } = props.tool;
-  if (slug === 'latex-editor') {
-    return (
-      <Suspense fallback={<div className="p-6 jk-surface font-mono-jk text-xs">Loading LaTeX workspace...</div>}>
-        <LatexEditorTool {...props} />
-      </Suspense>
-    );
-  }
   if (slug === 'lorem-ipsum') return <LoremTool />;
   if (slug === 'text-diff' || slug === 'markdown-diff') {
     return <DiffTool slug={slug} initialFile={props.initialFile} onClearInitialFile={props.onClearInitialFile} />;

@@ -1,7 +1,6 @@
 import type { ToolDefinition } from '../../types/tool';
 
 const loadBatchUI = () => import('./batch-m3-3-ui');
-const loadLatexUI = () => import('./LatexEditorTool');
 
 const TEXT_ACCEPTS = {
   extensions: ['.txt', '.md', '.log', '.csv'],
@@ -130,16 +129,6 @@ const M3_3_TOOLS: ToolDefinition[] = [
     keywords: ['html', 'markdown', 'turndown', 'convert'],
     accepts: { extensions: ['.html', '.htm'], kinds: ['html'] },
     load: loadBatchUI
-  },
-  {
-    slug: 'latex-editor',
-    category: 'text',
-    secondaryCategories: ['developer'],
-    milestone: 'M3.3',
-    featured: true,
-    keywords: ['latex', 'tex', 'pdflatex', 'xelatex', 'bibtex', 'pdf', 'katex'],
-    accepts: { extensions: ['.tex', '.bib', '.latex'], kinds: ['latex'] },
-    load: loadLatexUI
   },
   {
     slug: 'markdown-diff',

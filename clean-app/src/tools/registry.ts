@@ -1,5 +1,5 @@
 import type { CategoryId, CategoryMeta, ToolDefinition } from '../types/tool';
-import { getToolMeta } from '../i18n';
+import { foldForSearch, getToolMeta } from '../i18n';
 
 export const CATEGORY_METAS: readonly CategoryMeta[] = [
   { id: 'images', accent: '#5b7cfa', accentVar: 'var(--accent-blue)', order: 1 },
@@ -7,13 +7,9 @@ export const CATEGORY_METAS: readonly CategoryMeta[] = [
   { id: 'data', accent: '#b8f34a', accentVar: 'var(--accent-lime)', order: 3 },
   { id: 'developer', accent: '#c4b5fd', accentVar: 'var(--accent-lavender)', order: 4 },
   { id: 'text', accent: '#ffd84d', accentVar: 'var(--accent-yellow)', order: 5 },
-  { id: 'design', accent: '#ff5c8a', accentVar: 'var(--accent-pink)', order: 6 },
-  { id: 'files', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 7 },
-  { id: 'utilities', accent: '#ffa94d', accentVar: 'var(--accent-orange)', order: 8 },
-  { id: 'media', accent: '#7fd8ff', accentVar: 'var(--accent-sky)', order: 9 },
-  { id: 'business', accent: '#ffd84d', accentVar: 'var(--accent-yellow)', order: 10 },
-  { id: 'security', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 11 },
-  { id: 'social', accent: '#7fd8ff', accentVar: 'var(--accent-sky)', order: 12 }
+  { id: 'files', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 6 },
+  { id: 'utilities', accent: '#ffa94d', accentVar: 'var(--accent-orange)', order: 7 },
+  { id: 'security', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 8 }
 ] as const;
 
 const CATEGORY_MAP = new Map<CategoryId, CategoryMeta>(
@@ -84,7 +80,7 @@ export function getFeaturedTools(limit = 12): ToolDefinition[] {
 }
 
 export function searchTools(query: string, limit = 40): ToolDefinition[] {
-  const q = query.trim().toLowerCase();
+  const q = foldForSearch(query.trim());
   const all = getAllTools();
   if (!q) {
     const featured = all.filter((t) => t.featured);
@@ -96,7 +92,7 @@ export function searchTools(query: string, limit = 40): ToolDefinition[] {
 
   for (const tool of all) {
     const meta = getToolMeta(tool.slug);
-    const nameLower = meta.name.toLowerCase();
+    const nameLower = foldForSearch(meta.name);
     const slugLower = tool.slug.toLowerCase();
     const keywordsLower = tool.keywords.map((k) => k.toLowerCase());
     const extsLower = (tool.accepts?.extensions ?? []).map((e) => e.replace(/^\./, '').toLowerCase());
@@ -107,6 +103,7 @@ export function searchTools(query: string, limit = 40): ToolDefinition[] {
     else if (nameLower.includes(q) || slugLower.includes(q)) score += 35;
 
     if (tool.category.includes(q)) score += 20;
+    if (foldForSearch(meta.shortDesc).includes(q)) score += 10;
     if (keywordsLower.some((k) => k === q)) score += 45;
     else if (keywordsLower.some((k) => k.includes(q))) score += 20;
 

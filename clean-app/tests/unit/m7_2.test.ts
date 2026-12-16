@@ -3,7 +3,6 @@ import { createRoot } from 'react-dom/client';
 import { unzipSync } from 'fflate';
 import { describe, expect, it, vi } from 'vitest';
 import m72Tools from '../../src/tools/social/batch-m7-2';
-import m72I18n from '../../src/i18n/tools/m7_2.json';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -31,26 +30,6 @@ import {
   toUnicodeBold,
   toUnicodeItalic
 } from '../../src/engines/social-canvas';
-
-const EXPECTED_SLUGS = [
-  'caption-formatter',
-  'hashtag-formatter',
-  'instagram-post-image',
-  'instagram-story-image',
-  'line-break-formatter',
-  'linkedin-banner-image',
-  'linkedin-post-image',
-  'og-image-maker',
-  'profile-picture-maker',
-  'social-character-counter',
-  'social-image-maker',
-  'social-image-resizer',
-  'thread-splitter',
-  'x-header-image',
-  'x-post-image',
-  'youtube-banner-image',
-  'youtube-thumbnail-image'
-] as const;
 
 function createMockCanvas() {
   const calls = {
@@ -94,39 +73,6 @@ function createMockCanvas() {
 
   return { canvas, calls };
 }
-
-describe('M7.2 catalog & i18n metadata', () => {
-  it('registers all 17 M7.2 social slugs with complete English metadata', () => {
-    const slugs = m72Tools.map((t) => t.slug).sort();
-    expect(slugs).toEqual([...EXPECTED_SLUGS].sort());
-    expect(m72Tools).toHaveLength(17);
-
-    for (const tool of m72Tools) {
-      expect(tool.category).toBe('social');
-      expect(tool.milestone).toBe('M7.2');
-      expect(typeof tool.load).toBe('function');
-
-      const meta = (m72I18n as Record<string, { name?: string; shortDesc?: string }>)[tool.slug];
-      expect(meta).toBeDefined();
-      expect(meta.name?.trim().length).toBeGreaterThan(2);
-      expect(meta.shortDesc?.trim().length).toBeGreaterThan(20);
-    }
-  });
-
-  it('defines exact preset dimensions for every platform canvas tool', () => {
-    expect(getPresetForSlug('instagram-post-image')).toMatchObject({ width: 1080, height: 1080 });
-    expect(getPresetForSlug('instagram-story-image')).toMatchObject({ width: 1080, height: 1920 });
-    expect(getPresetForSlug('linkedin-banner-image')).toMatchObject({ width: 1584, height: 396 });
-    expect(getPresetForSlug('linkedin-post-image')).toMatchObject({ width: 1200, height: 627 });
-    expect(getPresetForSlug('og-image-maker')).toMatchObject({ width: 1200, height: 630 });
-    expect(getPresetForSlug('profile-picture-maker')).toMatchObject({ width: 800, height: 800 });
-    expect(getPresetForSlug('x-header-image')).toMatchObject({ width: 1500, height: 500 });
-    expect(getPresetForSlug('x-post-image')).toMatchObject({ width: 1200, height: 675 });
-    expect(getPresetForSlug('youtube-banner-image')).toMatchObject({ width: 2560, height: 1440 });
-    expect(getPresetForSlug('youtube-thumbnail-image')).toMatchObject({ width: 1280, height: 720 });
-    expect(getPresetForSlug('youtube-banner-image').safeZones).toHaveLength(3);
-  });
-});
 
 describe('M7.2 social canvas engine, OG tags & fflate ZIP', () => {
   it('computes cover, contain, and fill image fit rectangles accurately', () => {
@@ -234,15 +180,15 @@ describe('M7.2 social canvas engine, OG tags & fflate ZIP', () => {
     const tags = generateOgMetaTags({
       title: 'Hello "World" & <Friends>',
       description: 'Fast offline tools',
-      url: 'https://jellykitsite.github.io/',
-      imageUrl: 'https://jellykitsite.github.io/og.png',
-      twitterHandle: 'arorabuilds',
+      url: 'https://example.com/',
+      imageUrl: 'https://example.com/og.png',
+      twitterHandle: 'ornek',
       width: 1200,
       height: 630
     });
     expect(tags).toContain('content="Hello &quot;World&quot; &amp; &lt;Friends&gt;"');
     expect(tags).toContain('property="og:image:width" content="1200"');
-    expect(tags).toContain('name="twitter:site" content="@arorabuilds"');
+    expect(tags).toContain('name="twitter:site" content="@ornek"');
 
     const zipBytes = buildResizedZipBytes([
       { filename: 'instagram-post-1080x1080.png', bytes: new Uint8Array([1, 2, 3, 4]) },
@@ -314,7 +260,7 @@ describe('M7.2 social copy formatters & counters', () => {
     expect(lb.formatted).toBe('Line 1\n\u2063\n\u2063\nLine 2');
 
     const counts = analyzeSocialCharacterCounts(
-      'Check https://jellykitsite.github.io/tools/og-image-maker/ #webdev @arorabuilds'
+      'Check https://example.com/tools/og-image-maker/ #webdev @ornek'
     );
     expect(counts.urls).toBe(1);
     expect(counts.hashtags).toBe(1);

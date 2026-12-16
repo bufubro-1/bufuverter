@@ -7,7 +7,7 @@ import {
   formatMoney,
   type CommissionTier,
   type SalaryFrequency
-} from '../../engines/document-pdf-gen';
+} from '../../engines/business-calculators';
 import { fmtNum, MetricCard, NumField, ScenarioTable, type M55ResultMeta } from './m5-5-shared';
 
 export type CompCalcMode = 'commission-calculator' | 'freelance-rate-calculator' | 'salary-calculator';

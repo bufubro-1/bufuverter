@@ -6,37 +6,11 @@ export type CategoryId =
   | 'data'
   | 'developer'
   | 'text'
-  | 'design'
   | 'files'
   | 'utilities'
-  | 'media'
-  | 'business'
-  | 'security'
-  | 'social';
+  | 'security';
 
-export type LocaleCode =
-  | 'en'
-  | 'zh'
-  | 'ja'
-  | 'es'
-  | 'fr'
-  | 'de'
-  | 'hi'
-  | 'pt'
-  | 'ru'
-  | 'te'
-  | 'ta'
-  | 'pl'
-  | 'nl'
-  | 'kn'
-  | 'vi'
-  | 'id'
-  | 'ur'
-  | 'bho'
-  | 'mai'
-  | 'ko'
-  | 'bn'
-  | 'ar';
+export type LocaleCode = 'tr' | 'en';
 
 export type ThemeMode = 'light' | 'dark' | 'system';
 
@@ -128,8 +102,7 @@ export type ParsedRoute =
   | { kind: 'category'; category: CategoryId; locale: LocaleCode }
   | { kind: 'recent'; locale: LocaleCode }
   | { kind: 'favorites'; locale: LocaleCode }
-  | { kind: 'career'; locale: LocaleCode }
-  | { kind: 'contact'; locale: LocaleCode }
+  | { kind: 'about'; locale: LocaleCode }
   | { kind: 'privacy'; locale: LocaleCode }
   | { kind: 'settings'; locale: LocaleCode }
   | { kind: 'tool'; slug: string; locale: LocaleCode }

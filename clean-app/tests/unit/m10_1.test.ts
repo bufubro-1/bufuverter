@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import TOOLS from '../../src/tools/media/batch-m10-1';
-import m101Locale from '../../src/i18n/tools/m10_1.json';
 import {
   analyzeAudioMetrics,
   applyFade,
@@ -42,32 +40,6 @@ import {
   type AudioBufferData
 } from '../../src/engines/audio-dsp';
 
-const EXPECTED_SLUGS = [
-  'audio-converter',
-  'audio-fade',
-  'audio-inspector',
-  'audio-joiner',
-  'audio-pitch',
-  'audio-spectrogram',
-  'audio-speed',
-  'audio-tempo',
-  'audio-trimmer',
-  'audio-volume',
-  'audio-waveform',
-  'binaural-beats',
-  'dtmf-generator',
-  'extract-audio',
-  'frequency-sweep',
-  'metronome',
-  'noise-generator',
-  'normalize-audio',
-  'remove-silence',
-  'reverse-audio',
-  'stereo-to-mono',
-  'tone-generator',
-  'voice-recorder'
-] as const;
-
 function makeConstantBuffer(value: number, frames: number, sampleRate = 44100, channels = 1): AudioBufferData {
   return {
     sampleRate,
@@ -83,24 +55,6 @@ function makeSineBuffer(freqHz: number, durationSec: number, sampleRate = 44100,
   }
   return { sampleRate, channels: [ch] };
 }
-
-describe('M10.1 catalog and i18n registration', () => {
-  it('registers all 23 exact M10.1 media slugs with locale metadata', () => {
-    expect(TOOLS).toHaveLength(23);
-    const slugs = TOOLS.map((t) => t.slug).sort();
-    expect(slugs).toEqual([...EXPECTED_SLUGS].sort());
-
-    for (const tool of TOOLS) {
-      expect(tool.category).toBe('media');
-      expect(tool.milestone).toBe('M10.1');
-      expect(typeof tool.load).toBe('function');
-      const entry = (m101Locale as Record<string, { name: string; shortDesc: string }>)[tool.slug];
-      expect(entry).toBeDefined();
-      expect(entry.name.trim().length).toBeGreaterThan(2);
-      expect(entry.shortDesc.trim().length).toBeGreaterThan(10);
-    }
-  });
-});
 
 describe('audio-dsp WAV codec and container inspection', () => {
   it('round-trips 16-bit, 24-bit, and 32-bit float WAV files cleanly', () => {

@@ -18,18 +18,15 @@ import {
   toggleFavorite
 } from '../../src/state/favorites-recents';
 import {
-  applyLocaleToDom,
   clearAllLocalData,
-  dismissSupportDialog,
   getSavedLocale,
   getSidebarCollapsed,
   getTheme,
-  isSupportDismissed,
   setSavedLocale,
   setSidebarCollapsed,
   setTheme
 } from '../../src/state/preferences';
-import { getToolMeta, isRtlLocale, translate } from '../../src/i18n';
+import { getToolMeta } from '../../src/i18n';
 import {
   getAllTools,
   getRelatedTools,
@@ -37,7 +34,7 @@ import {
   registerToolBatch,
   searchTools
 } from '../../src/tools/registry';
-import { buildHref, buildRoutePath, parseRoutePath } from '../../src/utils/router';
+import { parseRoutePath } from '../../src/utils/router';
 
 describe('M2.1 File Handoff & Magic-Byte Detector', () => {
   it('detects binary signatures accurately from magic bytes', () => {
@@ -62,7 +59,7 @@ describe('M2.1 File Handoff & Magic-Byte Detector', () => {
     const texRes = detectBytes(new TextEncoder().encode('\\documentclass{article}\n\\begin{document}Hi\\end{document}'));
     expect(texRes.kind).toBe('latex');
 
-    const yamlRes = detectBytes(new TextEncoder().encode('---\nname: jellykit\nversion: 1'));
+    const yamlRes = detectBytes(new TextEncoder().encode('---\nname: bufuverter\nversion: 1'));
     expect(yamlRes.kind).toBe('yaml');
 
     const pasted = createFileFromPastedText('{"offline":true}');
@@ -89,37 +86,25 @@ describe('M2.1 File Handoff & Magic-Byte Detector', () => {
 });
 
 describe('M2.1 Preferences, Favorites & Recents State', () => {
-  beforeEach(async () => {
-    await clearAllLocalData();
+  beforeEach(() => {
+    clearAllLocalData();
     clearFavorites();
     clearRecents();
   });
 
-  it('persists theme, locale, RTL dir, sidebar collapse, and support dismissal', async () => {
+  it('persists theme, locale, and sidebar collapse', () => {
     setTheme('dark');
     expect(getTheme()).toBe('dark');
     expect(document.documentElement.dataset.theme).toBe('dark');
 
-    setSavedLocale('ar');
-    expect(getSavedLocale()).toBe('ar');
-    expect(document.documentElement.lang).toBe('ar');
-    expect(document.documentElement.dir).toBe('rtl');
-    expect(isRtlLocale('ar')).toBe(true);
-    expect(isRtlLocale('ur')).toBe(true);
-    expect(isRtlLocale('en')).toBe(false);
-
-    applyLocaleToDom('en');
-    expect(document.documentElement.dir).toBe('ltr');
-
+    setSavedLocale('en');
+    expect(getSavedLocale()).toBe('en');
+    expect(document.documentElement.lang).toBe('en');
     setSidebarCollapsed(true);
     expect(getSidebarCollapsed()).toBe(true);
 
-    dismissSupportDialog();
-    expect(isSupportDismissed()).toBe(true);
-
-    await clearAllLocalData();
+    clearAllLocalData();
     expect(localStorage.getItem('jk_theme')).toBeNull();
-    expect(localStorage.getItem('jk_support_dismissed')).toBeNull();
   });
 
   it('manages favorites and caps recent tools at 50 entries', () => {
@@ -140,7 +125,7 @@ describe('M2.1 Preferences, Favorites & Recents State', () => {
 });
 
 describe('M2.1 Router, Registry & i18n', () => {
-  it('parses all 19 non-tool routes, localized routes, and tool routes', () => {
+  it('parses every non-tool route', () => {
     const nonToolRoutes = [
       '/',
       '/images/',
@@ -148,35 +133,22 @@ describe('M2.1 Router, Registry & i18n', () => {
       '/data/',
       '/developer/',
       '/text/',
-      '/design/',
       '/files/',
       '/utilities/',
-      '/media/',
-      '/business/',
       '/security/',
-      '/social/',
       '/recent/',
       '/favorites/',
-      '/career/',
-      '/contact/',
+      '/about/',
       '/privacy/',
       '/settings/'
     ];
     for (const r of nonToolRoutes) {
       const parsed = parseRoutePath(r);
       expect(parsed.kind).not.toBe('not-found');
-      expect(parsed.locale).toBe('en');
+      expect(parsed.locale).toBe('tr');
     }
 
-    expect(parseRoutePath('/ar/settings/')).toEqual({ kind: 'settings', locale: 'ar' });
-    expect(parseRoutePath('/es/tools/json-formatter/')).toEqual({
-      kind: 'tool',
-      slug: 'json-formatter',
-      locale: 'es'
-    });
-    expect(buildRoutePath('/settings/', 'ur')).toBe('/ur/settings/');
-    expect(buildHref('/settings/', 'ur', true)).toBe('#/ur/settings/');
-    expect(buildHref('/settings/', 'en', false)).toBe('/settings/');
+    expect(parseRoutePath('/career/').kind).toBe('not-found');
   });
 
   it('supports lazy registry batch registration, search, and i18n fallback', () => {
@@ -202,7 +174,6 @@ describe('M2.1 Router, Registry & i18n', () => {
       searchTools('unit-test-json-helper').some((t) => t.slug === 'unit-test-json-helper')
     ).toBe(true);
     expect(getRelatedTools(getToolsByCategory('data')[0], 6).length).toBeGreaterThanOrEqual(0);
-    expect(translate('en', 'home.usersBadge')).toBe('3.0000000+ USERS');
     expect(getToolMeta('unit-test-json-helper').name).toBe('Unit Test JSON Helper');
   });
 });

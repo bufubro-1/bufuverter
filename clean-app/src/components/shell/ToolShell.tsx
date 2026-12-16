@@ -219,11 +219,14 @@ export function ToolShell({
                   </div>
                 }
               >
-                <ToolComponent
-                  tool={tool}
-                  initialFile={initialFile}
-                  onClearInitialFile={onClearInitialFile}
-                />
+                {/* Tool interiors are English; lang keeps CSS uppercase from turning i into İ. */}
+                <div lang="en">
+                  <ToolComponent
+                    tool={tool}
+                    initialFile={initialFile}
+                    onClearInitialFile={onClearInitialFile}
+                  />
+                </div>
               </Suspense>
             ) : (
               <div className="p-8 jk-surface font-mono-jk text-xs">

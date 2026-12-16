@@ -1,12 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { LocaleCode, ParsedRoute } from './types/tool';
-import { loadLocaleBundle, setLocale, useT } from './i18n';
+import { useT } from './i18n';
 import {
   consumePendingHandoff,
   createFileFromPastedText
 } from './state/file-handoff';
 import {
-  isSupportDismissed,
   setSavedLocale,
   usePreferences
 } from './state/preferences';
@@ -14,15 +13,12 @@ import {
   ensureAllBatchesRegistered,
   getToolBySlug
 } from './tools/registry';
-import { isExtensionRuntime } from './utils/assets';
-import { buildHref, buildRoutePath, parseRoutePath } from './utils/router';
+import { buildRoutePath, parseRoutePath } from './utils/router';
 import { AppLayout } from './components/layout/AppLayout';
 import { CommandPaletteDialog } from './components/modals/CommandPaletteDialog';
-import { SupportDialog } from './components/modals/SupportDialog';
 import { UniversalFileDialog } from './components/modals/UniversalFileDialog';
-import { CareerSponsorsPage } from './components/pages/CareerSponsorsPage';
+import { AboutPage } from './components/pages/AboutPage';
 import { CategoryPage } from './components/pages/CategoryPage';
-import { ContactPage } from './components/pages/ContactPage';
 import { FavoritesPage } from './components/pages/FavoritesPage';
 import { HomePage } from './components/pages/HomePage';
 import { NotFoundPage } from './components/pages/NotFoundPage';
@@ -31,40 +27,15 @@ import { RecentPage } from './components/pages/RecentPage';
 import { SettingsPage } from './components/pages/SettingsPage';
 import { ToolShell, ToolTopBarHeader } from './components/shell/ToolShell';
 
-function useHashMode(): boolean {
-  return (
-    (typeof __BUILD_TARGET__ !== 'undefined' && __BUILD_TARGET__ === 'ext') ||
-    isExtensionRuntime()
-  );
-}
-
-function readCurrentRawPath(hashMode: boolean): string {
-  if (typeof window === 'undefined') return '/';
-  if (hashMode) {
-    const hash = window.location.hash.replace(/^#/, '');
-    return hash.startsWith('/') ? hash : `/${hash}`;
-  }
+function readCurrentRawPath(): string {
   return window.location.pathname || '/';
 }
 
-function hasSupportQueryParam(): boolean {
-  if (typeof window === 'undefined') return false;
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('support') === '1') return true;
-  const hashQueryIdx = window.location.hash.indexOf('?');
-  if (hashQueryIdx !== -1) {
-    const hashParams = new URLSearchParams(window.location.hash.slice(hashQueryIdx));
-    return hashParams.get('support') === '1';
-  }
-  return false;
-}
-
 export default function App() {
-  const hashMode = useHashMode();
   const { locale: savedLocale } = usePreferences();
   const { t, toolMeta } = useT();
 
-  const [rawPath, setRawPath] = useState<string>(() => readCurrentRawPath(hashMode));
+  const [rawPath, setRawPath] = useState<string>(() => readCurrentRawPath());
   const [batchesVersion, setBatchesVersion] = useState(0);
 
   const route: ParsedRoute = useMemo(
@@ -75,9 +46,7 @@ export default function App() {
   // Sync explicit URL locale into preferences & DOM
   useEffect(() => {
     if (route.locale !== savedLocale) {
-      void setLocale(route.locale);
-    } else {
-      void loadLocaleBundle(route.locale);
+      setSavedLocale(route.locale);
     }
   }, [route.locale, savedLocale]);
 
@@ -90,40 +59,31 @@ export default function App() {
 
   // Navigation listener
   useEffect(() => {
-    const onPopOrHash = () => {
-      setRawPath(readCurrentRawPath(hashMode));
+    const onPopState = () => {
+      setRawPath(readCurrentRawPath());
     };
-    window.addEventListener(hashMode ? 'hashchange' : 'popstate', onPopOrHash);
+    window.addEventListener('popstate', onPopState);
     return () => {
-      window.removeEventListener(hashMode ? 'hashchange' : 'popstate', onPopOrHash);
+      window.removeEventListener('popstate', onPopState);
     };
-  }, [hashMode]);
+  }, []);
 
   const navigate = useCallback(
     (canonicalPath: string, overrideLocale?: LocaleCode) => {
       const targetLocale = overrideLocale ?? route.locale;
       const targetPath = buildRoutePath(canonicalPath, targetLocale);
 
-      if (hashMode) {
-        const nextHash = buildHref(canonicalPath, targetLocale, true);
-        if (window.location.hash !== nextHash) {
-          window.location.hash = nextHash;
-        }
-        setRawPath(targetPath);
-      } else {
-        if (window.location.pathname !== targetPath || window.location.search) {
-          window.history.pushState(null, '', targetPath);
-        }
-        setRawPath(targetPath);
+      if (window.location.pathname !== targetPath || window.location.search) {
+        window.history.pushState(null, '', targetPath);
       }
+      setRawPath(targetPath);
       window.scrollTo({ top: 0, behavior: 'auto' });
     },
-    [hashMode, route.locale]
+    [route.locale]
   );
 
   const handleChangeLocale = useCallback(
-    async (nextLocale: LocaleCode) => {
-      await loadLocaleBundle(nextLocale);
+    (nextLocale: LocaleCode) => {
       setSavedLocale(nextLocale);
       navigate(rawPath, nextLocale);
     },
@@ -136,28 +96,10 @@ export default function App() {
   const [routedFile, setRoutedFile] = useState<File | null>(null);
   const [routedSource, setRoutedSource] = useState<'drop' | 'pick' | 'paste'>('pick');
   const [fileNotice, setFileNotice] = useState<string | null>(null);
-  const [supportOpen, setSupportOpen] = useState<boolean>(() => {
-    return hasSupportQueryParam() && !isSupportDismissed();
-  });
   const [globalDragOver, setGlobalDragOver] = useState(false);
   const [toolHeaderActions, setToolHeaderActions] = useState<ReactNode>(null);
 
   const hiddenFileInputRef = useRef<HTMLInputElement>(null);
-
-  // 60-second SupportDialog timer
-  useEffect(() => {
-    if (isSupportDismissed()) return;
-    if (hasSupportQueryParam()) {
-      setSupportOpen(true);
-      return;
-    }
-    const timer = window.setTimeout(() => {
-      if (!isSupportDismissed()) {
-        setSupportOpen(true);
-      }
-    }, 60_000);
-    return () => window.clearTimeout(timer);
-  }, []);
 
   const openFileInRouter = useCallback(
     (file: File, source: 'drop' | 'pick' | 'paste') => {
@@ -307,21 +249,19 @@ export default function App() {
       case 'home':
         return t('topBar.dashboard');
       case 'category':
-        return t(`categories.${route.category}.name`).toUpperCase();
+        return t(`categories.${route.category}.name`).toLocaleUpperCase(route.locale);
       case 'recent':
-        return t('nav.recent').toUpperCase();
+        return t('nav.recent').toLocaleUpperCase(route.locale);
       case 'favorites':
-        return t('nav.favorites').toUpperCase();
-      case 'career':
-        return t('nav.career').toUpperCase();
-      case 'contact':
-        return t('nav.contact').toUpperCase();
+        return t('nav.favorites').toLocaleUpperCase(route.locale);
+      case 'about':
+        return t('nav.about').toLocaleUpperCase(route.locale);
       case 'privacy':
-        return t('nav.privacy').toUpperCase();
+        return t('nav.privacy').toLocaleUpperCase(route.locale);
       case 'settings':
-        return t('nav.settings').toUpperCase();
+        return t('nav.settings').toLocaleUpperCase(route.locale);
       case 'tool':
-        return toolMeta(route.slug).name.toUpperCase();
+        return toolMeta(route.slug).name.toLocaleUpperCase(route.locale);
       case 'not-found':
         return '404';
     }
@@ -331,13 +271,13 @@ export default function App() {
     if (route.kind === 'home') {
       document.title = t('meta.homeTitle');
     } else if (route.kind === 'tool') {
-      document.title = `${toolMeta(route.slug).name} — ToolBox`;
+      document.title = `${toolMeta(route.slug).name} — Bufuverter`;
     } else if (route.kind === 'category') {
-      document.title = `${t(`categories.${route.category}.name`)} — ToolBox`;
+      document.title = `${t(`categories.${route.category}.name`)} — Bufuverter`;
     } else if (route.kind !== 'not-found') {
-      document.title = `${t(`nav.${route.kind}`)} — ToolBox`;
+      document.title = `${t(`nav.${route.kind}`)} — Bufuverter`;
     } else {
-      document.title = `404 — ToolBox`;
+      document.title = `404 — Bufuverter`;
     }
   }, [route, t, toolMeta]);
 
@@ -357,17 +297,14 @@ export default function App() {
         return <RecentPage onNavigate={navigate} />;
       case 'favorites':
         return <FavoritesPage onNavigate={navigate} />;
-      case 'career':
-        return <CareerSponsorsPage />;
-      case 'contact':
-        return <ContactPage />;
+      case 'about':
+        return <AboutPage />;
       case 'privacy':
         return <PrivacyPage onNavigate={navigate} />;
       case 'settings':
         return (
           <SettingsPage
-            onChangeLocale={(loc) => void handleChangeLocale(loc)}
-            onOpenSupportDialog={() => setSupportOpen(true)}
+            onChangeLocale={(loc) => handleChangeLocale(loc)}
           />
         );
       case 'tool':
@@ -428,7 +365,7 @@ export default function App() {
         }
         hideFooter={route.kind === 'tool' && Boolean(activeTool)}
         onNavigate={navigate}
-        onChangeLocale={(loc) => void handleChangeLocale(loc)}
+        onChangeLocale={(loc) => handleChangeLocale(loc)}
         onOpenCommandPalette={() => setCommandOpen(true)}
         onOpenFilePicker={() => hiddenFileInputRef.current?.click()}
         onTriggerPaste={() => void triggerClipboardPaste()}
@@ -450,11 +387,6 @@ export default function App() {
         onClose={() => setFileDialogOpen(false)}
         onSelectFile={openFileInRouter}
         onNavigate={navigate}
-      />
-
-      <SupportDialog
-        open={supportOpen}
-        onClose={() => setSupportOpen(false)}
       />
 
       {globalDragOver && (

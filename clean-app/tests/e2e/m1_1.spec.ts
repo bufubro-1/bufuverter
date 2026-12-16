@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('M1.1 boots ToolBox offline with zero external requests and sandboxed playground', async ({
+test('M1.1 boots Bufuverter offline with zero external requests and sandboxed playground', async ({
   page,
   context
 }) => {
@@ -22,9 +22,9 @@ test('M1.1 boots ToolBox offline with zero external requests and sandboxed playg
   // 1. Initial load & service worker activation
   const res = await page.goto('/');
   expect(res?.status()).toBe(200);
-  await expect(page.getByRole('heading', { name: 'ToolBox' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bufuverter' })).toBeVisible();
   await expect(page.getByText('548+ Local Tools')).toBeVisible();
-  await expect(page.getByText('Vibe Coded By Vishal Arora')).toBeVisible();
+  await expect(page.getByText('Vibe Coded By Bufuverter')).toBeVisible();
 
   await page.evaluate(async () => {
     if ('serviceWorker' in navigator) {
@@ -36,7 +36,7 @@ test('M1.1 boots ToolBox offline with zero external requests and sandboxed playg
   await context.setOffline(true);
   const offlineRes = await page.reload();
   expect(offlineRes?.status()).toBe(200);
-  await expect(page.getByRole('heading', { name: 'ToolBox' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bufuverter' })).toBeVisible();
 
   // 3. Sandboxed playground.html postMessage check while offline
   await page.evaluate(() => {
@@ -49,11 +49,11 @@ test('M1.1 boots ToolBox offline with zero external requests and sandboxed playg
       iframe.style.height = '160px';
 
       const onMsg = (ev: MessageEvent) => {
-        if (ev.data?.type === 'jellykit-playground-ready') {
+        if (ev.data?.type === 'bufuverter-playground-ready') {
           window.removeEventListener('message', onMsg);
           iframe.contentWindow?.postMessage(
             {
-              type: 'jellykit-preview',
+              type: 'bufuverter-preview',
               html: '<div id="out"></div><script>document.getElementById("out").textContent = typeof chrome === "undefined" ? "sandbox-ok" : "leak";</script>'
             },
             '*'

@@ -120,7 +120,6 @@ const M31_TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'bold-text-generator',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.1',
     accepts: TEXT_FILE_ACCEPTS,
     keywords: ['bold', 'unicode', 'serif', 'sans', 'social', 'bio'],
@@ -130,7 +129,6 @@ const M31_TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'bubble-text',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.1',
     accepts: TEXT_FILE_ACCEPTS,
     keywords: ['bubble', 'circled', 'enclosed', 'unicode', 'rounded'],
@@ -139,7 +137,6 @@ const M31_TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'cursive-text-generator',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.1',
     accepts: TEXT_FILE_ACCEPTS,
     keywords: ['cursive', 'script', 'calligraphy', 'handwriting', 'unicode'],
@@ -148,7 +145,6 @@ const M31_TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'fancy-text-generator',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.1',
     accepts: TEXT_FILE_ACCEPTS,
     keywords: ['fancy', 'unicode', 'font', 'styles', 'bio', 'fraktur', 'monospace'],
@@ -166,7 +162,6 @@ const M31_TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'italic-text-generator',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.1',
     accepts: TEXT_FILE_ACCEPTS,
     keywords: ['italic', 'slant', 'unicode', 'emphasis', 'serif', 'sans'],
@@ -175,7 +170,6 @@ const M31_TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'small-caps-text',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.1',
     accepts: TEXT_FILE_ACCEPTS,
     keywords: ['small caps', 'smallcaps', 'typography', 'unicode', 'capitals'],
@@ -184,7 +178,6 @@ const M31_TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'strikethrough-text',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.1',
     accepts: TEXT_FILE_ACCEPTS,
     keywords: ['strikethrough', 'strike', 'cross out', 'combining', 'unicode'],
@@ -193,7 +186,6 @@ const M31_TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'upside-down-text',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.1',
     accepts: TEXT_FILE_ACCEPTS,
     keywords: ['upside down', 'flip', 'inverted', 'mirror', 'unicode'],

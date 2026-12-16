@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ArrowRight, Search, Star } from 'lucide-react';
 import type { CategoryId } from '../../types/tool';
-import { useT } from '../../i18n';
+import { foldForSearch, useT } from '../../i18n';
 import { toggleFavorite, useFavorites } from '../../state/favorites-recents';
 import { getCategoryMeta, getToolsByCategory } from '../../tools/registry';
 import { CategoryIcon } from '../layout/Icons';
@@ -20,12 +20,12 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
   const allInCategory = getToolsByCategory(category);
 
   const filtered = useMemo(() => {
-    const q = filter.trim().toLowerCase();
+    const q = foldForSearch(filter.trim());
     if (!q) return allInCategory;
     return allInCategory.filter((tool) => {
       const meta = toolMeta(tool.slug);
       return (
-        meta.name.toLowerCase().includes(q) ||
+        foldForSearch(meta.name).includes(q) ||
         tool.slug.toLowerCase().includes(q) ||
         tool.keywords.some((k) => k.toLowerCase().includes(q))
       );

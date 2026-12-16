@@ -104,7 +104,6 @@ const BATCH_M3_2: readonly ToolDefinition[] = [
   {
     slug: 'extract-hashtags',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.2',
     accepts: TEXT_ACCEPT,
     keywords: ['extract', 'hashtag', 'social', 'tags', 'finder'],
@@ -113,7 +112,6 @@ const BATCH_M3_2: readonly ToolDefinition[] = [
   {
     slug: 'extract-mentions',
     category: 'text',
-    secondaryCategories: ['social'],
     milestone: 'M3.2',
     accepts: TEXT_ACCEPT,
     keywords: ['extract', 'mention', 'handle', 'username', 'social'],

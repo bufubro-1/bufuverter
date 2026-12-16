@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { zlibSync } from 'fflate';
-import batchM71 from '../../src/tools/design/batch-m7-1';
-import m71Locale from '../../src/i18n/tools/m7_1.json';
 import {
   LOCAL_FONT_PAIRINGS,
   PHI,
@@ -59,57 +57,6 @@ import {
   svgToDataUri,
   svgToReactJsx
 } from '../../src/engines/color-css-svg';
-
-const EXPECTED_SLUGS = [
-  'background-generator',
-  'border-radius',
-  'clamp-generator',
-  'color-blindness-simulator',
-  'color-tools',
-  'contrast-checker',
-  'css-blob-generator',
-  'css-button-generator',
-  'css-noise-generator',
-  'css-pattern-generator',
-  'css-shadow',
-  'font-inspector',
-  'font-pairing',
-  'glassmorphism-generator',
-  'golden-ratio',
-  'gradient-generator',
-  'grid-calculator',
-  'mesh-gradient-generator',
-  'neo-brutalism-generator',
-  'neumorphism-generator',
-  'noise-texture-generator',
-  'palette-generator',
-  'pattern-generator',
-  'px-to-rem',
-  'responsive-font-calculator',
-  'spacing-calculator',
-  'svg-inspector',
-  'svg-optimizer',
-  'svg-to-png',
-  'svg-tools',
-  'text-shadow-generator',
-  'type-scale',
-  'viewport-calculator'
-] as const;
-
-describe('M7.1 Design Batch Registration & Locale Metadata', () => {
-  it('registers all 33 design tools under M7.1 with i18n entries', () => {
-    const slugs = batchM71.map((t) => t.slug).sort();
-    expect(slugs).toEqual([...EXPECTED_SLUGS].sort());
-    for (const t of batchM71) {
-      expect(t.category).toBe('design');
-      expect(t.milestone).toBe('M7.1');
-      const entry = (m71Locale as Record<string, { name: string; shortDesc: string }>)[t.slug];
-      expect(entry).toBeDefined();
-      expect(entry.name.trim().length).toBeGreaterThan(2);
-      expect(entry.shortDesc.trim().length).toBeGreaterThan(10);
-    }
-  });
-});
 
 describe('M7.1 Color Science', () => {
   it('parses and converts between Hex, RGB, HSL, HSV, OKLCH, and CMYK', () => {
@@ -324,7 +271,7 @@ describe('M7.1 Typography, Layout & Local Font Parsing', () => {
     expect(report.unitsPerEm).toBe(1000);
     expect(report.numGlyphs).toBe(256);
     expect(report.weightClass).toBe(700);
-    expect(report.names.fontFamily).toBe('Jellykit Sans Specimen');
+    expect(report.names.fontFamily).toBe('Bufuverter Sans Specimen');
 
     // Construct a minimal WOFF1 wrapper with zlib-compressed `head` table
     const headRaw = new Uint8Array(54);

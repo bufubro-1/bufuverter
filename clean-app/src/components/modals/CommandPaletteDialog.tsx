@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, Search, X } from 'lucide-react';
-import { useT } from '../../i18n';
+import { foldForSearch, useT } from '../../i18n';
 import { CATEGORY_METAS, getCategoryMeta, searchTools } from '../../tools/registry';
 import { CategoryIcon } from '../layout/Icons';
 
@@ -48,7 +48,7 @@ export function CommandPaletteDialog({
   }, [open]);
 
   const items = useMemo<PaletteItem[]>(() => {
-    const q = query.trim().toLowerCase();
+    const q = foldForSearch(query.trim());
     const matchedTools = searchTools(query, 18).map((tool) => {
       const catMeta = getCategoryMeta(tool.category);
       const meta = toolMeta(tool.slug);
@@ -66,8 +66,7 @@ export function CommandPaletteDialog({
       { id: 'page:home', kind: 'page', title: t('nav.home'), subtitle: '/', path: '/', accent: 'var(--accent-yellow)' },
       { id: 'page:recent', kind: 'page', title: t('nav.recent'), subtitle: '/recent/', path: '/recent/', accent: 'var(--accent-mint)' },
       { id: 'page:favorites', kind: 'page', title: t('nav.favorites'), subtitle: '/favorites/', path: '/favorites/', accent: 'var(--accent-yellow)' },
-      { id: 'page:career', kind: 'page', title: t('nav.career'), subtitle: '/career/', path: '/career/', accent: 'var(--accent-sky)' },
-      { id: 'page:contact', kind: 'page', title: t('nav.contact'), subtitle: '/contact/', path: '/contact/', accent: 'var(--accent-lavender)' },
+      { id: 'page:about', kind: 'page', title: t('nav.about'), subtitle: '/about/', path: '/about/', accent: 'var(--accent-lavender)' },
       { id: 'page:privacy', kind: 'page', title: t('nav.privacy'), subtitle: '/privacy/', path: '/privacy/', accent: 'var(--accent-mint)' },
       { id: 'page:settings', kind: 'page', title: t('nav.settings'), subtitle: '/settings/', path: '/settings/', accent: 'var(--accent-orange)' },
       ...CATEGORY_METAS.map((cat) => ({
@@ -83,7 +82,7 @@ export function CommandPaletteDialog({
     const filteredPages = q
       ? staticPages.filter(
           (p) =>
-            p.title.toLowerCase().includes(q) ||
+            foldForSearch(p.title).includes(q) ||
             p.path.toLowerCase().includes(q)
         )
       : staticPages.slice(0, 8);

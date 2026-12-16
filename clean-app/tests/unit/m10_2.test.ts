@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { unzipSync } from 'fflate';
-import TOOLS from '../../src/tools/media/batch-m10-2';
-import m102Locale from '../../src/i18n/tools/m10_2.json';
 import {
   checkCaptureCapabilities,
   computeAspectRatioLabel,
@@ -26,26 +24,6 @@ import {
   selectSupportedRecorderMime
 } from '../../src/engines/video-gif';
 
-const EXPECTED_SLUGS = [
-  'gif-frames',
-  'gif-maker-media',
-  'mute-video',
-  'screen-recorder',
-  'video-compress',
-  'video-converter',
-  'video-crop',
-  'video-frames',
-  'video-inspector',
-  'video-resize',
-  'video-rotate',
-  'video-speed',
-  'video-thumbnails',
-  'video-to-gif',
-  'video-trim',
-  'webcam-photo',
-  'webcam-recorder'
-] as const;
-
 function makeSolidFrame(
   width: number,
   height: number,
@@ -63,24 +41,6 @@ function makeSolidFrame(
   }
   return { rgba, width, height, delayMs };
 }
-
-describe('M10.2 catalog and i18n registration', () => {
-  it('registers all 17 exact M10.2 media slugs with locale metadata', () => {
-    expect(TOOLS).toHaveLength(17);
-    const slugs = TOOLS.map((t) => t.slug).sort();
-    expect(slugs).toEqual([...EXPECTED_SLUGS].sort());
-
-    for (const tool of TOOLS) {
-      expect(tool.category).toBe('media');
-      expect(tool.milestone).toBe('M10.2');
-      expect(typeof tool.load).toBe('function');
-      const entry = (m102Locale as Record<string, { name: string; shortDesc: string }>)[tool.slug];
-      expect(entry).toBeDefined();
-      expect(entry.name.trim().length).toBeGreaterThan(2);
-      expect(entry.shortDesc.trim().length).toBeGreaterThan(10);
-    }
-  });
-});
 
 describe('video-gif engine', () => {
   it('formats sizes, timecodes, aspect ratios, bitrates, PNGs, and ZIP archives', () => {

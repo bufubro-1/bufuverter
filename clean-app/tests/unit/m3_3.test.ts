@@ -8,15 +8,11 @@ import {
   computeTextDiff,
   convertHtmlToMarkdown,
   convertSmartQuotes,
-  exportLatexProjectZip,
-  extractLatexOutline,
   extractMarkdownLinks,
   findAndReplace,
   formatMarkdown,
   generateLoremIpsum,
   generateMarkdownToc,
-  getBusyTexConfig,
-  parseTexDiagnostics,
   removeDuplicateLines,
   removeEmptyLines,
   removeExtraSpaces,
@@ -29,7 +25,7 @@ import {
   stripHtmlTags,
   trimWhitespace,
   validateSafeRegex
-} from '../../src/engines/markdown-latex';
+} from '../../src/engines/markdown-text';
 
 const EXPECTED_SLUGS = [
   'find-replace',
@@ -47,7 +43,6 @@ const EXPECTED_SLUGS = [
   'text-diff',
   'trim-whitespace',
   'html-to-markdown',
-  'latex-editor',
   'markdown-diff',
   'markdown-editor',
   'markdown-formatter',
@@ -58,8 +53,8 @@ const EXPECTED_SLUGS = [
 ];
 
 describe('M3.3 Tool Manifest & Locale Metadata', () => {
-  it('registers all 23 M3.3 tools in text category with i18n entries', () => {
-    expect(m33Tools).toHaveLength(23);
+  it('registers all 22 M3.3 tools in text category with i18n entries', () => {
+    expect(m33Tools).toHaveLength(22);
     expect(m33Tools.map((t) => t.slug)).toEqual(EXPECTED_SLUGS);
     for (const tool of m33Tools) {
       expect(tool.category).toBe('text');
@@ -184,38 +179,9 @@ describe('M3.3 Diff & Markdown Suite (with DOMPurify XSS protection)', () => {
   });
 });
 
-describe('M3.3 KaTeX & MV3-Safe BusyTeX Configuration', () => {
-  it('renders KaTeX math expressions and extracts LaTeX outline & diagnostics', () => {
+describe('M3.3 KaTeX', () => {
+  it('renders KaTeX math expressions', () => {
     const katexHtml = renderKatexMath('E = mc^2', false);
     expect(katexHtml).toContain('class="katex"');
-
-    const outline = extractLatexOutline('\\section{Intro}\n% \\section{Commented}\n\\subsection*{Methods}');
-    expect(outline).toEqual([
-      { level: 2, command: 'section', title: 'Intro', line: 1 },
-      { level: 3, command: 'subsection', title: 'Methods', line: 3 }
-    ]);
-
-    const diags = parseTexDiagnostics('! Undefined control sequence.\nl.14 \\foo\nLaTeX Warning: Reference `x\' on page 1 undefined.');
-    expect(diags.filter((d) => d.severity === 'error')).toHaveLength(1);
-    expect(diags.filter((d) => d.severity === 'warning')).toHaveLength(1);
-
-    const zipBytes = exportLatexProjectZip({ 'main.tex': '\\documentclass{article}' });
-    expect(zipBytes[0]).toBe(0x50); // 'P'
-    expect(zipBytes[1]).toBe(0x4b); // 'K'
-  });
-
-  it('enforces local MV3 CSP-safe BusyTeX paths with zero CDN or blob URLs', () => {
-    const cfg = getBusyTexConfig();
-    expect(cfg.workerUrl).toMatch(/\/tex\/tex-worker\.js$/);
-    expect(cfg.wasmUrl).toMatch(/\/tex\/wasm\/busytex\.wasm$/);
-    expect(cfg.jsUrl).toMatch(/\/tex\/wasm\/busytex\.js$/);
-    expect(cfg.bundlesUrl).toMatch(/\/tex\/bundles$/);
-    expect(cfg.enableCtan).toBe(false);
-    expect(cfg.enableLazyFS).toBe(false);
-    expect(cfg.ctanProxyUrl).toBeNull();
-
-    const serialized = JSON.stringify(cfg);
-    expect(serialized).not.toContain('blob:');
-    expect(serialized).not.toContain('packages.siglum.org');
   });
 });

@@ -2,19 +2,17 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import localesList from '../../specs/locales.json';
 import {
   SUPPORTED_LOCALES,
   getToolMeta,
-  loadLocaleBundle,
   translate
 } from '../../src/i18n';
 import {
   buildRoutePath,
-  isRtlLocaleCode,
   parseRoutePath
 } from '../../src/utils/router';
-import type { LocaleCode } from '../../src/types/tool';
+import { getSavedLocale, setSavedLocale } from '../../src/state/preferences';
+import { searchTools } from '../../src/tools/registry';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '../..');
@@ -67,73 +65,41 @@ function extractPlaceholders(str: string): string[] {
   return [...str.matchAll(/\{([a-zA-Z0-9_]+)\}/g)].map((m) => m[1]).sort();
 }
 
-describe('M11.1 i18n runtime, RTL support, and locale completeness', () => {
-  it('registers all 22 SUPPORTED_LOCALES with accurate RTL flags', () => {
-    expect(SUPPORTED_LOCALES).toHaveLength(22);
-    const codes = SUPPORTED_LOCALES.map((l) => l.code);
-    expect(codes).toEqual(['en', ...localesList]);
-
-    for (const loc of SUPPORTED_LOCALES) {
-      expect(loc.nativeName.trim().length).toBeGreaterThan(0);
-      expect(loc.englishName.trim().length).toBeGreaterThan(0);
-      if (loc.code === 'ar' || loc.code === 'ur') {
-        expect(loc.dir).toBe('rtl');
-        expect(isRtlLocaleCode(loc.code)).toBe(true);
-      } else {
-        expect(loc.dir).toBe('ltr');
-        expect(isRtlLocaleCode(loc.code)).toBe(false);
-      }
-    }
+describe('i18n runtime and locale completeness', () => {
+  it('offers Turkish (default) and English', () => {
+    expect(SUPPORTED_LOCALES.map((l) => l.code)).toEqual(['tr', 'en']);
+    localStorage.clear();
+    document.documentElement.lang = '';
+    expect(getSavedLocale()).toBe('tr');
   });
 
-  it('parses and builds localized routes cleanly for LTR and RTL locales', () => {
-    expect(parseRoutePath('/es/tools/json-formatter/')).toEqual({
-      kind: 'tool',
-      slug: 'json-formatter',
-      locale: 'es'
-    });
-    expect(parseRoutePath('/ja/')).toEqual({ kind: 'home', locale: 'ja' });
-    expect(parseRoutePath('/hi/pdf/')).toEqual({
-      kind: 'category',
-      category: 'pdf',
-      locale: 'hi'
-    });
-    expect(parseRoutePath('/ar/')).toEqual({ kind: 'home', locale: 'ar' });
-    expect(parseRoutePath('/ur/')).toEqual({ kind: 'home', locale: 'ur' });
-    expect(parseRoutePath('/ar/tools/word-counter/')).toEqual({
+  it('serves Turkish at the root and English under /en/', () => {
+    expect(parseRoutePath('/')).toEqual({ kind: 'home', locale: 'tr' });
+    expect(parseRoutePath('/pdf/')).toEqual({ kind: 'category', category: 'pdf', locale: 'tr' });
+    expect(parseRoutePath('/en/tools/word-counter/')).toEqual({
       kind: 'tool',
       slug: 'word-counter',
-      locale: 'ar'
+      locale: 'en'
     });
-
-    expect(buildRoutePath('/es/tools/json-formatter/', 'ar')).toBe('/ar/tools/json-formatter/');
-    expect(buildRoutePath('/ar/tools/word-counter/', 'en')).toBe('/tools/word-counter/');
+    expect(buildRoutePath('/en/tools/word-counter/', 'tr')).toBe('/tools/word-counter/');
+    expect(buildRoutePath('/tools/word-counter/', 'en')).toBe('/en/tools/word-counter/');
   });
 
-  it('loads locale bundles and resolves translate() and getToolMeta() across es, ja, hi, ar, ur', async () => {
-    const targetLocales: readonly LocaleCode[] = ['es', 'ja', 'hi', 'ar', 'ur'];
-    const enHome = translate('en', 'nav.home');
-    const enJsonTool = getToolMeta('json-formatter', 'en');
+  it('translates UI strings and tool names', () => {
+    expect(translate('tr', 'nav.home')).toBe('Ana sayfa');
+    expect(translate('en', 'nav.home')).toBe('Home');
+    expect(translate('tr', 'pages.category.toolsCount', { count: 42 })).toBe('42 araç');
+    expect(getToolMeta('pdf-merge', 'tr').name).toBe('PDF Birleştirme');
+    expect(getToolMeta('pdf-merge', 'en').name).toBe('Merge PDF Files');
+    expect(getToolMeta('xlsx-to-pdf', 'tr').name).toBe("Excel'den PDF'e");
+  });
 
-    for (const loc of targetLocales) {
-      await loadLocaleBundle(loc);
-      const translatedHome = translate(loc, 'nav.home');
-      const countText = translate(loc, 'pages.category.toolsCount', { count: 42 });
-      const jsonMeta = getToolMeta('json-formatter', loc);
-      const wordMeta = getToolMeta('word-counter', loc);
-
-      expect(translatedHome.trim().length).toBeGreaterThan(0);
-      expect(countText).toContain('42');
-      expect(jsonMeta.name.trim().length).toBeGreaterThan(0);
-      expect(jsonMeta.shortDesc.trim().length).toBeGreaterThan(10);
-      expect(wordMeta.name.trim().length).toBeGreaterThan(0);
-
-      // When the locale bundle file exists on disk, verify actual localized output differs from English
-      if (fs.existsSync(path.join(localesDir, `${loc}.json`))) {
-        expect(translatedHome).not.toBe(enHome);
-        expect(jsonMeta.name).not.toBe(enJsonTool.name);
-      }
+  it('finds tools by Turkish name regardless of case and diacritics', () => {
+    setSavedLocale('tr');
+    for (const q of ['birleştirme', 'BİRLEŞTİRME', 'birlestirme', 'BIRLESTIRME']) {
+      expect(searchTools(q).map((t) => t.slug), q).toContain('pdf-merge');
     }
+    expect(searchTools('merge').map((t) => t.slug)).toContain('pdf-merge');
   });
 
   it('ensures all existing locale JSONs in src/i18n/locales/*.json match en.json + src/i18n/tools/*.json keys', () => {

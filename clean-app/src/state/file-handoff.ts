@@ -300,7 +300,7 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
     { slug: 'exif-remover', category: 'security', reason: 'Strip EXIF metadata' }
   ],
   gif: [
-    { slug: 'gif-frames', category: 'media', reason: 'Extract GIF frames' },
+    { slug: 'gif-frames', category: 'images', reason: 'Extract GIF frames' },
     { slug: 'gif-to-png', category: 'images', reason: 'Convert GIF to PNG' },
     { slug: 'image-resize', category: 'images', reason: 'Resize GIF' }
   ],
@@ -310,9 +310,7 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
     { slug: 'image-compress', category: 'images', reason: 'Compress WebP' }
   ],
   svg: [
-    { slug: 'svg-optimizer', category: 'design', reason: 'Optimize SVG' },
-    { slug: 'svg-to-png', category: 'design', reason: 'Render SVG to PNG' },
-    { slug: 'svg-inspector', category: 'design', reason: 'Inspect SVG markup' }
+    { slug: 'svg-to-png', category: 'images', reason: 'Render SVG to PNG' }
   ],
   avif: [
     { slug: 'avif-to-png', category: 'images', reason: 'Convert AVIF to PNG' },
@@ -327,31 +325,16 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
     { slug: 'image-to-ico', category: 'images', reason: 'Create ICO icons' }
   ],
   wav: [
-    { slug: 'audio-inspector', category: 'media', reason: 'Inspect audio metadata' },
-    { slug: 'audio-trimmer', category: 'media', reason: 'Trim audio' },
-    { slug: 'audio-waveform', category: 'media', reason: 'Render waveform' }
   ],
   mp3: [
-    { slug: 'audio-inspector', category: 'media', reason: 'Inspect MP3 audio' },
-    { slug: 'audio-trimmer', category: 'media', reason: 'Trim audio' },
-    { slug: 'audio-converter', category: 'media', reason: 'Convert audio' }
   ],
   ogg: [
-    { slug: 'audio-inspector', category: 'media', reason: 'Inspect OGG audio' },
-    { slug: 'audio-converter', category: 'media', reason: 'Convert audio' }
   ],
   flac: [
-    { slug: 'audio-inspector', category: 'media', reason: 'Inspect FLAC audio' },
-    { slug: 'audio-converter', category: 'media', reason: 'Convert audio' }
   ],
   mp4: [
-    { slug: 'video-inspector', category: 'media', reason: 'Inspect MP4 video' },
-    { slug: 'video-to-gif', category: 'media', reason: 'Convert video to GIF' },
-    { slug: 'extract-audio', category: 'media', reason: 'Extract audio track' }
   ],
   webm: [
-    { slug: 'video-inspector', category: 'media', reason: 'Inspect WebM video' },
-    { slug: 'video-trim', category: 'media', reason: 'Trim video' }
   ],
   zip: [
     { slug: 'zip-browser', category: 'files', reason: 'Browse ZIP contents' },
@@ -382,7 +365,6 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
     { slug: 'yaml-json', category: 'developer', reason: 'Convert YAML / JSON' }
   ],
   latex: [
-    { slug: 'latex-editor', category: 'text', reason: 'Compile in LaTeX Editor' },
     { slug: 'word-counter', category: 'text', reason: 'Count words' }
   ],
   markdown: [

@@ -59,10 +59,6 @@
     "name": "HTML to Markdown",
     "shortDesc": "Convert sanitized HTML markup into clean ATX or Setext Markdown."
   },
-  "latex-editor": {
-    "name": "LaTeX Editor",
-    "shortDesc": "Write and compile LaTeX projects to PDF 100% locally with BusyTeX WebAssembly."
-  },
   "markdown-diff": {
     "name": "Markdown Diff",
     "shortDesc": "Compare two Markdown documents with source diffs and sanitized HTML previews."

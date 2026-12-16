@@ -43,8 +43,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'exif-remover',
     category: 'security',
-    milestone: 'M6.2',
     secondaryCategories: ['images'],
+    milestone: 'M6.2',
     accepts: {
       mimes: ['image/jpeg', 'image/png'],
       extensions: ['.jpg', '.jpeg', '.png'],
@@ -57,8 +57,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'exif-viewer',
     category: 'security',
-    milestone: 'M6.2',
     secondaryCategories: ['images'],
+    milestone: 'M6.2',
     accepts: {
       mimes: ['image/jpeg', 'image/png', 'image/webp', 'image/tiff'],
       extensions: ['.jpg', '.jpeg', '.png', '.webp', '.tif', '.tiff'],
@@ -71,8 +71,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'file-hash',
     category: 'security',
-    milestone: 'M6.2',
     secondaryCategories: ['files'],
+    milestone: 'M6.2',
     accepts: { extensions: ['.bin', '.zip', '.pdf', '.png', '.txt'], kinds: ['binary', 'zip', 'pdf', 'png', 'text'] },
     keywords: ['file', 'hash', 'checksum', 'md5', 'sha1', 'sha256', 'sha384', 'sha512', 'verify'],
     featured: true,
@@ -81,8 +81,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'jwt-inspect',
     category: 'security',
-    milestone: 'M6.2',
     secondaryCategories: ['developer'],
+    milestone: 'M6.2',
     keywords: ['jwt', 'inspect', 'token', 'claims', 'rs256', 'es256', 'hs256', 'signature', 'audit'],
     featured: true,
     load: loadUi
@@ -155,8 +155,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'ssh-key-generator',
     category: 'security',
-    milestone: 'M6.2',
     secondaryCategories: ['developer'],
+    milestone: 'M6.2',
     keywords: ['ssh', 'ssh-ed25519', 'ssh-rsa', 'fingerprint', 'openssh', 'authorized_keys'],
     featured: true,
     load: loadUi
@@ -164,8 +164,8 @@ const TOOLS: readonly ToolDefinition[] = [
   {
     slug: 'text-redactor',
     category: 'security',
-    milestone: 'M6.2',
     secondaryCategories: ['text'],
+    milestone: 'M6.2',
     accepts: { extensions: ['.txt', '.log', '.csv', '.json'], kinds: ['text', 'csv', 'json'] },
     keywords: ['redact', 'pii', 'sanitize', 'email', 'ssn', 'credit card', 'api key', 'privacy'],
     featured: true,

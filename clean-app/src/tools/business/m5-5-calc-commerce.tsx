@@ -7,7 +7,7 @@ import {
   calculateRevenue,
   calculateRoi,
   formatMoney
-} from '../../engines/document-pdf-gen';
+} from '../../engines/business-calculators';
 import { fmtNum, MetricCard, NumField, ScenarioTable, type M55ResultMeta } from './m5-5-shared';
 
 export type CommerceCalcMode =

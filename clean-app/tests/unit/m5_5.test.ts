@@ -1,7 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { PDFDocument } from 'pdf-lib';
-import TOOLS from '../../src/tools/business/batch-m5-5';
-import m55Meta from '../../src/i18n/tools/m5_5.json';
 import {
   buildCsvString,
   calculateBreakEven,
@@ -16,67 +13,8 @@ import {
   calculateRevenue,
   calculateRoas,
   calculateRoi,
-  calculateSalary,
-  computeDocumentTotals,
-  createDefaultDocument,
-  generateBusinessDocumentPdf,
-  type DocSlug
-} from '../../src/engines/document-pdf-gen';
-
-const EXPECTED_SLUGS = [
-  'bill-generator',
-  'break-even-calculator',
-  'commission-calculator',
-  'conversion-rate',
-  'cpc-calculator',
-  'cpm-calculator',
-  'credit-note',
-  'ctr-calculator',
-  'expense-report',
-  'freelance-rate-calculator',
-  'invoice-generator',
-  'invoice-hours',
-  'markup-calculator',
-  'packing-slip',
-  'profit-margin',
-  'proforma-invoice',
-  'purchase-order',
-  'quote-generator',
-  'receipt-generator',
-  'revenue-calculator',
-  'roas-calculator',
-  'roi-calculator',
-  'salary-calculator'
-];
-
-const DOC_SLUGS: DocSlug[] = [
-  'bill-generator',
-  'credit-note',
-  'expense-report',
-  'invoice-generator',
-  'invoice-hours',
-  'packing-slip',
-  'proforma-invoice',
-  'purchase-order',
-  'quote-generator',
-  'receipt-generator'
-];
-
-describe('M5.5 catalog & i18n registration', () => {
-  it('registers all 23 business tools with M5.5 metadata', () => {
-    expect(TOOLS).toHaveLength(23);
-    const slugs = TOOLS.map((t) => t.slug).sort();
-    expect(slugs).toEqual([...EXPECTED_SLUGS].sort());
-    for (const tool of TOOLS) {
-      expect(tool.category).toBe('business');
-      expect(tool.milestone).toBe('M5.5');
-      const meta = (m55Meta as Record<string, { name: string; shortDesc: string }>)[tool.slug];
-      expect(meta).toBeDefined();
-      expect(meta.name.length).toBeGreaterThan(3);
-      expect(meta.shortDesc.length).toBeGreaterThan(15);
-    }
-  });
-});
+  calculateSalary
+} from '../../src/engines/business-calculators';
 
 describe('M5.5 business calculators', () => {
   it('computes break-even units, revenue, target profit, and non-viable cases', () => {
@@ -177,55 +115,5 @@ describe('M5.5 business calculators', () => {
   it('escapes CSV values cleanly', () => {
     const csv = buildCsvString(['Item', 'Amount'], [['Design, "Pro"', '$1,200.00']]);
     expect(csv).toBe('Item,Amount\n"Design, ""Pro""","$1,200.00"');
-  });
-});
-
-describe('M5.5 PDF document generator (pdf-lib)', () => {
-  it('computes document totals with percent and flat discounts', () => {
-    const doc = createDefaultDocument('invoice-generator');
-    doc.items = [
-      { id: '1', description: 'Service A', detail: '', qty: 2, unitPrice: 500 },
-      { id: '2', description: 'Service B', detail: '', qty: 1, unitPrice: 200 }
-    ];
-    doc.discountType = 'percent';
-    doc.discountValue = 10;
-    doc.taxRatePct = 10;
-    doc.shippingAmount = 20;
-    const totals = computeDocumentTotals(doc);
-    // subtotal=1200, disc=120, taxable=1080, tax=108, shipping=20 -> 1208
-    expect(totals.subtotal).toBe(1200);
-    expect(totals.discountAmount).toBe(120);
-    expect(totals.taxAmount).toBeCloseTo(108, 2);
-    expect(totals.grandTotal).toBeCloseTo(1208, 2);
-  });
-
-  it('generates valid %PDF- bytes for all 10 document templates', async () => {
-    for (const slug of DOC_SLUGS) {
-      const doc = createDefaultDocument(slug);
-      const bytes = await generateBusinessDocumentPdf(doc);
-      expect(bytes[0]).toBe(0x25); // %
-      expect(bytes[1]).toBe(0x50); // P
-      expect(bytes[2]).toBe(0x44); // D
-      expect(bytes[3]).toBe(0x46); // F
-      expect(bytes[4]).toBe(0x2d); // -
-      const loaded = await PDFDocument.load(bytes);
-      expect(loaded.getPageCount()).toBeGreaterThanOrEqual(1);
-    }
-  });
-
-  it('wraps long line-item lists across multiple A4 pages and sanitizes non-WinAnsi symbols', async () => {
-    const doc = createDefaultDocument('invoice-generator');
-    doc.currency = '₹';
-    doc.notes = 'Paid via wire — thank you “client”!';
-    doc.items = Array.from({ length: 42 }, (_, idx) => ({
-      id: `item-${idx}`,
-      description: `Deliverable Line Item #${idx + 1} — Extended Milestone Scope`,
-      detail: 'Includes full QA sign-off and technical documentation bundle',
-      qty: 2,
-      unitPrice: 125
-    }));
-    const bytes = await generateBusinessDocumentPdf(doc);
-    const loaded = await PDFDocument.load(bytes);
-    expect(loaded.getPageCount()).toBeGreaterThanOrEqual(2);
   });
 });

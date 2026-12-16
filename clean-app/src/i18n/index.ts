@@ -1,47 +1,25 @@
 import { useCallback } from 'react';
 import enDict from './locales/en.json';
-import spreadsheetPdf from './spreadsheet-pdf.json';
+import trDict from './locales/tr.json';
 import type { LocaleCode } from '../types/tool';
-import { setSavedLocale, usePreferences } from '../state/preferences';
-import { isRtlLocaleCode, isValidLocale } from '../utils/router';
+import { usePreferences } from '../state/preferences';
+import { DEFAULT_LOCALE, isValidLocale } from '../utils/router';
 
 export interface LocaleInfo {
   code: LocaleCode;
   nativeName: string;
-  englishName: string;
-  dir: 'ltr' | 'rtl';
 }
 
 export const SUPPORTED_LOCALES: readonly LocaleInfo[] = [
-  { code: 'en', nativeName: 'English', englishName: 'English', dir: 'ltr' },
-  { code: 'zh', nativeName: '中文', englishName: 'Chinese', dir: 'ltr' },
-  { code: 'ja', nativeName: '日本語', englishName: 'Japanese', dir: 'ltr' },
-  { code: 'es', nativeName: 'Español', englishName: 'Spanish', dir: 'ltr' },
-  { code: 'fr', nativeName: 'Français', englishName: 'French', dir: 'ltr' },
-  { code: 'de', nativeName: 'Deutsch', englishName: 'German', dir: 'ltr' },
-  { code: 'hi', nativeName: 'हिन्दी', englishName: 'Hindi', dir: 'ltr' },
-  { code: 'pt', nativeName: 'Português', englishName: 'Portuguese', dir: 'ltr' },
-  { code: 'ru', nativeName: 'Русский', englishName: 'Russian', dir: 'ltr' },
-  { code: 'te', nativeName: 'తెలుగు', englishName: 'Telugu', dir: 'ltr' },
-  { code: 'ta', nativeName: 'தமிழ்', englishName: 'Tamil', dir: 'ltr' },
-  { code: 'pl', nativeName: 'Polski', englishName: 'Polish', dir: 'ltr' },
-  { code: 'nl', nativeName: 'Nederlands', englishName: 'Dutch', dir: 'ltr' },
-  { code: 'kn', nativeName: 'ಕನ್ನಡ', englishName: 'Kannada', dir: 'ltr' },
-  { code: 'vi', nativeName: 'Tiếng Việt', englishName: 'Vietnamese', dir: 'ltr' },
-  { code: 'id', nativeName: 'Bahasa Indonesia', englishName: 'Indonesian', dir: 'ltr' },
-  { code: 'ur', nativeName: 'اردو', englishName: 'Urdu', dir: 'rtl' },
-  { code: 'bho', nativeName: 'भोजपुरी', englishName: 'Bhojpuri', dir: 'ltr' },
-  { code: 'mai', nativeName: 'मैथिली', englishName: 'Maithili', dir: 'ltr' },
-  { code: 'ko', nativeName: '한국어', englishName: 'Korean', dir: 'ltr' },
-  { code: 'bn', nativeName: 'বাংলা', englishName: 'Bengali', dir: 'ltr' },
-  { code: 'ar', nativeName: 'العربية', englishName: 'Arabic', dir: 'rtl' }
-] as const;
+  { code: 'tr', nativeName: 'Türkçe' },
+  { code: 'en', nativeName: 'English' }
+];
 
 export type LocaleDict = typeof enDict & {
   tools: Record<string, { name: string; shortDesc?: string }>;
 };
 
-const loadedLocales = new Map<LocaleCode, Partial<LocaleDict>>([['en', enDict as LocaleDict]]);
+const DICTS: Record<LocaleCode, LocaleDict> = { tr: trDict, en: enDict };
 
 // Auto-discover per-batch English tool metadata (./tools/*.json) without edit conflicts
 const discoveredToolLocaleModules = import.meta.glob<{
@@ -58,40 +36,11 @@ for (const mod of Object.values(discoveredToolLocaleModules)) {
   }
 }
 
-// Optional dynamic loader hook for M11.1 locale JSON files without breaking when absent
-const localeImporters = import.meta.glob('./locales/*.json', { eager: false }) as Record<
-  string,
-  () => Promise<{ default: Partial<LocaleDict> }>
->;
-
-export async function loadLocaleBundle(locale: LocaleCode): Promise<void> {
-  if (loadedLocales.has(locale)) return;
-  const importer = localeImporters[`./locales/${locale}.json`];
-  if (!importer) return;
-  try {
-    const mod = await importer();
-    if (mod?.default) {
-      loadedLocales.set(locale, mod.default);
-    }
-  } catch {
-    // Fallback gracefully to English
-  }
-}
-
 export function getLocale(): LocaleCode {
   if (typeof document !== 'undefined' && isValidLocale(document.documentElement.lang)) {
     return document.documentElement.lang;
   }
-  return 'en';
-}
-
-export async function setLocale(locale: LocaleCode): Promise<void> {
-  await loadLocaleBundle(locale);
-  setSavedLocale(locale);
-}
-
-export function isRtlLocale(locale?: LocaleCode): boolean {
-  return isRtlLocaleCode(locale ?? getLocale());
+  return DEFAULT_LOCALE;
 }
 
 export function titleCaseSlug(slug: string): string {
@@ -123,9 +72,7 @@ export function translate(
   key: string,
   vars?: Record<string, string | number>
 ): string {
-  const activeDict = loadedLocales.get(locale);
-  const raw =
-    getNested(activeDict, key) ?? getNested(enDict, key) ?? key;
+  const raw = getNested(DICTS[locale], key) ?? getNested(enDict, key) ?? key;
 
   if (typeof raw !== 'string') return key;
   if (!vars) return raw;
@@ -139,9 +86,7 @@ export function getToolMeta(
   slug: string,
   locale: LocaleCode = getLocale()
 ): { name: string; shortDesc: string } {
-  if (slug === 'xlsx-to-pdf') return spreadsheetPdf[locale] ?? spreadsheetPdf.en;
-  const activeDict = loadedLocales.get(locale) as LocaleDict | undefined;
-  const localizedEntry = locale === 'en' ? undefined : activeDict?.tools?.[slug];
+  const localizedEntry = DICTS[locale].tools[slug];
   const fallbackEntry = mergedEnglishTools[slug];
   const name = localizedEntry?.name || fallbackEntry?.name || titleCaseSlug(slug);
   const shortDesc =
@@ -149,6 +94,11 @@ export function getToolMeta(
     fallbackEntry?.shortDesc ||
     `Run ${name} locally in your browser with zero uploads.`;
   return { name, shortDesc };
+}
+
+// Case- and diacritic-insensitive, so BIRLESTIRME, birleştirme and BİRLEŞTİRME all match.
+export function foldForSearch(text: string): string {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i');
 }
 
 export function useT() {
@@ -167,8 +117,6 @@ export function useT() {
   return {
     t,
     locale,
-    isRtl: isRtlLocaleCode(locale),
-    toolMeta,
-    setLocale
+    toolMeta
   };
 }

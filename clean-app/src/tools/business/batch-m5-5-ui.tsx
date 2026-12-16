@@ -2,41 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { Check, Copy, Download } from 'lucide-react';
 import type { ToolComponentProps } from '../../types/tool';
 import { useToolShell } from '../../components/shell/ToolShell';
-import type { DocSlug } from '../../engines/document-pdf-gen';
 import { M55_CURRENCIES, type M55ResultMeta } from './m5-5-shared';
-import { M55DocStudio } from './m5-5-doc-studio';
 import { M55CalcCommercePanel, type CommerceCalcMode } from './m5-5-calc-commerce';
-import { M55CalcAdsPanel, type AdsCalcMode } from './m5-5-calc-ads';
 import { M55CalcCompPanel, type CompCalcMode } from './m5-5-calc-comp';
-
-const DOC_SLUGS = new Set<string>([
-  'bill-generator',
-  'credit-note',
-  'expense-report',
-  'invoice-generator',
-  'invoice-hours',
-  'packing-slip',
-  'proforma-invoice',
-  'purchase-order',
-  'quote-generator',
-  'receipt-generator'
-]);
-
-const COMMERCE_SLUGS = new Set<string>([
-  'break-even-calculator',
-  'profit-margin',
-  'markup-calculator',
-  'revenue-calculator',
-  'roi-calculator'
-]);
-
-const ADS_SLUGS = new Set<string>([
-  'conversion-rate',
-  'cpc-calculator',
-  'cpm-calculator',
-  'ctr-calculator',
-  'roas-calculator'
-]);
 
 function readFileText(file: File): Promise<string> {
   if (typeof file.text === 'function') return file.text();
@@ -50,12 +18,10 @@ function readFileText(file: File): Promise<string> {
 
 export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: ToolComponentProps) {
   const activeKey = tool.slug;
-  const isDocTool = DOC_SLUGS.has(activeKey);
   const { setStatusText, setHeaderActions } = useToolShell();
 
   const [currencySymbol, setCurrencySymbol] = useState<string>('$');
   const [seededNumber, setSeededNumber] = useState<string | null>(null);
-  const [seededJson, setSeededJson] = useState<string | null>(null);
   const [resultMeta, setResultMeta] = useState<M55ResultMeta>({
     statusText: '',
     copyPayload: '',
@@ -65,7 +31,6 @@ export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: To
 
   useEffect(() => {
     setSeededNumber(null);
-    setSeededJson(null);
     setCopied(false);
   }, [activeKey]);
 
@@ -74,18 +39,14 @@ export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: To
     let active = true;
     void readFileText(initialFile).then((txt) => {
       if (!active) return;
-      if (isDocTool) {
-        setSeededJson(txt);
-      } else {
-        const match = txt.match(/-?\d+(?:\.\d+)?/);
-        if (match) setSeededNumber(match[0]);
-      }
+      const match = txt.match(/-?\d+(?:\.\d+)?/);
+      if (match) setSeededNumber(match[0]);
       onClearInitialFile?.();
     });
     return () => {
       active = false;
     };
-  }, [initialFile, isDocTool, onClearInitialFile]);
+  }, [initialFile, onClearInitialFile]);
 
   const handleResultMeta = useCallback((meta: M55ResultMeta) => {
     setResultMeta(meta);
@@ -143,16 +104,15 @@ export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: To
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <Download className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{isDocTool ? 'Export JSON' : 'Export'}</span>
+          <span>Export</span>
         </button>
       </div>
     );
     return () => setHeaderActions(null);
-  }, [setHeaderActions, handleCopy, handleExport, resultMeta.copyPayload, resultMeta.exportData, copied, isDocTool]);
+  }, [setHeaderActions, handleCopy, handleExport, resultMeta.copyPayload, resultMeta.exportData, copied]);
 
   return (
     <div className="max-w-7xl mx-auto space-y-4">
-      {!isDocTool && (
         <div className="px-3 py-2 jk-surface flex flex-wrap items-center justify-between gap-2">
           <span className="font-mono-jk text-[11px] font-extrabold uppercase text-[var(--ink-muted)]">
             Display Currency
@@ -175,24 +135,10 @@ export default function BatchM55Ui({ tool, initialFile, onClearInitialFile }: To
             ))}
           </div>
         </div>
-      )}
 
-      {isDocTool ? (
-        <M55DocStudio
-          docType={activeKey as DocSlug}
-          seededJson={seededJson}
-          onResultMeta={handleResultMeta}
-        />
-      ) : COMMERCE_SLUGS.has(activeKey) ? (
+      {activeKey === 'roi-calculator' ? (
         <M55CalcCommercePanel
           mode={activeKey as CommerceCalcMode}
-          currencySymbol={currencySymbol}
-          seededNumber={seededNumber}
-          onResultMeta={handleResultMeta}
-        />
-      ) : ADS_SLUGS.has(activeKey) ? (
-        <M55CalcAdsPanel
-          mode={activeKey as AdsCalcMode}
           currencySymbol={currencySymbol}
           seededNumber={seededNumber}
           onResultMeta={handleResultMeta}
