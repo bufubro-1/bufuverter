@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest';
-import { PDFDocument } from 'pdf-lib';
+import { decodePDFRawStream, PDFArray, PDFDocument, PDFRawStream } from 'pdf-lib';
 import TOOLS from '../../src/tools/pdf/batch-m9-4';
 import m94Locale from '../../src/i18n/tools/m9_4.json';
 import {
@@ -22,6 +22,7 @@ import {
 } from '../../src/engines/pdf-editor-studio';
 import { createSolidSamplePngBytes } from '../../src/engines/pdf-convert';
 import { extractPdfPagesText, inspectPdfMetadata } from '../../src/engines/pdf-inspect-crypto';
+import { pageXObjects } from '../../src/engines/pdf-load';
 
 const EXPECTED_SLUGS = [
   'pdf-add-date',
@@ -270,5 +271,57 @@ describe('pdf-editor-studio engine', () => {
     const meta = await inspectPdfMetadata(redactedBytes);
     expect(meta.title).toBe('');
     expect(meta.author).toBe('');
+  });
+});
+
+// Where the middle of each drawn image lands on the page.
+function imageCenters(doc: PDFDocument, pageIndex: number): number[][] {
+  const contents = doc.getPage(pageIndex).node.Contents();
+  const streams = contents instanceof PDFArray ? contents.asArray().map((ref) => doc.context.lookup(ref)) : [contents];
+  const source = streams
+    .map((s) => (s instanceof PDFRawStream ? new TextDecoder('latin1').decode(decodePDFRawStream(s).decode()) : ''))
+    .join('\n');
+  return [...source.matchAll(/q\s((?:(?!\bq\b)[\s\S])*?)\/\S+ Do/g)].map(([, ops]) => {
+    const matrices = [...ops.matchAll(/([-\d.e]+) ([-\d.e]+) ([-\d.e]+) ([-\d.e]+) ([-\d.e]+) ([-\d.e]+) cm/g)];
+    return matrices.reduceRight(([x, y], m) => {
+      const [a, b, c, d, e, f] = m.slice(1).map(Number);
+      return [a * x + c * y + e, b * x + d * y + f];
+    }, [0.5, 0.5]);
+  });
+}
+
+describe('image watermark', () => {
+  const png = createSolidSamplePngBytes(80, 40);
+  const blank = async () => {
+    const doc = await PDFDocument.create();
+    for (let i = 0; i < 3; i++) doc.addPage([600, 800]);
+    return doc.save();
+  };
+
+  it('stamps only the chosen pages and draws no text', async () => {
+    const out = await applyWatermarkToPdf(await blank(), { text: 'CONFIDENTIAL', image: png, pageRange: '2' });
+    const doc = await PDFDocument.load(out);
+    expect([0, 1, 2].map((i) => pageXObjects(doc, i).length)).toEqual([0, 1, 0]);
+    expect((await extractPdfPagesText(out)).map((p) => p.text).join('')).not.toContain('CONFIDENTIAL');
+  });
+
+  it.each([0, 45, -90])('keeps the image centered at %i degrees', async (angle) => {
+    const out = await applyWatermarkToPdf(await blank(), { text: '', image: png, layout: 'center', angle });
+    const [center, ...rest] = imageCenters(await PDFDocument.load(out), 0);
+    expect(rest).toEqual([]);
+    expect(center[0]).toBeCloseTo(300, 1);
+    expect(center[1]).toBeCloseTo(400, 1);
+  });
+
+  it('repeats the image across the page when tiled', async () => {
+    const out = await applyWatermarkToPdf(await blank(), {
+      text: '', image: png, layout: 'tiled', imageWidthPct: 10, tileGap: 100, pageRange: '1'
+    });
+    expect(imageCenters(await PDFDocument.load(out), 0).length).toBeGreaterThan(12);
+  });
+
+  it('refuses a file that is neither PNG nor JPG', async () => {
+    const gif = new TextEncoder().encode('GIF89a-not-supported');
+    await expect(applyWatermarkToPdf(await blank(), { text: '', image: gif })).rejects.toThrow('Use a PNG or JPG image.');
   });
 });

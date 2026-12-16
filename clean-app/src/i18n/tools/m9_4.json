@@ -37,6 +37,6 @@
   },
   "pdf-watermark": {
     "name": "PDF Watermark",
-    "shortDesc": "Stamp diagonal, centered, or tiled text watermarks onto PDF pages with custom opacity, color, rotation, and page range."
+    "shortDesc": "Stamp a text or image watermark onto PDF pages: diagonal, centered or tiled, with your own size, opacity and page range."
   }
 }

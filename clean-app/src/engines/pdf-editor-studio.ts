@@ -4,6 +4,7 @@ import {
   degrees,
   rgb,
   type PDFFont,
+  type PDFImage,
   type PDFPage
 } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
@@ -911,6 +912,9 @@ function computeStampCoords(
 
 export interface WatermarkOptions {
   text: string;
+  /** PNG or JPG bytes; drawn instead of the text. */
+  image?: Uint8Array;
+  imageWidthPct?: number;
   layout?: 'diagonal' | 'center' | 'tiled';
   opacity?: number;
   color?: string;
@@ -920,13 +924,17 @@ export interface WatermarkOptions {
   pageRange?: string;
 }
 
+async function embedStampImage(doc: PDFDocument, bytes: Uint8Array): Promise<PDFImage> {
+  if (bytes[0] === 0x89 && bytes[1] === 0x50) return doc.embedPng(bytes);
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) return doc.embedJpg(bytes);
+  throw new Error('Use a PNG or JPG image.');
+}
+
 export async function applyWatermarkToPdf(
   pdfBytes: Uint8Array,
   opts: WatermarkOptions
 ): Promise<Uint8Array> {
   const doc = await loadEditablePdf(pdfBytes);
-  const font = await embedPdfFont(doc, 'sans-bold');
-  const text = stampText(opts.text.trim() || 'CONFIDENTIAL', font);
   const layout = opts.layout ?? 'diagonal';
   const opacity = clamp(opts.opacity ?? 0.25, 0.05, 1);
   const c = hexToRgb01(opts.color ?? '#cc2222');
@@ -936,6 +944,33 @@ export async function applyWatermarkToPdf(
 
   const total = doc.getPageCount();
   const targetPages = new Set(parsePageRanges(opts.pageRange ?? 'all', total));
+
+  if (opts.image) {
+    const image = await embedStampImage(doc, opts.image);
+    const rad = (angle * Math.PI) / 180;
+    for (const pageNumber of targetPages) {
+      const page = doc.getPage(pageNumber - 1);
+      const { width, height } = page.getSize();
+      const w = (width * clamp(opts.imageWidthPct ?? 40, 5, 100)) / 100;
+      const h = (w * image.height) / image.width;
+      const draw = (x: number, y: number) =>
+        page.drawImage(image, { x, y, width: w, height: h, opacity, rotate: degrees(angle) });
+      if (layout === 'tiled') {
+        for (let x = -width * 0.25; x < width * 1.25; x += w + tileGap) {
+          for (let y = -height * 0.1; y < height * 1.15; y += h + tileGap) draw(x, y);
+        }
+      } else {
+        draw(
+          width / 2 - (w / 2) * Math.cos(rad) + (h / 2) * Math.sin(rad),
+          height / 2 - (w / 2) * Math.sin(rad) - (h / 2) * Math.cos(rad)
+        );
+      }
+    }
+    return await doc.save();
+  }
+
+  const font = await embedPdfFont(doc, 'sans-bold');
+  const text = stampText(opts.text.trim() || 'CONFIDENTIAL', font);
 
   for (let i = 0; i < total; i++) {
     if (!targetPages.has(i + 1)) continue;

@@ -65,3 +65,34 @@ test('Compress PDF shrinks a photo and keeps the text', async ({ page }) => {
   expect(Math.abs(right[0] - right[1])).toBeLessThan(60);
   await expectPdfText(page, output, 'Selectable sentence');
 });
+
+async function samplePng(page: Page): Promise<Buffer> {
+  const url = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 300;
+    canvas.height = 200;
+    const ctx = canvas.getContext('2d')!;
+    ctx.fillStyle = '#0055ff';
+    ctx.fillRect(0, 0, 300, 200);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(40, 40, 60, 60);
+    return canvas.toDataURL('image/png');
+  });
+  return Buffer.from(url.split(',')[1], 'base64');
+}
+
+test('PDF Watermark stamps an image', async ({ page }) => {
+  await page.goto('/en/tools/pdf-watermark/');
+  await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
+  await page.getByRole('group', { name: 'Watermark type' }).getByRole('button', { name: 'image' }).click();
+  const download = page.getByRole('button', { name: 'Download PDF', exact: true }).last();
+  await expect(download).toBeDisabled();
+
+  await page.getByLabel('Watermark image').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: Buffer.from('GIF89a') });
+  await expect(page.getByTestId('pdf-stamp-status')).toHaveText('Use a PNG or JPG image.');
+
+  await page.getByLabel('Watermark image').setInputFiles({ name: 'logo.png', mimeType: 'image/png', buffer: await samplePng(page) });
+  await expect(page.getByTestId('pdf-stamp-status')).toBeHidden();
+  await download.click();
+  await expect(page.getByTestId('pdf-stamp-status')).toContainText('Image watermark (diagonal)');
+});

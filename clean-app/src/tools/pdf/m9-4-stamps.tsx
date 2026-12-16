@@ -14,6 +14,7 @@ import {
   type StampPosition
 } from '../../engines/pdf-editor-studio';
 import { useToolShell } from '../../components/shell/ToolShell';
+import { readFileBytes } from './m9-1-shared';
 import { EmptyPdfDropPrompt, PdfPageCanvas, PdfUploadBar, usePdfInput } from './m9-4-shared';
 
 export type StampToolVariant = 'watermark' | 'page-numbers' | 'header-footer' | 'bates' | 'add-date';
@@ -78,6 +79,9 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
   const [pageRange, setPageRange] = useState<string>('all');
   const [skipFirstPage, setSkipFirstPage] = useState<boolean>(false);
 
+  const [wmKind, setWmKind] = useState<'text' | 'image'>('text');
+  const [wmImage, setWmImage] = useState<{ name: string; bytes: Uint8Array } | null>(null);
+  const [wmImageWidth, setWmImageWidth] = useState(40);
   const [wmText, setWmText] = useState('CONFIDENTIAL');
   const [wmLayout, setWmLayout] = useState<'diagonal' | 'center' | 'tiled'>('diagonal');
   const [wmOpacity, setWmOpacity] = useState(0.25);
@@ -117,6 +121,9 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
   const [busy, setBusy] = useState(false);
   const [exportMsg, setExportMsg] = useState<string | null>(null);
 
+  const imageMode = variant === 'watermark' && wmKind === 'image';
+  const imageMissing = imageMode && !wmImage;
+
   const batesRange = useMemo(() => {
     const count = pdf.numPages > 0 ? parsePageRanges(pageRange, pdf.numPages).length : 0;
     if (count === 0) return { first: '—', last: '—', count: 0 };
@@ -134,9 +141,12 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
 
   const runStampEngine = useMemo(() => {
     return async (sourceBytes: Uint8Array): Promise<{ bytes: Uint8Array; summary: string }> => {
+      if (imageMissing) return { bytes: sourceBytes, summary: 'Choose an image first' };
       if (variant === 'watermark') {
         const bytes = await applyWatermarkToPdf(sourceBytes, {
           text: wmText,
+          image: imageMode ? wmImage?.bytes : undefined,
+          imageWidthPct: wmImageWidth,
           layout: wmLayout,
           opacity: wmOpacity,
           color,
@@ -145,7 +155,12 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
           tileGap: wmTileGap,
           pageRange
         });
-        return { bytes, summary: `Watermark "${wmText.trim() || 'CONFIDENTIAL'}" (${wmLayout})` };
+        return {
+          bytes,
+          summary: imageMode
+            ? `Image watermark (${wmLayout})`
+            : `Watermark "${wmText.trim() || 'CONFIDENTIAL'}" (${wmLayout})`
+        };
       }
       if (variant === 'page-numbers') {
         const bytes = await applyPageNumbersToPdf(sourceBytes, {
@@ -207,7 +222,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
       return { bytes: res.bytes, summary: `Date stamp "${res.stampText}" (${res.stampedPages} page(s))` };
     };
   }, [
-    variant, wmText, wmLayout, wmOpacity, color, fontSize, wmAngle, wmTileGap, pageRange,
+    variant, imageMode, imageMissing, wmImage, wmImageWidth, wmText, wmLayout, wmOpacity, color, fontSize, wmAngle, wmTileGap, pageRange,
     pnFormat, pnCustom, pnStyle, position, pnStart, skipFirstPage, marginX, marginY,
     hfSlots, hfTitle, hfDate, hfDivider, batesPrefix, batesSuffix, batesDigits, batesStart,
     dateValue, dateFormat, dateCustom, datePrefix, dateBoxBorder
@@ -224,7 +239,11 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
     const timer = window.setTimeout(() => {
       void runStampEngine(pdf.bytes!)
         .then((res) => { if (!cancelled) setPreviewBytes(res.bytes); })
-        .catch(() => { if (!cancelled) setPreviewBytes(pdf.bytes); })
+        .catch((err) => {
+          if (cancelled) return;
+          setPreviewBytes(pdf.bytes);
+          setExportMsg(err instanceof Error ? err.message : 'Preview failed.');
+        })
         .finally(() => { if (!cancelled) setPreviewBusy(false); });
     }, 100);
     return () => {
@@ -270,7 +289,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
         onPageChange={pdf.setPageIndex}
         onDownload={() => void handleDownload()}
         downloadLabel={busy ? 'Stamping…' : 'Download PDF'}
-        downloadDisabled={busy}
+        downloadDisabled={busy || imageMissing}
       />
 
       {pdf.error && (
@@ -301,6 +320,40 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
 
             {variant === 'watermark' && (
               <div className="space-y-3">
+                <div className="grid grid-cols-2 gap-1" role="group" aria-label="Watermark type">
+                  {(['text', 'image'] as const).map((kind) => (
+                    <button
+                      key={kind}
+                      type="button"
+                      aria-pressed={wmKind === kind}
+                      onClick={() => setWmKind(kind)}
+                      className={`py-1.5 text-xs font-bold capitalize border border-[var(--line)] rounded cursor-pointer ${wmKind === kind ? 'bg-[var(--accent-yellow)] text-[#111111]' : 'bg-[var(--bg-subtle)]'}`}
+                    >
+                      {kind}
+                    </button>
+                  ))}
+                </div>
+                {imageMode ? (
+                  <div className="space-y-2">
+                    <label className="block text-[11px] font-bold space-y-1">
+                      <span className="block">Image (PNG or JPG)</span>
+                      <input
+                        type="file"
+                        accept="image/png,image/jpeg"
+                        aria-label="Watermark image"
+                        onChange={(e) => {
+                          const file = e.target.files?.[0];
+                          if (file) void readFileBytes(file).then((bytes) => setWmImage({ name: file.name, bytes }));
+                          e.target.value = '';
+                        }}
+                        className="jk-input text-xs py-1.5"
+                      />
+                    </label>
+                    {wmImage && <p className="text-[11px] truncate" title={wmImage.name}>{wmImage.name}</p>}
+                    <label htmlFor="wm-width" className="block text-[11px] font-bold">Width ({wmImageWidth}%)</label>
+                    <input id="wm-width" type="range" min={5} max={100} step={5} value={wmImageWidth} onChange={(e) => setWmImageWidth(Number(e.target.value))} className="w-full" />
+                  </div>
+                ) : (
                 <div>
                   <label htmlFor="wm-text" className="block text-[11px] font-bold mb-1">Watermark Text</label>
                   <input id="wm-text" type="text" value={wmText} onChange={(e) => setWmText(e.target.value)} placeholder="CONFIDENTIAL" className="jk-input text-xs py-1.5" />
@@ -312,6 +365,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                     ))}
                   </div>
                 </div>
+                )}
                 <div>
                   <span className="block text-[11px] font-bold mb-1">Layout</span>
                   <div className="grid grid-cols-3 gap-1">
@@ -493,6 +547,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
               </div>
             )}
 
+            {!imageMode && (
             <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[var(--line)]">
               <div>
                 <label htmlFor="stamp-size" className="block text-[11px] font-bold mb-1">Font Size ({fontSize}pt)</label>
@@ -503,6 +558,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                 <input id="stamp-color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="w-full h-8 border border-[var(--line)] rounded cursor-pointer bg-transparent" />
               </div>
             </div>
+            )}
 
             {variant !== 'watermark' && (
               <div className="grid grid-cols-2 gap-2">
@@ -533,7 +589,7 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
 
             <button
               type="button"
-              disabled={busy}
+              disabled={busy || imageMissing}
               onClick={() => void handleDownload()}
               className="w-full py-2.5 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer disabled:opacity-50"
               style={{ borderRadius: 'var(--radius-sm)' }}
