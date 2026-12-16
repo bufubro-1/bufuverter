@@ -411,11 +411,19 @@ export function PdfOrganizerTool({
     }
   });
 
+  const currentSession = useRef(session);
+  currentSession.current = session;
+
   const addPdf = async (file: File) => {
+    const startedWith = session;
     setBusy(true);
     setError(null);
     try {
       const added = await buildPdfSession(await readFileBytes(file), file.name);
+      if (currentSession.current !== startedWith) {
+        setStatusText(`${file.name} was not added because another PDF was opened.`);
+        return;
+      }
       const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
       setCards((prev) => [
         ...prev,

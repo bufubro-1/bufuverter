@@ -1,4 +1,5 @@
 import {
+  PDFArray,
   PDFBool,
   PDFCheckBox,
   PDFDict,
@@ -11,12 +12,14 @@ import {
   PDFRadioGroup,
   PDFRef,
   PDFSignature,
+  PDFStream,
   PDFTextField,
+  type PDFContext,
   type PDFField,
   type PDFFont,
   type PDFObject
 } from 'pdf-lib';
-import { embedPdfFont, toPdfText } from './pdf-fonts';
+import { embedPdfFont, missingCharacters, toPdfText } from './pdf-fonts';
 import { openPdfJsDocument } from './pdf-inspect-crypto';
 import { loadEditablePdf } from './pdf-load';
 
@@ -67,7 +70,24 @@ export async function openForm(bytes: Uint8Array): Promise<PDFDocument> {
       listed.add(ref);
     }
   }
+  for (const field of doc.getForm().getFields()) if (isButton(field)) drawMissingButtons(doc, field);
   return doc;
+}
+
+// A button without a drawing has no value either, so it could not be read or switched on.
+function drawMissingButtons(doc: PDFDocument, field: PDFCheckBox | PDFRadioGroup): void {
+  const widgets = field.acroField.getWidgets();
+  if (widgets.length === 0 || widgets.some((widget) => widget.getOnValue())) return;
+  const stored = field.acroField.getValue();
+  widgets.forEach((widget, i) => {
+    const state = [widget.getAppearanceState(), field instanceof PDFCheckBox ? stored : undefined].find(
+      (value) => value && value !== name('Off')
+    );
+    const onValue = state ?? name(field instanceof PDFCheckBox ? 'Yes' : String(i));
+    widget.dict.set(name('AP'), doc.context.obj({ N: { [onValue.decodeText()]: null } }));
+  });
+  field.defaultUpdateAppearances();
+  switchOn(field, stored.decodeText());
 }
 
 export async function readPdfForm(bytes: Uint8Array): Promise<{ widgets: PdfFormWidget[]; signed: boolean }> {
@@ -79,10 +99,7 @@ export async function readPdfForm(bytes: Uint8Array): Promise<{ widgets: PdfForm
     for (const widget of field.acroField.getWidgets()) {
       owners.set(widget.dict, {
         field,
-        // "Yes" is what pdf-lib draws for a box that has no drawing yet.
-        onValue: isButton(field)
-          ? (widget.getOnValue()?.decodeText() ?? (field instanceof PDFCheckBox ? 'Yes' : undefined))
-          : undefined
+        onValue: isButton(field) ? widget.getOnValue()?.decodeText() : undefined
       });
     }
   }
@@ -112,8 +129,8 @@ export async function readPdfForm(bytes: Uint8Array): Promise<{ widgets: PdfForm
           : a.checkBox ? 'checkbox'
           : a.radioButton ? 'radio'
           : undefined;
-        // shortcut: radio buttons without any drawing are left out because their value is unknown, read it from Opt when a form needs them.
-        if (!kind || !owner || isHidden(a.annotationFlags) || (kind === 'radio' && !owner.onValue)) continue;
+        // shortcut: a button without a drawing is left out when others in its group have one, draw it alone when a form needs it.
+        if (!kind || !owner || isHidden(a.annotationFlags) || (isButton(owner.field) && !owner.onValue)) continue;
         const [x1, y1, x2, y2] = viewport.convertToViewportRectangle(a.rect);
         const options: Array<{ exportValue: string; displayValue: string }> = a.options ?? [];
         widgets.push({
@@ -130,7 +147,7 @@ export async function readPdfForm(bytes: Uint8Array): Promise<{ widgets: PdfForm
           value:
             kind === 'text' ? (a.fieldValue ?? '')
             : kind === 'checkbox' ? Boolean(a.fieldValue) && a.fieldValue !== 'Off'
-            : kind === 'radio' ? a.buttonValue !== null && a.fieldValue === a.buttonValue
+            : kind === 'radio' ? (owner.field as PDFRadioGroup).acroField.getValue().decodeText() === owner.onValue
             : (a.fieldValue as string[]).map(
                 (value) => options.find((option) => option.exportValue === value)?.displayValue ?? value
               ),
@@ -149,20 +166,49 @@ export async function readPdfForm(bytes: Uint8Array): Promise<{ widgets: PdfForm
   }
 }
 
+// Viewers stretch a drawing to fill its field, pdf-lib only moves it there. Put the stretching into the drawing.
+function fitDrawing(context: PDFContext, drawing: PDFObject, field: { width: number; height: number }): PDFObject {
+  const stream = context.lookup(drawing);
+  if (!(stream instanceof PDFStream)) return drawing;
+  const numbers = (key: string) => {
+    const list = stream.dict.lookup(name(key));
+    return list instanceof PDFArray ? list.asArray().map((_, i) => list.lookup(i, PDFNumber).asNumber()) : undefined;
+  };
+  const box = numbers('BBox');
+  if (box?.length !== 4) return drawing;
+  const [a, b, c, d, e, f] = numbers('Matrix') ?? [1, 0, 0, 1, 0, 0];
+  const corners = [[box[0], box[1]], [box[2], box[1]], [box[2], box[3]], [box[0], box[3]]];
+  const xs = corners.map(([x, y]) => a * x + c * y + e);
+  const ys = corners.map(([x, y]) => b * x + d * y + f);
+  const [left, bottom] = [Math.min(...xs), Math.min(...ys)];
+  const [width, height] = [Math.max(...xs) - left, Math.max(...ys) - bottom];
+  if (!width || !height) return drawing;
+  const [sx, sy] = [field.width / width, field.height / height];
+  const fitted = stream.clone(context);
+  fitted.dict.set(name('Matrix'), context.obj([a * sx, b * sy, c * sx, d * sy, (e - left) * sx, (f - bottom) * sy]));
+  return context.register(fitted);
+}
+
 // pdf-lib refuses to flatten a widget it finds no drawing for, and prints hidden ones.
 function giveEveryWidgetADrawing(doc: PDFDocument): void {
-  const nothing = doc.context.register(doc.context.formXObject([]));
+  const { context } = doc;
+  const nothing = context.register(context.formXObject([]));
   for (const field of doc.getForm().getFields()) {
-    for (const { dict } of field.acroField.getWidgets()) {
+    for (const widget of field.acroField.getWidgets()) {
+      const { dict } = widget;
       const flags = dict.lookup(name('F'));
       const hidden = flags instanceof PDFNumber && isHidden(flags.asNumber());
       const appearance = dict.lookup(name('AP'));
       const normal = appearance instanceof PDFDict ? appearance.lookup(name('N')) : undefined;
       if (hidden || !normal) {
-        dict.set(name('AP'), doc.context.obj({ N: nothing }));
+        dict.set(name('AP'), context.obj({ N: nothing }));
       } else if (normal instanceof PDFDict) {
-        if (!normal.has(name('Off'))) normal.set(name('Off'), nothing);
-        (appearance as PDFDict).set(name('N'), normal);
+        const states = context.obj({ Off: nothing });
+        for (const [state, drawing] of normal.entries()) states.set(state, fitDrawing(context, drawing, widget.getRectangle()));
+        dict.set(name('AP'), context.obj({ N: states }));
+      } else {
+        const drawing = (appearance as PDFDict).get(name('N'))!;
+        dict.set(name('AP'), context.obj({ N: fitDrawing(context, drawing, widget.getRectangle()) }));
       }
     }
   }
@@ -282,13 +328,15 @@ export async function fillPdfForm(bytes: Uint8Array, values: PdfFormValues, flat
   for (const field of form.getFields()) {
     const value = values[field.ref.toString()];
     if (isButton(field)) {
-      // Not needsAppearancesUpdate(): it also redraws boxes that only lack an "off" drawing, all with the same value.
-      const undrawn = field instanceof PDFCheckBox && field.acroField.getWidgets().every((widget) => !widget.getOnValue());
-      const stored = field.acroField.getValue() === name('Off') ? '' : 'Yes';
-      if (undrawn) field.defaultUpdateAppearances();
-      if (undrawn || typeof value === 'string') switchOn(field, typeof value === 'string' ? value : stored);
+      if (typeof value === 'string') switchOn(field, value);
     } else if (field instanceof PDFTextField) {
-      if (typeof value === 'string') field.setText(toPdfText(value, font));
+      if (typeof value === 'string') {
+        const missing = missingCharacters(value, font);
+        if (missing.length) {
+          throw new Error(`These characters in "${field.getName()}" cannot be written to the PDF: ${missing.join(' ')}`);
+        }
+        field.setText(toPdfText(value, font));
+      }
       if (value !== undefined || redrawAll || field.needsAppearancesUpdate()) drawText(field, font, formStyle);
     } else if (field instanceof PDFDropdown || field instanceof PDFOptionList) {
       const labels = Array.isArray(value) ? value : undefined;

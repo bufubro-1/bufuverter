@@ -225,3 +225,62 @@ test('Compress PDF ignores a result for a file that was replaced meanwhile', asy
   await page.getByRole('button', { name: 'Compress PDF', exact: true }).click();
   await expect(page.getByText('Images shrunk')).toBeVisible();
 });
+
+test('PDF Organizer does not add pages to a file that was opened meanwhile', async ({ page }) => {
+  await page.goto('/en/tools/pdf-organizer/');
+  await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
+  const cards = page.getByTestId('pdf-organizer-grid').locator('> div');
+  await expect(cards).toHaveCount(4);
+  const withPages = async (pages: number) => {
+    const doc = await PDFDocument.create();
+    for (let i = 0; i < pages; i++) doc.addPage([300, 300]);
+    return doc.save();
+  };
+  await page.evaluate(() => {
+    const original = File.prototype.arrayBuffer;
+    File.prototype.arrayBuffer = async function () {
+      if (this.name === 'slow.pdf') await new Promise<void>((done) => Object.assign(window, { release: done }));
+      return original.call(this);
+    };
+  });
+  await page.getByLabel('Add pages from another PDF').setInputFiles(pdfFile('slow.pdf', await withPages(3)));
+  await page.waitForFunction(() => 'release' in window);
+  await choosePdf(page, pdfFile('next.pdf', await withPages(2)));
+  await expect(cards).toHaveCount(2);
+  await page.evaluate(() => (window as unknown as { release: () => void }).release());
+  await expect(page.getByText('slow.pdf was not added')).toBeVisible();
+  await expect(cards).toHaveCount(2);
+});
+
+test('sideways phone photos stand upright in Watermark and Images to PDF', async ({ page }) => {
+  await page.goto('/en/tools/pdf-watermark/');
+  const url = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 300;
+    canvas.height = 200;
+    canvas.getContext('2d')!.fillRect(0, 0, 150, 200);
+    return canvas.toDataURL('image/jpeg', 0.9);
+  });
+  const plain = Buffer.from(url.split(',')[1], 'base64');
+  // Exif orientation 6: turn a quarter clockwise before showing.
+  const exif = Buffer.from('ffe100224578696600004d4d002a00000008000101120003000000010006000000000000', 'hex');
+  const photo = { name: 'photo.jpg', mimeType: 'image/jpeg', buffer: Buffer.concat([plain.subarray(0, 2), exif, plain.subarray(2)]) };
+  const imageSizes = async (bytes: Buffer) =>
+    (await PDFDocument.load(bytes)).context
+      .enumerateIndirectObjects()
+      .flatMap(([, object]) => (object instanceof PDFRawStream && object.dict.get(PDFName.of('Subtype')) === PDFName.of('Image') ? [object.dict] : []))
+      .map((dict) => [String(dict.get(PDFName.of('Width'))), String(dict.get(PDFName.of('Height')))]);
+
+  await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
+  await page.getByRole('group', { name: 'Watermark type' }).getByRole('button', { name: 'image' }).click();
+  await page.getByLabel('Watermark image').setInputFiles(photo);
+  const stamped = page.getByRole('button', { name: 'Download PDF', exact: true }).last();
+  await expect(stamped).toBeEnabled();
+  const download = page.waitForEvent('download');
+  await stamped.click();
+  expect(await imageSizes(fs.readFileSync(await (await download).path()))).toEqual([['200', '300']]);
+
+  await page.goto('/en/tools/images-to-pdf/');
+  await page.locator('main input[type=file]').first().setInputFiles(photo);
+  expect(await imageSizes(await downloadFrom(page, /^Download/))).toEqual([['200', '300']]);
+});

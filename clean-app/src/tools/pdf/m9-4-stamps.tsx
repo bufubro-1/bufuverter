@@ -13,6 +13,7 @@ import {
   type DateStampFormat,
   type StampPosition
 } from '../../engines/pdf-editor-studio';
+import { uprightJpeg } from '../../engines/pdf-image-shrink';
 import { useToolShell } from '../../components/shell/ToolShell';
 import { readFileBytes } from './m9-1-shared';
 import { EmptyPdfDropPrompt, PdfPageCanvas, PdfUploadBar, usePdfInput } from './m9-4-shared';
@@ -343,7 +344,12 @@ export function PdfStampTool({ variant, initialFile, onClearInitialFile }: Stamp
                         aria-label="Watermark image"
                         onChange={(e) => {
                           const file = e.target.files?.[0];
-                          if (file) void readFileBytes(file).then((bytes) => setWmImage({ name: file.name, bytes }));
+                          if (file) {
+                            void readFileBytes(file).then(async (bytes) =>
+                              // An unreadable photo goes on as it is, and the preview reports it.
+                              setWmImage({ name: file.name, bytes: await uprightJpeg(bytes).catch(() => bytes) })
+                            );
+                          }
                           e.target.value = '';
                         }}
                         className="jk-input text-xs py-1.5"

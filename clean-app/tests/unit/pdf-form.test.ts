@@ -305,6 +305,49 @@ describe('filling a PDF form', () => {
     expect(await valuesOf(out)).toContainEqual(['country', ['Türkiye']]);
     expect((await extractPdfTextAndHtml(await fill(out, { city: 'x' }, true))).plainText).toContain('Türkiye');
   });
+
+  it('refuses letters it cannot write instead of saving question marks', async () => {
+    const input = await sampleForm();
+    await expect(fill(input, { city: 'Ankara? \u0645\u0631\u0645 \u4e2d' }, false)).rejects.toThrow(
+      'These characters in "city" cannot be written to the PDF: \u0645 \u0631 \u4e2d'
+    );
+    expect(await valuesOf(await fill(input, { city: 'Neden?' }, false))).toContainEqual(['city', 'Neden?']);
+  });
+
+  it('offers radio buttons that have no drawing yet', async () => {
+    const input = await sampleForm((doc) => {
+      for (const { dict } of doc.getForm().getRadioGroup('plan').acroField.getWidgets()) {
+        dict.delete(PDFName.of('AP'));
+        dict.delete(PDFName.of('AS'));
+      }
+    });
+    const plans = byName((await readPdfForm(input)).widgets, 'plan');
+    expect(plans.map((w) => w.value)).toEqual([true, false]);
+    const untouched = await fill(input, { city: 'x' }, false);
+    expect(byName((await readPdfForm(untouched)).widgets, 'plan').map((w) => w.value)).toEqual([true, false]);
+    const yearly = await fill(input, { plan: plans[1].onValue! }, false);
+    expect(byName((await readPdfForm(yearly)).widgets, 'plan').map((w) => w.value)).toEqual([false, true]);
+    const [first, second] = (await PDFDocument.load(yearly)).getForm().getRadioGroup('plan').acroField.getWidgets();
+    expect(first.getOnValue()).not.toBe(second.getOnValue());
+  });
+
+  it('flattens a drawing that has its own origin and scale into its field', async () => {
+    const input = await sampleForm((doc) => {
+      const widget = doc.getForm().getTextField('city').acroField.getWidgets()[0];
+      const drawing = doc.context.stream('/Tx BMC BT /F 24 Tf 304 510 Td (Stamped) Tj ET EMC', {
+        Type: 'XObject', Subtype: 'Form', BBox: [300, 500, 700, 540],
+        Resources: { Font: { F: { Type: 'Font', Subtype: 'Type1', BaseFont: 'Helvetica' } } }
+      });
+      widget.setNormalAppearance(doc.context.register(drawing));
+      doc.getForm().markFieldAsClean(doc.getForm().getTextField('city').ref);
+    });
+    const doc = await openPdfJsDocument(await fill(input, { 'person.name': 'x' }, true));
+    const { items } = await (await doc.getPage(1)).getTextContent();
+    await doc.destroy();
+    const text = items.find((item): item is TextItem => 'str' in item && item.str === 'Stamped')!;
+    // The field is 200 x 20 at (50, 100), so the 400 x 40 drawing is halved.
+    expect(text.transform.map(Math.round)).toEqual([12, 0, 0, 12, 52, 105]);
+  });
 });
 
 describe('Flatten PDF on the same forms', () => {

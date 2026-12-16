@@ -80,3 +80,9 @@ describe('black and white scans', () => {
     expect([at(200, 600), at(480, 600), at(530, 600), at(800, 600), at(450, 250)]).toEqual([255, 255, 255, 255, 255]);
   });
 });
+
+it('puts transparent pictures on white paper', () => {
+  const clear = { width: 4, height: 4, data: new Uint8ClampedArray(64) };
+  const page = flattenPerspective(clear, [{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0, y: 1 }]);
+  expect([...page.data]).toEqual(Array(64).fill(255));
+});

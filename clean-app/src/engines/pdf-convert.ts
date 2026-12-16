@@ -7,6 +7,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf
 import * as pdfjsLib from 'pdfjs-dist';
 import { resolveAssetUrl } from '../utils/assets';
 import { embedPdfFont, toPdfText } from './pdf-fonts';
+import { uprightJpeg } from './pdf-image-shrink';
 
 // ---------------------------------------------------------------------------
 // 1. PDF.js Offline Configuration & Shared Helpers
@@ -909,7 +910,7 @@ export async function convertImagesToPdf(
     let embedded;
     if (isJpgMagic(img.bytes) || /jpe?g/i.test(img.mime)) {
       try {
-        embedded = await pdfDoc.embedJpg(img.bytes);
+        embedded = await pdfDoc.embedJpg(await uprightJpeg(img.bytes));
       } catch {
         const pngFallback = await transcodeImageToPngBytes(img.bytes, img.mime);
         embedded = await pdfDoc.embedPng(pngFallback);

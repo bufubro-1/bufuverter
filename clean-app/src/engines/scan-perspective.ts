@@ -53,12 +53,14 @@ export function flattenPerspective(src: PixelBuffer, corners: Corners, maxSide =
       const right = left + 1 < src.width ? 4 : 0;
       const below = top + 1 < src.height ? src.width * 4 : 0;
       const out = (row * width + col) * 4;
-      for (let channel = 0; channel < 4; channel++) {
-        const i = at + channel;
+      for (let channel = 0; channel < 3; channel++) {
+        // See-through parts show white paper.
+        const sample = (i: number) => 255 + ((src.data[i + channel] - 255) * src.data[i + 3]) / 255;
         data[out + channel] =
-          (src.data[i] * (1 - fx) + src.data[i + right] * fx) * (1 - fy) +
-          (src.data[i + below] * (1 - fx) + src.data[i + below + right] * fx) * fy;
+          (sample(at) * (1 - fx) + sample(at + right) * fx) * (1 - fy) +
+          (sample(at + below) * (1 - fx) + sample(at + below + right) * fx) * fy;
       }
+      data[out + 3] = 255;
     }
   }
   return { width, height, data };

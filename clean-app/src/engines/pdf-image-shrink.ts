@@ -1,5 +1,7 @@
 import {
+  JpegEmbedder,
   PDFArray,
+  PDFBool,
   PDFDict,
   PDFDocument,
   PDFName,
@@ -70,15 +72,47 @@ function colorChannels(colorSpace: PDFObject | undefined): number | undefined {
   return n instanceof PDFNumber ? n.asNumber() : undefined;
 }
 
-// Adobe JPEGs can store plain RGB; the marker that says so is lost with the other metadata.
-function isRgbCodedJpeg(bytes: Uint8Array): boolean {
+function findJpegSegment(bytes: Uint8Array, marker: number, label: string): Uint8Array | undefined {
   for (let at = 2; at + 15 < bytes.length && bytes[at] === 0xff && bytes[at + 1] !== 0xda; ) {
-    if (bytes[at + 1] === 0xee && String.fromCharCode(...bytes.subarray(at + 4, at + 9)) === 'Adobe') {
-      return bytes[at + 15] === 0;
+    const end = at + 2 + ((bytes[at + 2] << 8) | bytes[at + 3]);
+    if (bytes[at + 1] === marker && String.fromCharCode(...bytes.subarray(at + 4, at + 4 + label.length)) === label) {
+      return bytes.subarray(at + 4, end);
     }
-    at += 2 + ((bytes[at + 2] << 8) | bytes[at + 3]);
+    at = end;
   }
-  return false;
+  return undefined;
+}
+
+// Adobe JPEGs can store plain RGB; the marker that says so is lost with the other metadata.
+const isRgbCodedJpeg = (bytes: Uint8Array) => findJpegSegment(bytes, 0xee, 'Adobe')?.[11] === 0;
+
+/** 1 is upright, 2 to 8 are the turned and mirrored ones; 5 and up lie on their side. */
+function jpegOrientation(bytes: Uint8Array): number {
+  const exif = findJpegSegment(bytes, 0xe1, 'Exif');
+  if (!exif) return 1;
+  try {
+    const tiff = new DataView(exif.buffer, exif.byteOffset + 6, exif.length - 6);
+    const littleEndian = tiff.getUint16(0) === 0x4949;
+    const start = tiff.getUint32(4, littleEndian);
+    for (let i = 0; i < tiff.getUint16(start, littleEndian); i++) {
+      const entry = start + 2 + i * 12;
+      if (tiff.getUint16(entry, littleEndian) === 0x0112) return tiff.getUint16(entry + 8, littleEndian);
+    }
+  } catch {
+    // A damaged tag counts as no tag.
+  }
+  return 1;
+}
+
+/** Phones store photos sideways with a tag that says how to turn them, and PDF viewers ignore that tag. */
+export async function uprightJpeg(bytes: Uint8Array, encode: JpegEncoder = encodeInBrowser): Promise<Uint8Array> {
+  if (bytes[0] !== 0xff || bytes[1] !== 0xd8) return bytes;
+  const orientation = jpegOrientation(bytes);
+  if (orientation < 2 || orientation > 8) return bytes;
+  const { width, height } = await JpegEmbedder.for(bytes);
+  // The browser applies the tag while it decodes.
+  const [w, h] = orientation > 4 ? [height, width] : [width, height];
+  return encode({ width, height, jpeg: bytes }, w, h, 0.92);
 }
 
 // shortcut: CMYK, indexed, JPEG 2000, masked and predictor-coded images stay as they are, decode them when users report PDFs that barely shrink.
@@ -91,7 +125,11 @@ function readImage(stream: PDFRawStream): ImageSource | undefined {
   const [width, height, bits] = size;
   const channels = colorChannels(dict.lookup(name('ColorSpace')));
   if (!width || !height || bits !== 8 || (channels !== 1 && channels !== 3)) return undefined;
-  if (['ImageMask', 'Mask', 'Decode', 'DecodeParms'].some((key) => dict.lookup(name(key)))) return undefined;
+  if (['Mask', 'DecodeParms'].some((key) => dict.lookup(name(key)))) return undefined;
+  if (dict.lookup(name('ImageMask')) === PDFBool.True) return undefined;
+  // [0 1] for every channel is the default; anything else changes the colors.
+  const decode = dict.lookup(name('Decode'));
+  if (decode && !/^\[ (0(\.0*)? 1(\.0*)? )+\]$/.test(decode.toString())) return undefined;
   const softMask = dict.lookup(name('SMask'));
   if (softMask instanceof PDFRawStream && softMask.dict.has(name('Matte'))) return undefined;
 
@@ -139,6 +177,7 @@ export async function shrinkPdfImages(
       dict.set(name('Width'), PDFNumber.of(width));
       dict.set(name('Height'), PDFNumber.of(height));
       dict.set(name('Filter'), name('DCTDecode'));
+      dict.delete(name('Decode'));
       // The browser always writes three channels.
       if (colorChannels(dict.lookup(name('ColorSpace'))) === 1) dict.set(name('ColorSpace'), name('DeviceRGB'));
       doc.context.assign(ref, PDFRawStream.of(dict, jpeg));

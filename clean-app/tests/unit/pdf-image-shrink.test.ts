@@ -4,7 +4,7 @@ import UPNG from 'upng-js';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { extractPdfTextAndHtml } from '../../src/engines/pdf-convert';
 import { embedPdfFont } from '../../src/engines/pdf-fonts';
-import { shrinkPdfImages, type ImageSource, type JpegEncoder } from '../../src/engines/pdf-image-shrink';
+import { shrinkPdfImages, uprightJpeg, type ImageSource, type JpegEncoder } from '../../src/engines/pdf-image-shrink';
 import { compressPdf } from '../../src/engines/pdf-inspect-crypto';
 
 beforeAll(async () => {
@@ -151,5 +151,52 @@ describe('shrinking the images inside a PDF', () => {
       dpi: 150, quality: 0.8, encode: async () => { throw new Error('broken image'); }
     });
     expect(result).toEqual({ shrunk: 0, total: 1 });
+  });
+});
+
+it('shrinks images whose extra entries change nothing', async () => {
+  const doc = await pdfWith(fakeJpeg(2400, 1600), (dict, owner) => {
+    dict.set(PDFName.of('Decode'), owner.context.obj([0, 1, 0, 1, 0, 1]));
+    dict.set(PDFName.of('ImageMask'), owner.context.obj(false));
+  });
+  expect(await shrinkPdfImages(doc, { dpi: 150, quality: 0.8, encode: small })).toEqual({ shrunk: 1, total: 1 });
+  expect(images(doc)[0].stream.dict.has(PDFName.of('Decode'))).toBe(false);
+
+  const inverted = await pdfWith(fakeJpeg(2400, 1600), (dict, owner) =>
+    dict.set(PDFName.of('Decode'), owner.context.obj([1, 0, 1, 0, 1, 0]))
+  );
+  expect(await shrinkPdfImages(inverted, { dpi: 150, quality: 0.8, encode: small })).toEqual({ shrunk: 0, total: 1 });
+});
+
+describe('phone photos with a rotation tag', () => {
+  const tagged = (orientation: number, littleEndian: boolean) => {
+    const tiff = new DataView(new ArrayBuffer(26));
+    tiff.setUint16(0, littleEndian ? 0x4949 : 0x4d4d);
+    tiff.setUint16(2, 42, littleEndian);
+    tiff.setUint32(4, 8, littleEndian);
+    tiff.setUint16(8, 1, littleEndian);
+    tiff.setUint16(10, 0x0112, littleEndian);
+    tiff.setUint16(12, 3, littleEndian);
+    tiff.setUint32(14, 1, littleEndian);
+    tiff.setUint16(18, orientation, littleEndian);
+    const plain = fakeJpeg(40, 30);
+    const exif = segment(0xe1, [...ascii('Exif'), 0, 0, ...new Uint8Array(tiff.buffer)]);
+    return new Uint8Array([...plain.slice(0, 2), ...exif, ...plain.slice(2)]);
+  };
+  const turn = async (bytes: Uint8Array) => {
+    const sizes: number[][] = [];
+    const out = await uprightJpeg(bytes, async (_src, w, h) => (sizes.push([w, h]), new Uint8Array([7])));
+    return { sizes, same: out === bytes };
+  };
+
+  it('turns them, and swaps the sides only for a quarter turn', async () => {
+    expect(await turn(tagged(6, false))).toEqual({ sizes: [[30, 40]], same: false });
+    expect(await turn(tagged(8, true))).toEqual({ sizes: [[30, 40]], same: false });
+    expect(await turn(tagged(3, true))).toEqual({ sizes: [[40, 30]], same: false });
+  });
+
+  it('leaves every other file as it is', async () => {
+    const files = [tagged(1, false), fakeJpeg(40, 30), fakeJpeg(40, 30, { exif: true }), new Uint8Array([0x89, 0x50, 1, 2])];
+    for (const file of files) expect(await turn(file)).toEqual({ sizes: [], same: true });
   });
 });

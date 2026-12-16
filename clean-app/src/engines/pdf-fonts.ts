@@ -51,6 +51,11 @@ const SUBSTITUTES: Record<string, string> = {
   '✔': '[x]'
 };
 
+/** The characters that toPdfText would turn into question marks. */
+export function missingCharacters(input: string, font: PDFFont): string[] {
+  return [...new Set(input.normalize('NFC'))].filter((char) => char !== '?' && toPdfText(char, font) === '?');
+}
+
 // Cleans text for drawing; only characters the font really lacks are replaced.
 export function toPdfText(input: string, font: PDFFont): string {
   const supported = fontCharacters.get(font);
