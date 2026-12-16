@@ -133,7 +133,7 @@ describe('pdf-inspect-crypto engine', () => {
     expect(reunlocked.pageCount).toBe(2);
   });
 
-  it('compresses PDFs in lossless and rasterized preset modes', async () => {
+  it('compresses PDFs in every preset and keeps their text', async () => {
     const sample = await createSamplePdf('report');
 
     const lossless = await compressPdf(sample, 'lossless', { pruneMetadata: true });
@@ -141,17 +141,17 @@ describe('pdf-inspect-crypto engine', () => {
     expect(lossless.pageCount).toBe(2);
     expect(lossless.compressedBytes).toBeGreaterThan(0);
 
-    const screen = await compressPdf(sample, 'screen', { rasterizer: mockRasterizer });
+    const screen = await compressPdf(sample, 'screen');
     expect(screen.mode).toBe('screen');
     expect(screen.pageCount).toBe(2);
-    expect((await PDFDocument.load(screen.bytes)).getPageCount()).toBe(2);
+    expect((await inspectPdfWords(screen.bytes)).fullText).toBe((await inspectPdfWords(sample)).fullText);
   });
 
   it('hands back the original when compressing would make the PDF larger', async () => {
     const doc = await PDFDocument.create();
     doc.addPage([200, 200]);
     const small = await doc.save();
-    const result = await compressPdf(small, 'ebook', { rasterizer: mockRasterizer });
+    const result = await compressPdf(small, 'ebook');
     expect(result.bytes).toEqual(small);
     expect(result.savingsPct).toBe(0);
   });

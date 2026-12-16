@@ -377,7 +377,7 @@ export function PdfCompressTool({ initialFile, onClearInitialFile }: PdfToolProp
   const outName = deriveName(pdf.fileName, 'compressed');
 
   return (
-    <CryptoShell pdf={pdf} title="Compress PDFs with Lossless object streams or 72/150 DPI optimization" onDownload={result ? () => downloadBytes(result.bytes, outName) : undefined} downloadLabel="Download Compressed PDF">
+    <CryptoShell pdf={pdf} title="Shrink the images inside a PDF and keep its text" onDownload={result ? () => downloadBytes(result.bytes, outName) : undefined} downloadLabel="Download Compressed PDF">
       <div className="space-y-4">
         <div className="p-4 bg-[var(--surface)] jk-surface space-y-4">
           <div className="flex flex-wrap gap-2">
@@ -415,12 +415,13 @@ export function PdfCompressTool({ initialFile, onClearInitialFile }: PdfToolProp
         </div>
         {result && (
           <MetricRow
-            cols="grid-cols-2 sm:grid-cols-4"
+            cols="grid-cols-2 sm:grid-cols-5"
             items={[
               { label: 'Original', value: formatBytes(result.originalBytes) },
               { label: 'Compressed', value: formatBytes(result.compressedBytes) },
               { label: 'Size Delta', value: `${result.savingsPct >= 0 ? '-' : '+'}${Math.abs(result.savingsPct)}%`, accent: result.savingsPct > 0 ? 'var(--accent-mint)' : 'var(--accent-sky)' },
-              { label: 'Pages', value: String(result.pageCount) }
+              { label: 'Pages', value: String(result.pageCount) },
+              { label: 'Images shrunk', value: `${result.imagesShrunk} / ${result.imagesTotal}` }
             ]}
           />
         )}

@@ -1915,7 +1915,7 @@
     },
     "pdf-compress": {
       "aka": "PDF Sıkıştırma",
-      "shortDesc": "PDF boyutunu küçültün. 72 ve 150 dpi ayarları sayfaları görsele çevirir, metin seçilemez olur; metni korumak için Lossless seçin."
+      "shortDesc": "İçindeki görselleri küçülterek PDF boyutunu düşürün. Metin net ve seçilebilir kalır."
     },
     "pdf-fonts": {
       "aka": "PDF Yazı Tipleri",

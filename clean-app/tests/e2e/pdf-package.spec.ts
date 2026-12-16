@@ -1,0 +1,67 @@
+import fs from 'node:fs';
+import { expect, test, type Page } from '@playwright/test';
+import { PDFDocument, PDFName, PDFNumber, PDFRawStream, StandardFonts } from 'pdf-lib';
+
+const pdfFile = (name: string, bytes: Uint8Array) => ({ name, mimeType: 'application/pdf', buffer: Buffer.from(bytes) });
+
+const choosePdf = (page: Page, file: ReturnType<typeof pdfFile>) =>
+  page.locator('main input[type=file]').first().setInputFiles(file);
+
+async function downloadFrom(page: Page, button: string | RegExp): Promise<Buffer> {
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: button }).first().click();
+  return fs.readFileSync(await (await download).path());
+}
+
+async function expectPdfText(page: Page, bytes: Buffer, text: string) {
+  await page.goto('/en/tools/pdf-word-counter/');
+  await choosePdf(page, pdfFile('result.pdf', bytes));
+  await expect(page.locator('main')).toContainText(text);
+}
+
+test('Compress PDF shrinks a photo and keeps the text', async ({ page }) => {
+  await page.goto('/en/tools/pdf-compress/');
+  const photo = await page.evaluate(() => {
+    const canvas = document.createElement('canvas');
+    canvas.width = 2400;
+    canvas.height = 1600;
+    const ctx = canvas.getContext('2d')!;
+    const noise = ctx.createImageData(2400, 1600);
+    for (let i = 0; i < noise.data.length; i++) noise.data[i] = i % 4 === 3 ? 255 : 90 + Math.random() * 80;
+    ctx.putImageData(noise, 0, 0);
+    ctx.fillStyle = '#ff0000';
+    ctx.fillRect(0, 0, 1200, 1600);
+    return canvas.toDataURL('image/jpeg', 0.95);
+  });
+  const doc = await PDFDocument.create();
+  const sheet = doc.addPage([595, 842]);
+  sheet.drawText('Selectable sentence', { x: 40, y: 780, font: await doc.embedFont(StandardFonts.Helvetica) });
+  sheet.drawImage(await doc.embedJpg(photo), { x: 40, y: 300, width: 500, height: 333 });
+  const input = await doc.save();
+
+  await choosePdf(page, pdfFile('photo.pdf', input));
+  await page.getByRole('button', { name: 'eBook (150 DPI)', exact: true }).click();
+  await page.getByRole('button', { name: 'Compress PDF', exact: true }).click();
+  await expect(page.getByText('1 / 1', { exact: true })).toBeVisible();
+  const output = await downloadFrom(page, 'Download Compressed PDF');
+
+  expect(output.length).toBeLessThan(input.length / 2);
+  const image = (await PDFDocument.load(output)).context
+    .enumerateIndirectObjects()
+    .map(([, object]) => object)
+    .find((o) => o instanceof PDFRawStream && o.dict.lookup(PDFName.of('Subtype')) === PDFName.of('Image')) as PDFRawStream;
+  expect(image.dict.lookup(PDFName.of('Width'), PDFNumber).asNumber()).toBe(1754);
+  const [left, right] = await page.evaluate(async (data) => {
+    const bitmap = await createImageBitmap(new Blob([new Uint8Array(data)], { type: 'image/jpeg' }));
+    const canvas = document.createElement('canvas');
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(bitmap, 0, 0);
+    return [400, 1300].map((x) => [...ctx.getImageData(x, 500, 1, 1).data]);
+  }, [...image.contents]);
+  expect(left[0]).toBeGreaterThan(230);
+  expect(left[1]).toBeLessThan(40);
+  expect(Math.abs(right[0] - right[1])).toBeLessThan(60);
+  await expectPdfText(page, output, 'Selectable sentence');
+});

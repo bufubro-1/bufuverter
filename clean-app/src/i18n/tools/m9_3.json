@@ -17,7 +17,7 @@
   },
   "pdf-compress": {
     "name": "Compress PDF",
-    "shortDesc": "Shrink a PDF. The 72 and 150 DPI presets turn pages into images, so text is no longer selectable; choose Lossless to keep it."
+    "shortDesc": "Make a PDF smaller by shrinking the images inside it. Text stays sharp and selectable."
   },
   "pdf-fonts": {
     "name": "PDF Font Inspector",

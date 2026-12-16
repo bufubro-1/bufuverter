@@ -23,6 +23,7 @@ import {
 import * as pdfjsLib from 'pdfjs-dist';
 import type { PDFDocumentProxy, PDFPageProxy } from 'pdfjs-dist';
 import { resolveAssetUrl } from '../utils/assets';
+import { shrinkPdfImages, type JpegEncoder } from './pdf-image-shrink';
 import { loadEditablePdf } from './pdf-load';
 
 interface PromiseWithResolversPolyfill<T> {
@@ -585,77 +586,43 @@ export interface CompressPdfResult {
   savingsPct: number;
   pageCount: number;
   mode: CompressPreset;
+  imagesShrunk: number;
+  imagesTotal: number;
 }
 
 export async function compressPdf(
   pdfBytes: Uint8Array,
   preset: CompressPreset = 'ebook',
-  options: { dpi?: number; jpegQuality?: number; pruneMetadata?: boolean; rasterizer?: PageRasterizer } = {}
+  options: { dpi?: number; jpegQuality?: number; pruneMetadata?: boolean; encode?: JpegEncoder } = {}
 ): Promise<CompressPdfResult> {
   const originalBytes = pdfBytes.byteLength;
-
-  if (preset === 'lossless') {
-    const doc = await loadEditablePdf(pdfBytes, { updateMetadata: false });
-    if (options.pruneMetadata !== false && doc.catalog.has(PDFName.of('Metadata'))) {
-      const ref = doc.catalog.get(PDFName.of('Metadata'));
-      doc.catalog.delete(PDFName.of('Metadata'));
-      if (ref instanceof PDFRef) doc.context.delete(ref);
-    }
-    const saved = await doc.save({ useObjectStreams: true, addDefaultPage: false });
-    const bytes = saved.byteLength < originalBytes ? saved : pdfBytes;
-    const compressedBytes = bytes.byteLength;
-    const savingsPct =
-      originalBytes > 0 ? Math.round(((originalBytes - compressedBytes) / originalBytes) * 1000) / 10 : 0;
-    return {
-      bytes,
-      originalBytes,
-      compressedBytes,
-      savingsPct,
-      pageCount: doc.getPageCount(),
-      mode: preset
-    };
+  const doc = await loadEditablePdf(pdfBytes, { updateMetadata: false });
+  let images = { shrunk: 0, total: 0 };
+  if (preset !== 'lossless') {
+    images = await shrinkPdfImages(doc, {
+      dpi: options.dpi ?? (preset === 'screen' ? 72 : 150),
+      quality: options.jpegQuality ?? (preset === 'screen' ? 0.62 : 0.8),
+      encode: options.encode
+    });
   }
-
-  const targetDpi = options.dpi ?? (preset === 'screen' ? 72 : 150);
-  const quality = options.jpegQuality ?? (preset === 'screen' ? 0.62 : 0.8);
-  const scale = targetDpi / 72;
-  const pdfDoc = await openPdfJsDocument(pdfBytes);
-
-  try {
-    const out = await PDFDocument.create();
-    const rasterize =
-      options.rasterizer ?? ((p, s) => defaultBrowserRasterizer(p, s, quality));
-    for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
-      const page = await pdfDoc.getPage(pageNum);
-      const rendered = await rasterize(page, scale);
-      const pdfPage = out.addPage([rendered.widthPt, rendered.heightPt]);
-      const img =
-        rendered.format === 'jpeg'
-          ? await out.embedJpg(rendered.bytes)
-          : await out.embedPng(rendered.bytes);
-      pdfPage.drawImage(img, {
-        x: 0,
-        y: 0,
-        width: rendered.widthPt,
-        height: rendered.heightPt
-      });
-    }
-    const saved = await out.save({ useObjectStreams: true });
-    const bytes = saved.byteLength < originalBytes ? saved : pdfBytes;
-    const compressedBytes = bytes.byteLength;
-    const savingsPct =
-      originalBytes > 0 ? Math.round(((originalBytes - compressedBytes) / originalBytes) * 1000) / 10 : 0;
-    return {
-      bytes,
-      originalBytes,
-      compressedBytes,
-      savingsPct,
-      pageCount: pdfDoc.numPages,
-      mode: preset
-    };
-  } finally {
-    await pdfDoc.destroy();
+  if (options.pruneMetadata !== false && doc.catalog.has(PDFName.of('Metadata'))) {
+    const ref = doc.catalog.get(PDFName.of('Metadata'));
+    doc.catalog.delete(PDFName.of('Metadata'));
+    if (ref instanceof PDFRef) doc.context.delete(ref);
   }
+  const saved = await doc.save({ useObjectStreams: true, addDefaultPage: false });
+  const bytes = saved.byteLength < originalBytes ? saved : pdfBytes;
+  const compressedBytes = bytes.byteLength;
+  return {
+    bytes,
+    originalBytes,
+    compressedBytes,
+    savingsPct: originalBytes > 0 ? Math.round(((originalBytes - compressedBytes) / originalBytes) * 1000) / 10 : 0,
+    pageCount: doc.getPageCount(),
+    mode: preset,
+    imagesShrunk: images.shrunk,
+    imagesTotal: images.total
+  };
 }
 
 // ---------------------------------------------------------------------------

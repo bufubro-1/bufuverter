@@ -77,7 +77,7 @@ Browsers load the new version on the next reload. Tabs that stay open show a not
 ## Known limitations
 
 - **PDF passwords** use the outdated RC4-128 cipher. Use Encrypt File (AES-256-GCM) for sensitive files. A forgotten password cannot be recovered.
-- **PDF compression** at 72 or 150 DPI turns pages into images, so their text can no longer be selected. Choose Lossless to keep it.
+- **PDF compression** shrinks JPEG and plain RGB or gray images. CMYK, JPEG 2000 and other special images keep their size, and a PDF without images barely gets smaller.
 - **Protected PDFs** must go through Unlock PDF before editing. Unlocking also turns pages into images.
 - **Excel to PDF** produces image-based pages, and **Word to PDF** does not preserve complex layouts.
 - **PDF to Word, Excel and Markdown** keep text, headings, lists and simple tables, but not images, bold or italic text, or exact layout. Scanned PDFs do not work because there is no OCR. Check converted tables before relying on them.
