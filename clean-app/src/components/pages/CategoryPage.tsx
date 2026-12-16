@@ -146,7 +146,7 @@ export function CategoryPage({ category, onNavigate }: CategoryPageProps) {
                     onClick={() => onNavigate(`/tools/${tool.slug}/`)}
                     className="inline-flex items-center gap-1 text-xs font-extrabold hover:underline cursor-pointer"
                   >
-                    <span>Open</span>
+                    <span>{t('toolShell.open')}</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                   </button>
                 </div>

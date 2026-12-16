@@ -53,7 +53,7 @@ test('M3.1 loads all 22 text tools with HTTP 200, live input->output processing,
   });
 
   for (const item of M31_CHECKS) {
-    const res = await page.goto(`/tools/${item.slug}/`);
+    const res = await page.goto(`/en/tools/${item.slug}/`);
     expect(res?.status()).toBe(200);
 
     const inputBox = page.getByLabel('Input text');
@@ -66,12 +66,12 @@ test('M3.1 loads all 22 text tools with HTTP 200, live input->output processing,
   }
 
   // Test interactive mode switching on case-converter & fancy-text-generator
-  await page.goto('/tools/case-converter/');
+  await page.goto('/en/tools/case-converter/');
   await page.getByLabel('Input text').fill('my test phrase');
   await page.getByRole('button', { name: 'snake_case', exact: true }).click();
   await expect(page.getByLabel('Output text')).toHaveValue('my_test_phrase');
 
-  await page.goto('/tools/fancy-text-generator/');
+  await page.goto('/en/tools/fancy-text-generator/');
   await expect(page.getByLabel('All Unicode styles preview')).toBeVisible();
 
   // Verify offline execution after service worker activation

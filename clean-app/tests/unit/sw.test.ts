@@ -8,7 +8,7 @@ type Handler = (event: { request: FakeRequest; respondWith: (r: Promise<unknown>
 const ORIGIN = 'https://araclar.example';
 const cached: Record<string, string> = {
   '/': 'cached shell',
-  '/playground.html': 'cached playground',
+  '/icon.svg': 'cached icon',
   '/assets/app.js': 'cached app'
 };
 const network = vi.fn();
@@ -44,7 +44,7 @@ describe('service worker', () => {
   it('falls back to the cached shell when there is no connection', async () => {
     network.mockRejectedValue(new TypeError('offline'));
     expect(await request('/tools/pdf-merge/')).toBe('cached shell');
-    expect(await request('/playground.html')).toBe('cached playground');
+    expect(await request('/icon.svg')).toBe('cached icon');
   });
 
   it('falls back to the cached shell when Cloudflare is up but the Pi is down', async () => {

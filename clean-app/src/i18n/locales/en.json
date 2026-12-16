@@ -15,7 +15,9 @@
     "expandSidebar": "Expand sidebar",
     "allCount": "ALL {count} →",
     "openCategory": "Open {name} →",
-    "about": "About"
+    "about": "About",
+    "primaryLabel": "Main navigation",
+    "quickLabel": "Quick navigation"
   },
   "topBar": {
     "dashboard": "DASHBOARD",
@@ -160,7 +162,10 @@
     "toolUnavailableTitle": "This tool could not be loaded",
     "toolUnavailableDesc": "Check your connection and reload the page.",
     "favoriteAdd": "Add to favorites",
-    "favoriteRemove": "Remove from favorites"
+    "favoriteRemove": "Remove from favorites",
+    "open": "Open",
+    "errorTitle": "This tool hit an error",
+    "errorReset": "Restart tool"
   },
   "dialogs": {
     "commandPalette": {
@@ -182,7 +187,8 @@
       "noTools": "Select a file or paste text to detect its format.",
       "dropPrompt": "Drop any file here or pick one from disk.",
       "pasteEmpty": "Clipboard was empty or unreadable. Try pasting directly inside the target tool."
-    }
+    },
+    "close": "Close"
   },
   "footer": {
     "tagline": "Runs in your browser · Files stay on this device"

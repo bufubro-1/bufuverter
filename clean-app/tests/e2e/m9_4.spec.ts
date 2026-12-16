@@ -13,7 +13,7 @@ const M94_SLUGS = [
   'pdf-watermark'
 ] as const;
 
-test('M9.4 serves all 10 pdf editor/stamp/redact routes HTTP 200 and verifies stamping, redaction, and signing offline', async ({
+test('M9.4 serves pdf editor/stamp/redact routes HTTP 200 and verifies stamping, redaction, and signing offline', async ({
   page,
   context
 }) => {
@@ -38,15 +38,15 @@ test('M9.4 serves all 10 pdf editor/stamp/redact routes HTTP 200 and verifies st
     }
   });
 
-  // 1. All 10 routes return HTTP 200 and render cleanly
+  // 1. all routes return HTTP 200 and render cleanly
   for (const slug of M94_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
   }
 
   // 2. Watermark Stamp
-  await page.goto('/tools/pdf-watermark/');
+  await page.goto('/en/tools/pdf-watermark/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('pdf-stamp-canvas')).toBeVisible();
   await page.getByRole('button', { name: 'DRAFT', exact: true }).click();
@@ -54,28 +54,28 @@ test('M9.4 serves all 10 pdf editor/stamp/redact routes HTTP 200 and verifies st
   await expect(page.getByTestId('pdf-stamp-status')).toContainText('Watermark "DRAFT"');
 
   // 3. Page Numbers
-  await page.goto('/tools/pdf-page-numbers/');
+  await page.goto('/en/tools/pdf-page-numbers/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await page.locator('#pn-style').selectOption('roman-upper');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).last().click();
   await expect(page.getByTestId('pdf-stamp-status')).toContainText('roman-upper');
 
   // 4. Bates Numbering
-  await page.goto('/tools/pdf-bates/');
+  await page.goto('/en/tools/pdf-bates/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('bates-preview')).toContainText('EXHIBIT-0001');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).last().click();
   await expect(page.getByTestId('pdf-stamp-status')).toContainText('EXHIBIT-0001..EXHIBIT-0002');
 
   // 5. Add Date Stamp
-  await page.goto('/tools/pdf-add-date/');
+  await page.goto('/en/tools/pdf-add-date/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('date-preview')).toContainText('Signed:');
   await page.getByRole('button', { name: 'Download PDF', exact: true }).last().click();
   await expect(page.getByTestId('pdf-stamp-status')).toContainText('Date stamp');
 
   // 6. Secure PDF Redact (search-mark -> 220 DPI rasterize -> verify 0 extractable chars)
-  await page.goto('/tools/pdf-redact/');
+  await page.goto('/en/tools/pdf-redact/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('pdf-redact-stage')).toBeVisible();
   await page.getByRole('button', { name: 'Mark', exact: true }).click();
@@ -86,7 +86,7 @@ test('M9.4 serves all 10 pdf editor/stamp/redact routes HTTP 200 and verifies st
   );
 
   // 7. PDF Editor & PDF Sign
-  await page.goto('/tools/pdf-editor/');
+  await page.goto('/en/tools/pdf-editor/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('pdf-editor-stage')).toBeVisible();
   await page.getByRole('button', { name: 'Add Text Box to Page', exact: true }).click();
@@ -94,7 +94,7 @@ test('M9.4 serves all 10 pdf editor/stamp/redact routes HTTP 200 and verifies st
   await page.getByRole('button', { name: 'Bake & Download PDF', exact: true }).click();
   await expect(page.getByTestId('pdf-editor-status')).toContainText('1 baked item(s)');
 
-  await page.goto('/tools/pdf-sign/');
+  await page.goto('/en/tools/pdf-sign/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await page.getByRole('button', { name: 'Type', exact: true }).click();
   await page.getByRole('button', { name: 'Generate & Use Signature', exact: true }).click();
@@ -110,7 +110,7 @@ test('M9.4 serves all 10 pdf editor/stamp/redact routes HTTP 200 and verifies st
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/pdf-studio/');
+  const offlineRes = await page.goto('/en/tools/pdf-studio/');
   expect(offlineRes?.status()).toBe(200);
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('pdf-editor-stage')).toBeVisible();

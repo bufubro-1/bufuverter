@@ -28,7 +28,7 @@ const M61_SLUGS = [
   'tsv-to-csv'
 ] as const;
 
-test('M6.1 serves all 25 data tool routes HTTP 200 and processes real input-to-output offline', async ({
+test('M6.1 serves data tool routes HTTP 200 and processes real input-to-output offline', async ({
   page,
   context
 }) => {
@@ -53,13 +53,13 @@ test('M6.1 serves all 25 data tool routes HTTP 200 and processes real input-to-o
 
   // 1. Verify all 25 tool routes return HTTP 200 and mount without error
   for (const slug of M61_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.locator('main')).toBeVisible();
   }
 
   // 2. Verify 3-column JSON workbench tabs & inspector
-  await page.goto('/tools/json-studio/');
+  await page.goto('/en/tools/json-studio/');
   await expect(page.getByLabel('Document Inspector')).toContainText('DOCUMENT');
   await page.locator('#m61-input').fill('{"hello":"world","n":42}');
   await page.getByRole('tab', { name: 'YAML' }).click();
@@ -68,30 +68,30 @@ test('M6.1 serves all 25 data tool routes HTTP 200 and processes real input-to-o
   await expect(page.getByTestId('m61-output')).toContainText('"hello"');
 
   // 3. Verify CSV Studio workbench
-  await page.goto('/tools/csv-studio/');
+  await page.goto('/en/tools/csv-studio/');
   await page.getByRole('tab', { name: 'JSON' }).click();
   await expect(page.getByTestId('m61-output')).toContainText('"Ada Lovelace"');
 
   // 4. Verify CSV to JSON & CSV Chart
-  await page.goto('/tools/csv-to-json/');
+  await page.goto('/en/tools/csv-to-json/');
   await page.locator('#m61-input').fill('id,name\n1,Ada\n2,Alan');
   await expect(page.getByTestId('m61-output')).toContainText('"name": "Ada"');
 
-  await page.goto('/tools/csv-chart/');
+  await page.goto('/en/tools/csv-chart/');
   await expect(page.locator('svg[role="img"]')).toBeVisible();
 
   // 5. Verify JSON Diff & JSON Schema
-  await page.goto('/tools/json-diff/');
+  await page.goto('/en/tools/json-diff/');
   await page.locator('#m61-input').fill('{"a":1,"b":2}');
   await page.locator('#m61-secondary-input').fill('{"a":1,"b":3}');
   await expect(page.getByTestId('m61-output')).toContainText('$.b');
 
-  await page.goto('/tools/json-schema/');
+  await page.goto('/en/tools/json-schema/');
   await page.getByRole('button', { name: 'Load Sample' }).click();
   await expect(page.getByRole('status')).toContainText('Valid against JSON Schema');
 
   // 6. Verify Statistics & Standard Deviation
-  await page.goto('/tools/standard-deviation/');
+  await page.goto('/en/tools/standard-deviation/');
   await page.locator('#m61-input').fill('2, 4, 4, 4, 5, 5, 7, 9');
   await expect(page.getByTestId('m61-output')).toContainText('5');
 
@@ -102,7 +102,7 @@ test('M6.1 serves all 25 data tool routes HTTP 200 and processes real input-to-o
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/percentile-calculator/');
+  const offlineRes = await page.goto('/en/tools/percentile-calculator/');
   expect(offlineRes?.status()).toBe(200);
   await page.locator('#m61-input').fill('10, 20, 30, 40, 50');
   await expect(page.getByTestId('m61-output')).toContainText('P50');

@@ -32,7 +32,7 @@ const M82_SLUGS = [
   'vignette-effect'
 ] as const;
 
-test('M8.2 serves all 29 images filter/shader/extraction routes HTTP 200 and processes locally offline', async ({
+test('M8.2 serves images filter/shader/extraction routes HTTP 200 and processes locally offline', async ({
   page,
   context
 }) => {
@@ -55,15 +55,15 @@ test('M8.2 serves all 29 images filter/shader/extraction routes HTTP 200 and pro
     }
   });
 
-  // 1. All 29 routes return HTTP 200 and render cleanly
+  // 1. all routes return HTTP 200 and render cleanly
   for (const slug of M82_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
   }
 
   // 2. Blur Image: Load sample -> verify live preview canvas & download button
-  await page.goto('/tools/blur-image/');
+  await page.goto('/en/tools/blur-image/');
   await page.getByTestId('load-sample-btn').click();
   const canvas = page.getByTestId('preview-canvas');
   await expect(canvas).toBeVisible();
@@ -72,11 +72,11 @@ test('M8.2 serves all 29 images filter/shader/extraction routes HTTP 200 and pro
   expect(blurDataUrl.length).toBeGreaterThan(200);
 
   // 3. Color Extractor & Image Palette: Load sample -> verify swatches extracted
-  await page.goto('/tools/color-extractor/');
+  await page.goto('/en/tools/color-extractor/');
   await page.getByTestId('load-sample-btn').click();
   await expect(page.getByTestId('palette-swatches')).toContainText('#');
 
-  await page.goto('/tools/image-palette/');
+  await page.goto('/en/tools/image-palette/');
   await page.getByTestId('load-sample-btn').click();
   await expect(page.getByTestId('palette-swatches')).toContainText('%');
 
@@ -87,7 +87,7 @@ test('M8.2 serves all 29 images filter/shader/extraction routes HTTP 200 and pro
     'remove-background',
     'signature-extractor'
   ]) {
-    await page.goto(`/tools/${bgSlug}/`);
+    await page.goto(`/en/tools/${bgSlug}/`);
     await page.getByTestId('load-sample-btn').click();
     await expect(page.getByTestId('alpha-stats')).toContainText('Transparent');
     await expect(page.getByTestId('download-btn')).toContainText('PNG');
@@ -100,7 +100,7 @@ test('M8.2 serves all 29 images filter/shader/extraction routes HTTP 200 and pro
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/photo-to-sketch/');
+  const offlineRes = await page.goto('/en/tools/photo-to-sketch/');
   expect(offlineRes?.status()).toBe(200);
   await page.getByTestId('load-sample-btn').click();
   await expect(page.getByTestId('preview-canvas')).toBeVisible();

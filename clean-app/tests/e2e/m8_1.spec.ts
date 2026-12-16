@@ -35,7 +35,7 @@ const M81_SLUGS = [
   'webp-to-png'
 ] as const;
 
-test('M8.1 serves all 32 image tool routes HTTP 200 and processes conversions, transforms, GIF, ICO, and batches offline', async ({
+test('M8.1 serves image tool routes HTTP 200 and processes conversions, transforms, GIF, ICO, and batches offline', async ({
   page,
   context
 }) => {
@@ -58,82 +58,82 @@ test('M8.1 serves all 32 image tool routes HTTP 200 and processes conversions, t
     }
   });
 
-  // 1. All 32 routes return HTTP 200 and render cleanly
+  // 1. all routes return HTTP 200 and render cleanly
   for (const slug of M81_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
   }
 
   // 2. Format converter: image-convert & bmp-to-png & png-to-jpg
-  await page.goto('/tools/image-convert/');
+  await page.goto('/en/tools/image-convert/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('convert-result')).toContainText('sample.webp');
 
-  await page.goto('/tools/bmp-to-png/');
+  await page.goto('/en/tools/bmp-to-png/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('convert-result')).toContainText('BMP');
   await expect(page.getByTestId('convert-result')).toContainText('sample.png');
 
   // 3. Image to Base64
-  await page.goto('/tools/image-to-base64/');
+  await page.goto('/en/tools/image-to-base64/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByLabel('Data URL (data:...)')).toHaveValue(/^data:image\/png;base64,/);
   await expect(page.getByLabel('CSS url(...)')).toHaveValue(/^background-image: url\("data:image\/png;base64,/);
   await expect(page.getByLabel('HTML <img src="...">')).toHaveValue(/^<img src="data:image\/png;base64,/);
 
   // 4. Image to ICO (16, 32, 48, 256)
-  await page.goto('/tools/image-to-ico/');
+  await page.goto('/en/tools/image-to-ico/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('ico-previews')).toContainText('16×16 px');
   await expect(page.getByTestId('ico-previews')).toContainText('256×256 px');
 
   // 5. Image Viewer (zoom + backdrop)
-  await page.goto('/tools/image-viewer/');
+  await page.goto('/en/tools/image-viewer/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await page.getByRole('button', { name: 'Zoom in' }).click();
   await expect(page.getByTestId('viewer-zoom-level')).toHaveText('125%');
 
   // 6. Image Dimensions
-  await page.goto('/tools/image-dimensions/');
+  await page.goto('/en/tools/image-dimensions/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('dimensions-report')).toContainText('480 × 320 px');
   await expect(page.getByTestId('dimensions-report')).toContainText('3:2');
 
   // 7. Image Compress & Optimizer
-  await page.goto('/tools/image-compress/');
+  await page.goto('/en/tools/image-compress/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('compress-result')).toContainText('AFTER COMPRESSION');
 
   // 8. Geometry tools: image-resize, circle-crop, rounded-corners, image-split
-  await page.goto('/tools/image-resize/');
+  await page.goto('/en/tools/image-resize/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('geometry-preview')).toContainText('240×160');
 
-  await page.goto('/tools/circle-crop/');
+  await page.goto('/en/tools/circle-crop/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('geometry-preview')).toContainText('320×320');
 
-  await page.goto('/tools/image-split/');
+  await page.goto('/en/tools/image-split/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('split-tiles-grid')).toContainText('sample_r2_c2.png');
 
   // 9. GIF Maker & GIF to PNG & Sprite Sheet Generator
-  await page.goto('/tools/gif-maker/');
+  await page.goto('/en/tools/gif-maker/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('gif-maker-result')).toContainText('sample-1.png');
   await expect(page.getByRole('button', { name: /Download GIF/ })).toBeVisible();
 
-  await page.goto('/tools/gif-to-png/');
+  await page.goto('/en/tools/gif-to-png/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('gif-frames-grid')).toContainText('#3');
 
-  await page.goto('/tools/sprite-sheet-generator/');
+  await page.goto('/en/tools/sprite-sheet-generator/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByLabel('Generated sprite CSS')).toHaveValue(/\.sprite-sample-1/);
 
   // 10. Batch Convert & Offline verification after Service Worker activation
-  await page.goto('/tools/batch-convert/');
+  await page.goto('/en/tools/batch-convert/');
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('batch-results')).toContainText('sample-1.webp');
 
@@ -143,7 +143,7 @@ test('M8.1 serves all 32 image tool routes HTTP 200 and processes conversions, t
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/image-to-ico/');
+  const offlineRes = await page.goto('/en/tools/image-to-ico/');
   expect(offlineRes?.status()).toBe(200);
   await page.getByRole('button', { name: 'Load Sample Image' }).click();
   await expect(page.getByTestId('ico-previews')).toContainText('32×32 px');

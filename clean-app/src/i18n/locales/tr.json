@@ -15,7 +15,9 @@
     "expandSidebar": "Kenar çubuğunu genişlet",
     "allCount": "TÜMÜ ({count}) →",
     "openCategory": "{name} kategorisini aç →",
-    "about": "Hakkında"
+    "about": "Hakkında",
+    "primaryLabel": "Ana gezinme",
+    "quickLabel": "Hızlı gezinme"
   },
   "topBar": {
     "dashboard": "ANA SAYFA",
@@ -160,7 +162,10 @@
     "toolUnavailableTitle": "Araç yüklenemedi",
     "toolUnavailableDesc": "Bağlantınızı denetleyip sayfayı yenileyin.",
     "favoriteAdd": "Favorilere ekle",
-    "favoriteRemove": "Favorilerden çıkar"
+    "favoriteRemove": "Favorilerden çıkar",
+    "open": "Aç",
+    "errorTitle": "Bu araçta bir hata oluştu",
+    "errorReset": "Aracı yeniden başlat"
   },
   "dialogs": {
     "commandPalette": {
@@ -182,7 +187,8 @@
       "noTools": "Biçimini algılamak için dosya seçin veya metin yapıştırın.",
       "dropPrompt": "Dosyayı buraya bırakın veya diskten seçin.",
       "pasteEmpty": "Pano boş veya okunamadı. Doğrudan aracın içine yapıştırmayı deneyin."
-    }
+    },
+    "close": "Kapat"
   },
   "footer": {
     "tagline": "Tarayıcınızda çalışır · Dosyalar bu cihazda kalır"

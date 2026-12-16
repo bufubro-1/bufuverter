@@ -150,7 +150,7 @@ export function Sidebar({
     <aside
       className={compactDrawer ? 'flex flex-col h-full bg-[var(--bg-subtle)]' : 'jk-sidebar'}
       data-collapsed={collapsed ? 'true' : 'false'}
-      aria-label="Primary navigation"
+      aria-label={t('nav.primaryLabel')}
     >
       {/* Header */}
       <div

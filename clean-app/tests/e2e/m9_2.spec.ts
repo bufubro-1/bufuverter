@@ -17,7 +17,7 @@ const M92_SLUGS = [
   'text-to-pdf'
 ] as const;
 
-test('M9.2 serves all 14 pdf conversion routes HTTP 200 and processes PDF/images/markup/office flows offline', async ({
+test('M9.2 serves pdf conversion routes HTTP 200 and processes PDF/images/markup/office flows offline', async ({
   page,
   context
 }) => {
@@ -42,21 +42,21 @@ test('M9.2 serves all 14 pdf conversion routes HTTP 200 and processes PDF/images
     }
   });
 
-  // 1. All 14 routes return HTTP 200 and render cleanly
+  // 1. all routes return HTTP 200 and render cleanly
   for (const slug of M92_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
   }
 
   // 2. PDF to Images
-  await page.goto('/tools/pdf-to-images/');
+  await page.goto('/en/tools/pdf-to-images/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('pdf-rendered-grid')).toContainText('Page 1');
   await expect(page.getByTestId('pdf-rendered-grid')).toContainText('Page 2');
 
   // 3. PDF to Text
-  await page.goto('/tools/pdf-to-text/');
+  await page.goto('/en/tools/pdf-to-text/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('pdf-text-stats')).toContainText('2 page(s)');
   await expect(page.getByLabel('Extracted plain text', { exact: true })).toContainText(
@@ -64,34 +64,34 @@ test('M9.2 serves all 14 pdf conversion routes HTTP 200 and processes PDF/images
   );
 
   // 4. PDF to HTML
-  await page.goto('/tools/pdf-to-html/');
+  await page.goto('/en/tools/pdf-to-html/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('pdf-html-preview')).toContainText('Bufuverter Local PDF Sample');
 
   // 5. Extract Embedded PDF Images
-  await page.goto('/tools/pdf-images/');
+  await page.goto('/en/tools/pdf-images/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('extracted-images-summary')).toContainText('Found');
 
   // 6. Images to PDF
-  await page.goto('/tools/images-to-pdf/');
+  await page.goto('/en/tools/images-to-pdf/');
   await page.getByRole('button', { name: 'Load Sample Images', exact: true }).first().click();
   await expect(page.getByTestId('pdf-result-summary')).toContainText('3 pages');
 
   // 7. Markdown to PDF
-  await page.goto('/tools/markdown-to-pdf/');
+  await page.goto('/en/tools/markdown-to-pdf/');
   await expect(page.getByTestId('markup-html-preview')).toContainText('Bufuverter Markdown to PDF');
   await expect(page.getByTestId('pdf-result-summary')).toBeVisible();
 
   // 8. DOCX to PDF & PPTX to PDF
-  await page.goto('/tools/docx-to-pdf/');
+  await page.goto('/en/tools/docx-to-pdf/');
   await page.getByRole('button', { name: 'Load Sample DOCX', exact: true }).first().click();
   await expect(page.getByTestId('docx-html-preview')).toContainText(
     'Bufuverter Quarterly Architecture Brief'
   );
   await expect(page.getByTestId('pdf-result-summary')).toBeVisible();
 
-  await page.goto('/tools/pptx-to-pdf/');
+  await page.goto('/en/tools/pptx-to-pdf/');
   await page.getByRole('button', { name: 'Load Sample PPTX', exact: true }).first().click();
   await expect(page.getByTestId('pdf-result-summary')).toContainText('3 pages');
 
@@ -102,7 +102,7 @@ test('M9.2 serves all 14 pdf conversion routes HTTP 200 and processes PDF/images
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/html-to-pdf/');
+  const offlineRes = await page.goto('/en/tools/html-to-pdf/');
   expect(offlineRes?.status()).toBe(200);
   await expect(page.getByTestId('markup-html-preview')).toContainText('HTML to PDF Local Typesetter');
   await expect(page.getByTestId('pdf-result-summary')).toBeVisible();

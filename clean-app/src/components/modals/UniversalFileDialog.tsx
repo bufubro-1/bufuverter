@@ -118,7 +118,7 @@ export function UniversalFileDialog({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close file router"
+            aria-label={t('dialogs.close')}
             className="p-1.5 bg-white text-[#111111] border-2 border-[#111111] rounded cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />

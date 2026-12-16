@@ -90,7 +90,7 @@ export function FavoritesPage({ onNavigate }: FavoritesPageProps) {
                   onClick={() => onNavigate(`/tools/${slug}/`)}
                   className="inline-flex items-center gap-1 text-xs font-extrabold hover:underline cursor-pointer self-end"
                 >
-                  <span>Open</span>
+                  <span>{t('toolShell.open')}</span>
                   <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                 </button>
               </div>

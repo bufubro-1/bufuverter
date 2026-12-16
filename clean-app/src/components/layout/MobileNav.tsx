@@ -46,7 +46,7 @@ export function MobileNav({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close navigation menu"
+              aria-label={t('dialogs.close')}
               className="absolute top-2.5 end-2.5 z-20 p-1.5 bg-[var(--surface)] jk-tactile-sm cursor-pointer"
               style={{ borderRadius: 'var(--radius-sm)' }}
             >
@@ -65,7 +65,7 @@ export function MobileNav({
 
       {/* Mobile Bottom Quick Bar */}
       <nav
-        aria-label="Mobile quick navigation"
+        aria-label={t('nav.quickLabel')}
         className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--surface)] flex items-center justify-around py-1.5 px-2"
         style={{ borderBlockStart: 'var(--border)' }}
       >

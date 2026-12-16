@@ -21,7 +21,7 @@ const M41_SLUGS = [
   'url-encoder'
 ] as const;
 
-test('M4.1 serves all 18 developer tool routes HTTP 200 and processes real input-to-output offline', async ({
+test('M4.1 serves developer tool routes HTTP 200 and processes real input-to-output offline', async ({
   page,
   context
 }) => {
@@ -46,7 +46,7 @@ test('M4.1 serves all 18 developer tool routes HTTP 200 and processes real input
 
   // 1. Verify all 18 M4.1 tool routes return HTTP 200 and render interactive UI
   for (const slug of M41_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     if (slug === 'ascii-table') {
       await expect(page.getByLabel('Filter ASCII table')).toBeVisible();
@@ -59,26 +59,26 @@ test('M4.1 serves all 18 developer tool routes HTTP 200 and processes real input
   }
 
   // 2. Verify real input -> output transformations across representative M4.1 tools
-  await page.goto('/tools/base64/');
+  await page.goto('/en/tools/base64/');
   await page.locator('#m41-input').fill('Hello 🌍');
   await expect(page.locator('#m41-output')).toHaveValue('SGVsbG8g8J+MjQ==');
   await page.getByLabel('URL-safe (-_)').check();
   await page.getByLabel('No padding (=)').check();
   await expect(page.locator('#m41-output')).toHaveValue('SGVsbG8g8J-MjQ');
 
-  await page.goto('/tools/base64-decode/');
+  await page.goto('/en/tools/base64-decode/');
   await page.locator('#m41-input').fill('SGVsbG8g8J+MjQ==');
   await expect(page.locator('#m41-output')).toHaveValue('Hello 🌍');
   await page.locator('#m41-input').fill('!!!');
   await expect(page.getByRole('alert')).toContainText('Invalid Base64 characters');
 
-  await page.goto('/tools/url-encoder/');
+  await page.goto('/en/tools/url-encoder/');
   await page.locator('#m41-input').fill('hello world & café=🌍');
   await expect(page.locator('#m41-output')).toHaveValue('hello%20world%20%26%20caf%C3%A9%3D%F0%9F%8C%8D');
   await page.getByLabel('Space as +').check();
   await expect(page.locator('#m41-output')).toHaveValue('hello+world+%26+caf%C3%A9%3D%F0%9F%8C%8D');
 
-  await page.goto('/tools/ascii-table/');
+  await page.goto('/en/tools/ascii-table/');
   await expect(page.locator('tbody tr')).toHaveCount(128);
   await page.getByLabel('Filter ASCII table').fill('Latin Capital Letter A');
   await expect(page.locator('tbody tr')).toHaveCount(1);
@@ -88,7 +88,7 @@ test('M4.1 serves all 18 developer tool routes HTTP 200 and processes real input
   await page.getByRole('button', { name: 'Digit', exact: true }).click();
   await expect(page.locator('tbody tr')).toHaveCount(10);
 
-  await page.goto('/tools/unicode-inspector/');
+  await page.goto('/en/tools/unicode-inspector/');
   await page.locator('#unicode-inspect-input').fill('A🌍');
   await expect(page.locator('tbody tr')).toHaveCount(2);
   await expect(page.locator('tbody')).toContainText('U+0041');
@@ -99,19 +99,19 @@ test('M4.1 serves all 18 developer tool routes HTTP 200 and processes real input
   await page.getByLabel('Search Unicode symbol reference').fill('Euro');
   await expect(page.getByRole('button', { name: /Euro Sign/ })).toBeVisible();
 
-  await page.goto('/tools/morse-code/');
+  await page.goto('/en/tools/morse-code/');
   await page.locator('#m41-input').fill('SOS BUFUVERTER');
-  await expect(page.locator('#m41-output')).toHaveValue('... --- ... / .--- . .-.. .-.. -.-- -.- .. -');
+  await expect(page.locator('#m41-output')).toHaveValue('... --- ... / -... ..- ..-. ..- ...- . .-. - . .-.');
   await page.getByRole('button', { name: 'Swap' }).click();
   await expect(page.locator('#m41-output')).toHaveValue('SOS BUFUVERTER');
 
-  await page.goto('/tools/rot13/');
+  await page.goto('/en/tools/rot13/');
   await page.locator('#m41-input').fill('Hello, Secret World 123!');
   await expect(page.locator('#m41-output')).toHaveValue('Uryyb, Frperg Jbeyq 123!');
   await page.getByRole('button', { name: 'Swap' }).click();
   await expect(page.locator('#m41-output')).toHaveValue('Hello, Secret World 123!');
 
-  await page.goto('/tools/hex-encoder/');
+  await page.goto('/en/tools/hex-encoder/');
   await page.locator('#m41-input').fill('Aj');
   await expect(page.locator('#m41-output')).toHaveValue('41 6a');
   await page.getByLabel('Hex separator').selectOption('prefix');
@@ -125,7 +125,7 @@ test('M4.1 serves all 18 developer tool routes HTTP 200 and processes real input
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/base64/');
+  const offlineRes = await page.goto('/en/tools/base64/');
   expect(offlineRes?.status()).toBe(200);
   await page.locator('#m41-input').fill('Offline M4.1');
   await expect(page.locator('#m41-output')).toHaveValue('T2ZmbGluZSBNNC4x');

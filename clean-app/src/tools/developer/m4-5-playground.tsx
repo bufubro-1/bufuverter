@@ -16,7 +16,8 @@ import {
   Terminal
 } from 'lucide-react';
 import { useToolShell } from '../../components/shell/ToolShell';
-import { resolveAssetUrl } from '../../utils/assets';
+// srcDoc, not a URL: a sandboxed frame bypasses the service worker and would be blank offline.
+import playgroundFrame from './playground-frame.html?raw';
 import {
   PLAYGROUND_SAMPLES,
   buildCssPlaygroundDoc,
@@ -363,7 +364,7 @@ export function PlaygroundWorkspace({
               title={`${kind} sandboxed preview`}
               data-testid="m45-playground-iframe"
               sandbox="allow-scripts"
-              src={resolveAssetUrl('playground.html')}
+              srcDoc={playgroundFrame}
               className="w-full min-h-[300px] flex-1 bg-white border-0"
             />
           </div>

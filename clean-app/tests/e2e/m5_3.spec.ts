@@ -21,7 +21,7 @@ const M53_SLUGS = [
   'vat-calculator'
 ] as const;
 
-test('M5.3 serves all 18 finance & money calculator routes HTTP 200 and processes real calculations offline', async ({
+test('M5.3 serves finance & money calculator routes HTTP 200 and processes real calculations offline', async ({
   page,
   context
 }) => {
@@ -44,15 +44,15 @@ test('M5.3 serves all 18 finance & money calculator routes HTTP 200 and processe
     }
   });
 
-  // 1. Verify all 18 routes return HTTP 200 and render primary output
+  // 1. Verify all routes return HTTP 200 and render primary output
   for (const slug of M53_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.getByTestId('m53-primary-output')).toBeVisible();
   }
 
   // 2. Amount in words: INR lakh/crore + paise and USD
-  await page.goto('/tools/amount-in-words/');
+  await page.goto('/en/tools/amount-in-words/');
   await page.locator('#m53-words-currency').selectOption('INR');
   await page.locator('#m53-words-amount').fill('125000.75');
   await expect(page.getByTestId('m53-primary-output')).toContainText(
@@ -60,7 +60,7 @@ test('M5.3 serves all 18 finance & money calculator routes HTTP 200 and processe
   );
 
   // 3. Loan calculator: compute + amortization schedule + CSV download
-  await page.goto('/tools/loan-calculator/');
+  await page.goto('/en/tools/loan-calculator/');
   await page.locator('#m53-loan-principal').fill('100000');
   await page.locator('#m53-loan-rate').fill('6');
   await page.locator('#m53-loan-term').fill('10');
@@ -73,7 +73,7 @@ test('M5.3 serves all 18 finance & money calculator routes HTTP 200 and processe
   expect(csvDownload.suggestedFilename()).toContain('loan-calculator');
 
   // 4. VAT calculator: add & remove VAT
-  await page.goto('/tools/vat-calculator/');
+  await page.goto('/en/tools/vat-calculator/');
   await page.locator('#m53-vat-amount').fill('200');
   await page.locator('#m53-vat-rate').fill('20');
   await expect(page.getByTestId('m53-primary-output')).toContainText('$240.00');
@@ -88,7 +88,7 @@ test('M5.3 serves all 18 finance & money calculator routes HTTP 200 and processe
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/compound-interest/');
+  const offlineRes = await page.goto('/en/tools/compound-interest/');
   expect(offlineRes?.status()).toBe(200);
   await page.locator('#m53-ci-principal').fill('10000');
   await page.locator('#m53-ci-contrib').fill('0');

@@ -28,7 +28,7 @@ const M83_SLUGS = [
   'windows-window-frame'
 ] as const;
 
-test('M8.3 serves all 25 images tool routes HTTP 200 and processes studio/mockup/redact flows offline', async ({
+test('M8.3 serves images tool routes HTTP 200 and processes studio/mockup/redact flows offline', async ({
   page,
   context
 }) => {
@@ -51,62 +51,62 @@ test('M8.3 serves all 25 images tool routes HTTP 200 and processes studio/mockup
     }
   });
 
-  // 1. All 25 routes return HTTP 200 and render cleanly
+  // 1. all routes return HTTP 200 and render cleanly
   for (const slug of M83_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
   }
 
   // 2. Photo Editor Studio: Load Sample -> adjust -> verify canvas rendered
-  await page.goto('/tools/photo-editor/');
+  await page.goto('/en/tools/photo-editor/');
   await page.getByRole('button', { name: 'Load Sample', exact: true }).first().click();
   await expect(page.getByTestId('photo-editor-stage')).toBeVisible();
 
   // 3. Browser Mockup: Load Sample Screenshot -> edit URL -> canvas visible
-  await page.goto('/tools/browser-mockup/');
+  await page.goto('/en/tools/browser-mockup/');
   await page.getByRole('button', { name: 'Load Sample Screenshot', exact: true }).first().click();
   await expect(page.getByTestId('mockup-canvas')).toBeVisible();
   await page.getByLabel('Address bar URL', { exact: true }).fill('https://example.com/demo');
 
   // 4. Image Redact: Load Sample -> add sample redaction box -> verify box list
-  await page.goto('/tools/image-redact/');
+  await page.goto('/en/tools/image-redact/');
   await page.getByRole('button', { name: 'Load Sample', exact: true }).first().click();
   await page.getByRole('button', { name: 'Add Sample Redaction Box', exact: true }).click();
   await expect(page.getByTestId('redact-box-list')).toContainText('#1 solid');
 
   // 5. Favicon Generator & Text Favicon
-  await page.goto('/tools/favicon-generator/');
+  await page.goto('/en/tools/favicon-generator/');
   await page.getByRole('button', { name: 'Load Sample Icon', exact: true }).first().click();
   await expect(page.getByTestId('favicon-html-snippet')).toContainText('favicon.ico');
 
-  await page.goto('/tools/text-favicon/');
+  await page.goto('/en/tools/text-favicon/');
   await page.getByLabel('Favicon text or emoji', { exact: true }).fill('🚀');
   await expect(page.getByTestId('text-favicon-preview')).toBeVisible();
 
   // 6. Metadata & Remove Metadata & ASCII & Placeholder
-  await page.goto('/tools/image-metadata/');
+  await page.goto('/en/tools/image-metadata/');
   await page.getByRole('button', { name: 'Load Sample', exact: true }).first().click();
   await expect(page.getByTestId('metadata-report')).toContainText('PNG');
 
-  await page.goto('/tools/remove-metadata/');
+  await page.goto('/en/tools/remove-metadata/');
   await page.getByRole('button', { name: 'Load Sample', exact: true }).first().click();
   await expect(page.getByTestId('remove-metadata-report')).toContainText('STRIPPED CHUNKS');
 
-  await page.goto('/tools/image-to-ascii/');
+  await page.goto('/en/tools/image-to-ascii/');
   await page.getByRole('button', { name: 'Load Sample', exact: true }).first().click();
   await expect(page.getByTestId('ascii-output')).toBeVisible();
 
-  await page.goto('/tools/placeholder-image/');
+  await page.goto('/en/tools/placeholder-image/');
   await page.getByLabel('Placeholder label', { exact: true }).fill('HERO 800x450');
   await expect(page.getByTestId('placeholder-preview')).toBeVisible();
 
   // 7. Image Compare & Contact Sheet
-  await page.goto('/tools/image-compare/');
+  await page.goto('/en/tools/image-compare/');
   await page.getByRole('button', { name: 'Load Sample Pair', exact: true }).first().click();
   await expect(page.getByTestId('compare-stage')).toBeVisible();
 
-  await page.goto('/tools/contact-sheet/');
+  await page.goto('/en/tools/contact-sheet/');
   await page.getByRole('button', { name: 'Load Sample Images', exact: true }).first().click();
   await expect(page.getByTestId('stitch-canvas')).toBeVisible();
 
@@ -117,7 +117,7 @@ test('M8.3 serves all 25 images tool routes HTTP 200 and processes studio/mockup
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/screenshot-studio/');
+  const offlineRes = await page.goto('/en/tools/screenshot-studio/');
   expect(offlineRes?.status()).toBe(200);
   await page.getByRole('button', { name: 'Load Sample Screenshot', exact: true }).first().click();
   await expect(page.getByTestId('mockup-canvas')).toBeVisible();

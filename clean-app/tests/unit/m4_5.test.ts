@@ -280,7 +280,7 @@ describe('M4.5 React UI integration', () => {
     expect(iframe).not.toBeNull();
     expect(iframe.getAttribute('sandbox')).toBe('allow-scripts');
     expect(iframe.getAttribute('sandbox')).not.toContain('allow-same-origin');
-    expect(iframe.getAttribute('src')).toContain('playground.html');
+    expect(iframe.getAttribute('srcdoc')).toContain('bufuverter-playground-ready');
 
     const postMessageSpy = vi.fn();
     Object.defineProperty(iframe, 'contentWindow', {

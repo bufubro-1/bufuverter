@@ -31,7 +31,7 @@ export function useToolShell(): ToolShellContextValue {
 }
 
 class ToolErrorBoundary extends Component<
-  { children: ReactNode; slug: string },
+  { children: ReactNode; slug: string; title: string; resetLabel: string },
   { error: Error | null }
 > {
   state: { error: Error | null } = { error: null };
@@ -54,7 +54,7 @@ class ToolErrorBoundary extends Component<
     if (this.state.error) {
       return (
         <div className="p-6 jk-surface space-y-2">
-          <h2 className="text-base font-extrabold">Local execution error</h2>
+          <h2 className="text-base font-extrabold">{this.props.title}</h2>
           <p className="text-sm text-[var(--ink-muted)]">{this.state.error.message}</p>
           <button
             type="button"
@@ -62,7 +62,7 @@ class ToolErrorBoundary extends Component<
             className="px-3 py-1.5 text-xs font-bold bg-[var(--accent-yellow)] text-[#111111] jk-tactile-sm cursor-pointer"
             style={{ borderRadius: 'var(--radius-sm)' }}
           >
-            Reset workspace
+            {this.props.resetLabel}
           </button>
         </div>
       );
@@ -205,7 +205,11 @@ export function ToolShell({
       <div className="flex flex-col min-h-[calc(100vh-56px)]">
         {/* Interactive Workspace */}
         <section aria-label={meta.name} className="flex-1 p-3 sm:p-5">
-          <ToolErrorBoundary slug={tool.slug}>
+          <ToolErrorBoundary
+            slug={tool.slug}
+            title={t('toolShell.errorTitle')}
+            resetLabel={t('toolShell.errorReset')}
+          >
             {loadError ? (
               <div className="p-6 jk-surface space-y-2">
                 <h2 className="text-base font-extrabold">{t('toolShell.toolUnavailableTitle')}</h2>

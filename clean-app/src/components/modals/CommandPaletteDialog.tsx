@@ -150,7 +150,7 @@ export function CommandPaletteDialog({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close search"
+            aria-label={t('dialogs.close')}
             className="p-1 rounded hover:bg-[var(--surface)] cursor-pointer"
           >
             <X className="w-4 h-4" aria-hidden="true" />

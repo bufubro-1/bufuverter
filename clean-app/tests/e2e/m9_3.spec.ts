@@ -22,7 +22,7 @@ const M93_SLUGS = [
   'pdf-word-counter'
 ] as const;
 
-test('M9.3 serves all 19 pdf inspect/crypto/viewer routes HTTP 200 and runs interactive flows offline', async ({
+test('M9.3 serves pdf inspect/crypto/viewer routes HTTP 200 and runs interactive flows offline', async ({
   page,
   context
 }) => {
@@ -47,63 +47,63 @@ test('M9.3 serves all 19 pdf inspect/crypto/viewer routes HTTP 200 and runs inte
     }
   });
 
-  // 1. All 19 routes return HTTP 200 and render cleanly
+  // 1. all routes return HTTP 200 and render cleanly
   for (const slug of M93_SLUGS) {
-    const res = await page.goto(`/tools/${slug}/`);
+    const res = await page.goto(`/en/tools/${slug}/`);
     expect(res?.status()).toBe(200);
     await expect(page.locator('h1')).toBeVisible();
   }
 
   // 2. Protect PDF
-  await page.goto('/tools/pdf-protect/');
+  await page.goto('/en/tools/pdf-protect/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await page.getByRole('button', { name: 'Encrypt & Protect PDF', exact: true }).click();
   await expect(page.getByText('Encrypted (RC4-128)', { exact: true })).toBeVisible();
 
   // 3. Unlock PDF
-  await page.goto('/tools/pdf-unlock/');
+  await page.goto('/en/tools/pdf-unlock/');
   await page.getByRole('button', { name: 'Load Sample Encrypted PDF', exact: true }).first().click();
   await page.getByRole('button', { name: 'Unlock PDF', exact: true }).click();
   await expect(page.getByText('Decrypted & Unlocked', { exact: true })).toBeVisible();
 
   // 4. Change Password
-  await page.goto('/tools/pdf-change-password/');
+  await page.goto('/en/tools/pdf-change-password/');
   await page.getByRole('button', { name: 'Load Sample Encrypted PDF', exact: true }).first().click();
   await page.getByRole('button', { name: 'Change Password', exact: true }).click();
   await expect(page.getByText('Password Updated', { exact: true })).toBeVisible();
 
   // 5. Compress PDF (Lossless)
-  await page.goto('/tools/pdf-compress/');
+  await page.goto('/en/tools/pdf-compress/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await page.getByRole('button', { name: 'Lossless (Object Streams)', exact: true }).click();
   await page.getByRole('button', { name: 'Compress PDF', exact: true }).click();
   await expect(page.getByText('Size Delta', { exact: true })).toBeVisible();
 
   // 6. Remove Metadata
-  await page.goto('/tools/pdf-remove-metadata/');
+  await page.goto('/en/tools/pdf-remove-metadata/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await page.getByRole('button', { name: 'Remove All Metadata', exact: true }).click();
   await expect(page.getByText(/Stripped \d+ field/)).toBeVisible();
 
   // 7. Inspector & Compare
-  await page.goto('/tools/pdf-inspector/');
+  await page.goto('/en/tools/pdf-inspector/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByText('PDF Version', { exact: true })).toBeVisible();
 
-  await page.goto('/tools/pdf-compare/');
+  await page.goto('/en/tools/pdf-compare/');
   await page.getByRole('button', { name: 'Load Sample Pair', exact: true }).first().click();
   await expect(page.getByText('Added Lines', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Visual Pixel Diff', exact: true }).click();
   await expect(page.getByText('Pixel Diff', { exact: true })).toBeVisible();
 
   // 8. PDF Viewer & Presentation
-  await page.goto('/tools/pdf-viewer/');
+  await page.goto('/en/tools/pdf-viewer/');
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('pdf-viewer-page-1')).toBeVisible();
   await page.getByLabel('Search PDF text', { exact: true }).fill('Bufuverter');
   await expect(page.getByTestId('pdf-search-results')).toContainText('Found on');
 
-  await page.goto('/tools/pdf-presentation/');
+  await page.goto('/en/tools/pdf-presentation/');
   await page.getByRole('button', { name: 'Load Sample Deck', exact: true }).first().click();
   await expect(page.getByTestId('presentation-canvas')).toBeVisible();
   await expect(page.getByTestId('slide-counter')).toContainText('Slide 1 / 3');
@@ -115,7 +115,7 @@ test('M9.3 serves all 19 pdf inspect/crypto/viewer routes HTTP 200 and runs inte
     }
   });
   await context.setOffline(true);
-  const offlineRes = await page.goto('/tools/pdf-word-counter/');
+  const offlineRes = await page.goto('/en/tools/pdf-word-counter/');
   expect(offlineRes?.status()).toBe(200);
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByText('BUFUVERTER ENGINEERING REPORT').first()).toBeVisible();
