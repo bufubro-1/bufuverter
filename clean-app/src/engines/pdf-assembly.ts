@@ -987,23 +987,13 @@ export async function flattenPdfForms(bytes: Uint8Array): Promise<{
   flattenedFieldCount: number;
   hadForms: boolean;
 }> {
-  const doc = await loadEditablePdf(bytes);
-  let flattenedFieldCount = 0;
-  let hadForms = false;
-  try {
-    const form = doc.getForm();
-    const fields = form.getFields();
-    flattenedFieldCount = fields.length;
-    hadForms = flattenedFieldCount > 0;
-    if (hadForms) {
-      form.flatten();
-    }
-  } catch {
-    flattenedFieldCount = 0;
-    hadForms = false;
-  }
+  // Loaded on demand: the other page tools do not need the form code and its fonts.
+  const { fillPdfForm, openForm } = await import('./pdf-form');
+  const doc = await openForm(bytes);
+  const flattenedFieldCount = doc.getForm().getFields().length;
+  const hadForms = flattenedFieldCount > 0;
   return {
-    bytes: await doc.save(),
+    bytes: hadForms ? await fillPdfForm(bytes, {}, true) : await doc.save(),
     flattenedFieldCount,
     hadForms
   };

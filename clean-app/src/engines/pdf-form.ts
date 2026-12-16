@@ -48,7 +48,7 @@ const isHidden = (flags: number) => (flags & (2 | 32)) !== 0;
 const isButton = (field: PDFField): field is PDFCheckBox | PDFRadioGroup =>
   field instanceof PDFCheckBox || field instanceof PDFRadioGroup;
 
-async function openForm(bytes: Uint8Array): Promise<PDFDocument> {
+export async function openForm(bytes: Uint8Array): Promise<PDFDocument> {
   const doc = await loadEditablePdf(bytes);
   // Merging copies fields onto pages without listing them in the form. List them again, or they cannot be saved.
   const { acroForm } = doc.getForm();

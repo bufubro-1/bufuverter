@@ -3,7 +3,7 @@ import type { TextItem } from 'pdfjs-dist/types/src/display/api';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { extractPdfTextAndHtml } from '../../src/engines/pdf-convert';
 import { fillPdfForm, readPdfForm, type PdfFormValues, type PdfFormWidget } from '../../src/engines/pdf-form';
-import { mergePdfs } from '../../src/engines/pdf-assembly';
+import { flattenPdfForms, mergePdfs } from '../../src/engines/pdf-assembly';
 import { openPdfJsDocument, protectPdf } from '../../src/engines/pdf-inspect-crypto';
 
 beforeAll(async () => {
@@ -304,5 +304,62 @@ describe('filling a PDF form', () => {
     expect(stored.map((v) => v.decodeText())).toEqual(['TR']);
     expect(await valuesOf(out)).toContainEqual(['country', ['Türkiye']]);
     expect((await extractPdfTextAndHtml(await fill(out, { city: 'x' }, true))).plainText).toContain('Türkiye');
+  });
+});
+
+describe('Flatten PDF on the same forms', () => {
+  const dropOffDrawing = (doc: PDFDocument) => {
+    const tick = doc.getForm().getCheckBox('agree').acroField.getWidgets()[0].dict;
+    tick.lookup(PDFName.of('AP'), PDFDict).lookup(PDFName.of('N'), PDFDict).delete(PDFName.of('Off'));
+    tick.delete(PDFName.of('AS'));
+  };
+
+  it.each([
+    ['a check box that has no drawing for "off"', dropOffDrawing, 6],
+    ['an empty signature box', (doc: PDFDocument) => addSignature(doc), 7]
+  ])('flattens a form with %s', async (_, edit, count) => {
+    const out = await flattenPdfForms(await sampleForm(edit));
+    expect([out.hadForms, out.flattenedFieldCount]).toEqual([true, count]);
+    const doc = await PDFDocument.load(out.bytes);
+    expect(doc.getForm().getFields()).toHaveLength(0);
+    const annots = doc.getPage(0).node.Annots()?.asArray() ?? [];
+    expect(annots.filter((ref) => !doc.context.lookup(ref))).toEqual([]);
+    expect((await extractPdfTextAndHtml(out.bytes)).plainText).toContain('Ankara');
+  });
+
+  it('does not print hidden fields', async () => {
+    const input = await sampleForm((doc) => {
+      const form = doc.getForm();
+      form.getTextField('person.name').setText('Visible');
+      const city = form.getTextField('city');
+      form.updateFieldAppearances();
+      city.acroField.getWidgets()[0].dict.set(PDFName.of('F'), PDFNumber.of(2));
+    });
+    const text = (await extractPdfTextAndHtml((await flattenPdfForms(input)).bytes)).plainText;
+    expect(text).toContain('Visible');
+    expect(text).not.toContain('Ankara');
+  });
+
+  it('counts and flattens the fields of a form that went through Merge PDF', async () => {
+    const sample = await sampleForm();
+    const out = await flattenPdfForms(await mergePdfs([{ bytes: sample }, { bytes: sample }]));
+    expect([out.hadForms, out.flattenedFieldCount]).toEqual([true, 12]);
+    expect((await readPdfForm(out.bytes)).widgets).toEqual([]);
+  });
+
+  it('reports a form it cannot flatten instead of calling it a file without forms', async () => {
+    const input = await sampleForm((doc) => {
+      const { dict } = doc.getForm().getTextField('city').acroField.getWidgets()[0];
+      dict.delete(PDFName.of('P'));
+      doc.getPage(0).node.removeAnnot(doc.context.getObjectRef(dict)!);
+    });
+    await expect(flattenPdfForms(input).then((out) => out.hadForms)).rejects.toThrow('Could not find page');
+  });
+
+  it('leaves a file without forms as it is', async () => {
+    const doc = await PDFDocument.create();
+    doc.addPage();
+    const out = await flattenPdfForms(await doc.save());
+    expect([out.hadForms, out.flattenedFieldCount]).toEqual([false, 0]);
   });
 });
