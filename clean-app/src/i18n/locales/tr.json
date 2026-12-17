@@ -67,7 +67,7 @@
     "categoriesHeading": "Kategoriler",
     "popularHeading": "Öne çıkan araçlar",
     "headline": "İhtiyacınız olan araçlar, tarayıcınızda.",
-    "subcopy": "{count} araç doğrudan bu cihazda çalışır. Dosyalarınız hiçbir yere yüklenmez, internet olmadan da kullanabilirsiniz.",
+    "subcopy": "{count} araç. Neredeyse hepsi doğrudan bu cihazda, internet olmadan da çalışır. Dosyalarınız hiçbir yere yüklenmez.",
     "dropTitle": "Dosyanızı bırakın"
   },
   "pages": {
@@ -96,7 +96,7 @@
       "title": "Gizlilik",
       "subtitle": "Dosyalarınız bu tarayıcıda işlenir. Yükleme, istatistik veya izleyici yoktur.",
       "promiseTitle": "Dosyalarınız bu cihazdan çıkmaz",
-      "promiseBody": "Tek istisna HTTP Request Client aracıdır: Send'e bastığınızda isteğiniz yazdığınız adrese gider.",
+      "promiseBody": "İki araç, yalnızca düğmesine bastığınızda interneti kullanır. HTTP Request Client isteğinizi yazdığınız adrese gönderir. Video Downloader linki bu uygulamanın sunucusuna gönderir; sunucu videoyu indirir ve 30 dakika sonra siler.",
       "storageTitle": "Bu cihazda saklananlar",
       "storagePrefs": "Tema, dil ve kenar çubuğu tercihleri.",
       "storageHistory": "Favoriler ve açtığınız son 50 aracın adı. Dosya içerikleri saklanmaz.",
@@ -126,7 +126,7 @@
     },
     "about": {
       "title": "Hakkında",
-      "body": "Bufuverter, dosya ve metin araçlarından oluşan özel bir settir. Her şey bu tarayıcıda çalışır; sunucu yalnızca sayfaları gönderir.",
+      "body": "Bufuverter, dosya ve metin araçlarından oluşan özel bir settir. Uygulamanın sunucusunu kullanan Video Downloader dışında her şey bu tarayıcıda çalışır.",
       "licenseTitle": "Kaynak ve lisans",
       "licenseBody": "Vishal Arora'nın MIT lisanslı ToolBox projesi temel alınmıştır. Kategori listesi jellykit.dev'i izler. Bufuverter'in bu projelerle resmi bir bağı yoktur."
     }
@@ -2020,6 +2020,10 @@
     "pdf-watermark": {
       "aka": "PDF Filigranı",
       "shortDesc": "Sayfalara çapraz, ortalı veya döşeli yazı ya da resim filigranı ekleyin."
+    },
+    "video-downloader": {
+      "aka": "Video İndirici",
+      "shortDesc": "YouTube veya X linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
     }
   }
 }

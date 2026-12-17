@@ -253,7 +253,7 @@ export function ToolShell({
             />
             <span>{statusText || t('toolShell.statusReady')}</span>
           </span>
-          <span className="text-[var(--ink-muted)]">{t('toolShell.statusFooter')}</span>
+          {!tool.online && <span className="text-[var(--ink-muted)]">{t('toolShell.statusFooter')}</span>}
         </div>
 
         {/* Related tools */}

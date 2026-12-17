@@ -1,6 +1,6 @@
 # Bufuverter
 
-463 file, text and developer tools that run entirely in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline.
+464 file, text and developer tools that run in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline. One optional tool, Video Downloader, needs a small service on your server.
 
 ![Bufuverter home page](docs/screenshot.png)
 
@@ -13,7 +13,7 @@
 | Data | 25 | Format, validate and convert JSON, CSV and TSV |
 | Developer | 106 | Encoders, formatters, regex tester, JWT tools, playgrounds |
 | Text | 63 | Case conversion, word count, diff, Markdown |
-| Files | 13 | ZIP archives, hex viewer, batch rename, file comparison |
+| Files | 14 | ZIP archives, hex viewer, batch rename, file comparison, YouTube and X video download |
 | Utilities | 90 | Unit converters, calculators, timers, QR codes and barcodes |
 | Security | 21 | File encryption, password and key generators, TOTP, EXIF removal |
 
@@ -21,7 +21,7 @@ Some tools appear in more than one category.
 
 ## Features
 
-- **Private:** no uploads, accounts, analytics or external APIs. The only tool that contacts another server is HTTP Request Client, and only when you press Send.
+- **Private:** no uploads, accounts, analytics or external APIs. Two tools use the network, and only when you press their button: HTTP Request Client calls the address you typed, and Video Downloader sends the link to your own server, which fetches the video from YouTube or X.
 - **Offline:** a service worker stores the whole app (about 18 MB) on the first visit.
 - **Turkish and English:** the Turkish interface keeps tool names in English; controls inside the tools are in English in both languages. Generated PDFs support Turkish characters.
 - **Convenient:** search with <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, drop a file to see matching tools, save favorites, and switch between light and dark themes.
@@ -44,11 +44,11 @@ You only need Docker. Run these commands from the repository root.
 
 ## Self-host it
 
-The server only delivers static files, so a Raspberry Pi is enough. This setup publishes the app through Cloudflare Tunnel and limits access to an email allowlist, without opening any router ports.
+The server delivers static files and runs the small download service, so a Raspberry Pi is enough. This setup publishes the app through Cloudflare Tunnel and limits access to an email allowlist, without opening any router ports.
 
 You need a domain on Cloudflare and a dashboard-managed `cloudflared` tunnel running on the server with host networking.
 
-1. Put `compose.yaml`, `Caddyfile` and the built `dist-web/` folder in one directory on the server, then start it there:
+1. Put `compose.yaml`, `Caddyfile`, the `downloader/` folder and the built `dist-web/` folder in one directory on the server, then start it there. The first start builds the download service, which needs about 1 GB of disk space and a 64-bit system:
 
    ```bash
    docker compose up -d
@@ -66,7 +66,7 @@ You need a domain on Cloudflare and a dashboard-managed `cloudflared` tunnel run
 
 ### Update
 
-Rebuild the app and copy the new files. The server does not need a restart.
+Rebuild the app and copy the new files. The server needs a restart only when `compose.yaml`, `Caddyfile` or `downloader/` changed: copy them too, then run `docker compose up -d --build --force-recreate`.
 
 ```bash
 rsync -a --delete clean-app/dist-web/ <server>:<app-directory>/dist-web/
@@ -81,6 +81,7 @@ Browsers load the new version on the next reload. Tabs that stay open show a not
 - **Protected PDFs** must go through Unlock PDF before editing.
 - **Excel to PDF** produces image-based pages, and **Word to PDF** does not preserve complex layouts.
 - **PDF to Word, Excel and Markdown** keep text, headings, lists and simple tables, but not images, bold or italic text, or exact layout. Scanned PDFs do not work because there is no OCR. Check converted tables before relying on them.
+- **Video Downloader** handles single public videos from YouTube and X, up to 1080p, 2 hours and 2 GB, one at a time. YouTube changes often; the service updates yt-dlp once a day before a download, but some videos can still fail. Downloading may be against the site's terms, so keep the app behind the email allowlist.
 - **Large files** are limited by the memory of your device.
 - **Removed users** cannot sign in again, but the copy cached in their browser keeps working.
 
@@ -98,6 +99,8 @@ Requires Node.js 22. Run these commands in `clean-app/`:
 
 The browser tests need Chromium (`npx playwright install chromium`).
 
+The download service has its own tests: run `python3 -m unittest` in `downloader/`.
+
 Built with React, TypeScript, Vite and Tailwind CSS. The conversion code is in `src/engines/`, the tool interfaces are in `src/tools/`, and the translations are in `src/i18n/`.
 
 ## License and credits
@@ -107,3 +110,5 @@ Released under the [MIT License](LICENSE). Bufuverter is based on [ToolBox](http
 The embedded Noto fonts are licensed under the [SIL Open Font License](clean-app/src/assets/fonts/OFL.txt).
 
 Unlock PDF uses [qpdf](https://github.com/qpdf/qpdf), licensed under the [Apache License 2.0](clean-app/public/licenses/qpdf.txt).
+
+Video Downloader uses [yt-dlp](https://github.com/yt-dlp/yt-dlp), [Deno](https://deno.com) and [FFmpeg](https://ffmpeg.org), which are installed when the service is built.

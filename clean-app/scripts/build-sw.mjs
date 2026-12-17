@@ -50,7 +50,8 @@ async function asset(request) {
 
 self.addEventListener('fetch', (event) => {
   const { request } = event;
-  if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return;
+  const { origin, pathname } = new URL(request.url);
+  if (request.method !== 'GET' || origin !== self.location.origin || pathname.startsWith('/api/')) return;
   event.respondWith(request.mode === 'navigate' ? page(request) : asset(request));
 });
 `;

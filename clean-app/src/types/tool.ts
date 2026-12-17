@@ -66,6 +66,8 @@ export interface ToolDefinition {
   accepts?: FileAcceptSpec;
   keywords: string[];
   featured?: boolean;
+  // Works through the server, so the "runs in this browser" footer would be wrong.
+  online?: boolean;
   load: () => Promise<{ default: ComponentType<ToolComponentProps> }>;
 }
 

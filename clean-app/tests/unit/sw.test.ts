@@ -92,6 +92,10 @@ describe('service worker', () => {
     expect(network).not.toHaveBeenCalled();
   });
 
+  it('leaves downloads to the browser, so a failed one is never saved as the cached shell', async () => {
+    expect(await request('/api/download/abc/file')).toBeUndefined();
+  });
+
   it('ignores other origins and non-GET requests', async () => {
     expect(await request('https://api.example.com/', 'cors')).toBeUndefined();
     expect(await request('/', 'cors', 'POST')).toBeUndefined();
