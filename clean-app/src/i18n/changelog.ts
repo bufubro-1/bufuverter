@@ -3,6 +3,14 @@ import type { LocaleCode } from '../types/tool';
 // Newest first.
 export const CHANGELOG: { version: string; date: string; notes: Record<LocaleCode, string[]> }[] = [
   {
+    version: '1.3.1',
+    date: '2026-12-17',
+    notes: {
+      tr: ['Ayarlar sayfasına sürüm numarası ve sürüm notları eklendi.'],
+      en: ['Added the version number and release notes to Settings.']
+    }
+  },
+  {
     version: '1.3.0',
     date: '2026-12-17',
     notes: {
