@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Monitor, Moon, Sun, Trash2 } from 'lucide-react';
 import type { LocaleCode, ThemeMode } from '../../types/tool';
 import { SUPPORTED_LOCALES, useT } from '../../i18n';
+import { CHANGELOG } from '../../i18n/changelog';
 import {
   clearAllLocalData,
   setSidebarCollapsed,
@@ -134,6 +135,28 @@ export function SettingsPage({ onChangeLocale }: SettingsPageProps) {
             <span className="jk-pill jk-pill-mint">{t('pages.settings.clearedNotice')}</span>
           )}
         </div>
+      </section>
+
+      {/* Version */}
+      <section className="p-5 sm:p-6 bg-[var(--surface)] jk-surface space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base font-extrabold">
+            {t('pages.settings.changelogTitle')}
+          </h2>
+          <span className="jk-pill">v{CHANGELOG[0].version}</span>
+        </div>
+        {CHANGELOG.map(({ version, date, notes }, i) => (
+          <details key={version} open={i === 0}>
+            <summary className="text-sm font-semibold cursor-pointer">
+              v{version} · {new Date(date).toLocaleDateString(locale, { dateStyle: 'long', timeZone: 'UTC' })}
+            </summary>
+            <ul className="mt-2 ps-8 list-disc space-y-1 text-sm text-[var(--ink-muted)]">
+              {notes[locale].map((note) => (
+                <li key={note}>{note}</li>
+              ))}
+            </ul>
+          </details>
+        ))}
       </section>
     </div>
   );

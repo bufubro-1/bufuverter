@@ -116,7 +116,8 @@
       "dataTitle": "Local Browser Data",
       "dataDesc": "Deletes preferences, favorites, and recent tools from this browser.",
       "clearDataBtn": "Clear All Local Data",
-      "clearedNotice": "Preferences, favorites, and recent tools have been deleted."
+      "clearedNotice": "Preferences, favorites, and recent tools have been deleted.",
+      "changelogTitle": "Version and release notes"
     },
     "notFound": {
       "title": "Page not found",

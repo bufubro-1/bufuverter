@@ -97,3 +97,21 @@ test('language and theme survive an offline reload', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('lang', 'en');
   await expect(page.locator('html')).toHaveAttribute('data-theme', theme!);
 });
+
+test.describe('west of UTC', () => {
+  test.use({ timezoneId: 'America/Los_Angeles' });
+
+  test('settings lists the release notes in the chosen language', async ({ page }) => {
+    for (const [path, date, note] of [
+      ['/settings/', '16 Aralık 2026', /İlk sürüm/],
+      ['/en/settings/', 'December 16, 2026', /First release/]
+    ] as const) {
+      await page.goto(path);
+      const first = page.locator('details', { hasText: 'v1.0.0' });
+      await expect(first.locator('summary')).toContainText(date);
+      await expect(first.getByText(note)).toBeHidden();
+      await first.locator('summary').click();
+      await expect(first.getByText(note)).toBeVisible();
+    }
+  });
+});

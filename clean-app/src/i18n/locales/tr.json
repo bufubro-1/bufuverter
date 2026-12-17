@@ -116,7 +116,8 @@
       "dataTitle": "Yerel veriler",
       "dataDesc": "Tercihleri, favorileri ve son kullanılanları bu tarayıcıdan siler.",
       "clearDataBtn": "Tüm yerel verileri sil",
-      "clearedNotice": "Tercihler, favoriler ve son kullanılanlar silindi."
+      "clearedNotice": "Tercihler, favoriler ve son kullanılanlar silindi.",
+      "changelogTitle": "Sürüm ve yenilikler"
     },
     "notFound": {
       "title": "Sayfa bulunamadı",
