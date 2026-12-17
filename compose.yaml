@@ -9,3 +9,12 @@ services:
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - ./dist-web:/srv:ro
+
+  # Video Downloader aracının servisi. Port açmaz; yalnızca Caddy ulaşır.
+  downloader:
+    build: ./downloader
+    container_name: bufuverter-downloader
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
