@@ -128,9 +128,19 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.call('GET', '/api/download/../../etc/passwd')[0].status, 404)
 
     def test_full_queue_is_refused(self):
-        with mock.patch.object(server, 'MAX_JOBS', 1):
-            self.start(YT)
-            self.assertEqual(self.call('POST', '/api/download', json.dumps({'url': YT, 'format': 'mp3'}))[0].status, 429)
+        body = json.dumps({'url': YT, 'format': 'mp3'})
+        with mock.patch.object(server, 'MAX_JOBS', 1), mock.patch.object(server, 'JOB_SECONDS', 1):
+            self.start('https://youtu.be/slow-slow-s')
+            self.assertEqual(self.call('POST', '/api/download', body)[0].status, 429)
+            time.sleep(1.5)
+            self.finish(YT)
+            self.finish(YT)  # A finished download must not take a place in the queue.
+
+    def test_low_disk_space_is_refused(self):
+        with mock.patch.object(server, 'MIN_FREE_BYTES', 2**62):
+            response, body = self.call('POST', '/api/download', json.dumps({'url': YT, 'format': 'mp4'}))
+        self.assertEqual(response.status, 507)
+        self.assertIn('disk space', body.decode())
 
 
 if __name__ == '__main__':

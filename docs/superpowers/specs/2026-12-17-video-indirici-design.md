@@ -1,6 +1,6 @@
 # Video Downloader: kısa tasarım
 
-Durum: onaylandı.
+Durum: kullanıcı kapsamı (YouTube ve X) seçip uygulanmasını istedi. Aşağıdaki sayısal sınırlar uygulayanın kararıdır.
 
 ## Amaç
 
@@ -18,7 +18,7 @@ Sisteme giriş izni olan birkaç kişi, YouTube veya X linki yapıştırıp vide
 
 - Sunucu yapıştırılan linki kullanmaz; içinden yalnızca video numarasını alıp adresi kendisi kurar. Başka siteye veya ev ağına istek gidemez.
 - yt-dlp'ye yalnızca YouTube ve X izinlidir. X gönderisi başka siteye link veriyorsa indirme reddedilir.
-- En çok 2 saat ve dosya başına 2 GB, sunucuda en çok 10 iş, iş başına en çok 30 dakika. Canlı yayın ve çalma listesi yok.
+- En çok 2 saat ve dosya başına 2 GB, kuyrukta en çok 10 iş, iş başına en çok 30 dakika. Sunucuda 4 GB'tan az boş yer varsa yeni iş alınmaz. Canlı yayın ve çalma listesi yok.
 - Servis dışarıya port açmaz, yönetici olmayan kullanıcıyla çalışır. Giriş kontrolü mevcut Cloudflare Access'tir.
 - Hesap veya çerez yok. Giriş isteyen videolar inmez ve nedeni ekranda yazar.
 

@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- YouTube and X only; 1080p H.264 MP4, 192 kbps MP3; 2 hours, 2 GB, 10 jobs, 30 minutes per job, files kept 30 minutes.
+- YouTube and X only; 1080p H.264 MP4, 192 kbps MP3; 2 hours, 2 GB, 10 waiting jobs, 4 GB free disk, 30 minutes per job, files kept 30 minutes.
 - No new npm or Python dependency besides `yt-dlp[default,deno]`.
 - Tool names stay English; Turkish gets `aka` and `shortDesc`.
 
@@ -29,7 +29,7 @@
 **Files:** Create `downloader/server.py`, `downloader/test_server.py`, `downloader/Dockerfile` · Modify `compose.yaml`, `Caddyfile`
 
 **Produces:**
-- `POST /api/download` with JSON `{url, format: "mp4"|"mp3"}` → 202 `{id}`; 400, 415 or 429 `{error}`
+- `POST /api/download` with JSON `{url, format: "mp4"|"mp3"}` → 202 `{id}`; 400, 415, 429 or 507 `{error}`
 - `GET /api/download/<id>` → `{status: "queued"|"running"|"done"|"error", error?}`; 404 `{error}`
 - `GET /api/download/<id>/file` → the file as an attachment
 

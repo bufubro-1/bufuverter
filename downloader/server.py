@@ -21,6 +21,8 @@ from urllib.parse import quote
 WORK = Path('/tmp/downloads')
 YT_DLP = ['yt-dlp']
 MAX_JOBS = 10
+# Room for one 2 GB video while its parts are merged.
+MIN_FREE_BYTES = 4 * 1024**3
 JOB_SECONDS = 30 * 60
 KEEP_SECONDS = 30 * 60
 UPDATE_SECONDS = 24 * 60 * 60
@@ -147,8 +149,10 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply(400, {'error': 'Invalid request.'})
         if not url or fmt not in ('mp4', 'mp3'):
             return self.reply(400, {'error': 'Paste a link to a single YouTube or X video.'})
-        if sum(job['status'] != 'error' for job in list(jobs.values())) >= MAX_JOBS:
+        if sum(job['status'] in ('queued', 'running') for job in list(jobs.values())) >= MAX_JOBS:
             return self.reply(429, {'error': 'Too many downloads right now. Try again in a few minutes.'})
+        if shutil.disk_usage(WORK.parent).free < MIN_FREE_BYTES:
+            return self.reply(507, {'error': 'The server is low on disk space. Try again in 30 minutes.'})
         job_id = secrets.token_urlsafe(16)
         jobs[job_id] = {'status': 'queued'}
         worker.submit(run, job_id, url, fmt)
