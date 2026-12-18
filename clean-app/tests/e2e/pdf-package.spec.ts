@@ -252,7 +252,7 @@ test('PDF Organizer does not add pages to a file that was opened meanwhile', asy
   await expect(cards).toHaveCount(2);
 });
 
-test('sideways phone photos stand upright in Watermark and Images to PDF', async ({ page }) => {
+test('sideways phone photos stand upright in Watermark and JPG to PDF', async ({ page }) => {
   await page.goto('/en/tools/pdf-watermark/');
   const url = await page.evaluate(() => {
     const canvas = document.createElement('canvas');
@@ -280,7 +280,7 @@ test('sideways phone photos stand upright in Watermark and Images to PDF', async
   await stamped.click();
   expect(await imageSizes(fs.readFileSync(await (await download).path()))).toEqual([['200', '300']]);
 
-  await page.goto('/en/tools/images-to-pdf/');
+  await page.goto('/en/tools/jpg-to-pdf/');
   await page.locator('main input[type=file]').first().setInputFiles(photo);
   expect(await imageSizes(await downloadFrom(page, /^Download/))).toEqual([['200', '300']]);
 });

@@ -2,6 +2,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { unzipSync } from 'fflate';
 import { PDFDocument } from 'pdf-lib';
 import TOOLS from '../../src/tools/pdf/batch-m9-2';
+import { getAllTools, searchTools } from '../../src/tools/registry';
+import { matchToolsForFile } from '../../src/state/file-handoff';
 import m92Locale from '../../src/i18n/tools/m9_2.json';
 import {
   convertDocxToPdf,
@@ -48,7 +50,15 @@ if (typeof promiseCtor.withResolvers !== 'function') {
 const EXPECTED_SLUGS = [
   'docx-to-pdf',
   'html-to-pdf',
-  'images-to-pdf',
+  'jpg-to-pdf',
+  'png-to-pdf',
+  'webp-to-pdf',
+  'gif-to-pdf',
+  'bmp-to-pdf',
+  'avif-to-pdf',
+  'svg-to-pdf',
+  'word-to-pdf',
+  'powerpoint-to-pdf',
   'markdown-to-pdf',
   'pdf-images',
   'pdf-screenshot',
@@ -69,8 +79,8 @@ beforeAll(async () => {
 });
 
 describe('M9.2 catalog and i18n registration', () => {
-  it('registers all 14 exact M9.2 pdf slugs with locale metadata', () => {
-    expect(TOOLS).toHaveLength(14);
+  it('registers all 22 exact M9.2 pdf slugs with locale metadata', () => {
+    expect(TOOLS).toHaveLength(22);
     const slugs = TOOLS.map((t) => t.slug).sort();
     expect(slugs).toEqual([...EXPECTED_SLUGS].sort());
 
@@ -212,5 +222,32 @@ describe('pdf-convert engine', () => {
     expect(extracted.bodyHtml).toContain('<h1>Bufuverter Local PDF Sample</h1>');
     expect(extracted.fullHtmlDocument).toContain('<title>Sample Extract</title>');
     expect(extracted.totalWords).toBeGreaterThan(15);
+  });
+});
+
+describe('X to PDF tools are easy to find', () => {
+  it.each([
+    ['jpeg to pdf', 'jpg-to-pdf'],
+    ['jpg to pdf', 'jpg-to-pdf'],
+    ['png to pdf', 'png-to-pdf'],
+    ['svg to pdf', 'svg-to-pdf'],
+    ['word to pdf', 'word-to-pdf'],
+    ['excel to pdf', 'excel-to-pdf'],
+    ['powerpoint to pdf', 'powerpoint-to-pdf'],
+    ['csv to pdf', 'csv-to-pdf']
+  ])('puts the named converter first when searching "%s"', (query, slug) => {
+    expect(searchTools(query)[0]?.slug).toBe(slug);
+  });
+
+  it('suggests JPG to PDF near the top when a JPEG is dropped', () => {
+    const detected = {
+      kind: 'jpeg',
+      mime: 'image/jpeg',
+      extension: 'jpg',
+      confidence: 'magic',
+      label: 'JPEG Image',
+      isText: false
+    } as const;
+    expect(matchToolsForFile(detected, getAllTools()).slice(0, 3).map((s) => s.slug)).toContain('jpg-to-pdf');
   });
 });

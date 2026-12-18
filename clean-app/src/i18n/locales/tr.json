@@ -1838,9 +1838,49 @@
       "aka": "HTML'den PDF'e",
       "shortDesc": "HTML başlık, liste ve kod bloklarını çok sayfalı PDF'e çevirin."
     },
-    "images-to-pdf": {
-      "aka": "Görsellerden PDF'e",
-      "shortDesc": "Görselleri sayfa boyutu, yön ve kenar boşluğu seçerek PDF yapın."
+    "jpg-to-pdf": {
+      "aka": "JPG'den PDF'e",
+      "shortDesc": "JPG fotoğraflarını sayfa boyutu, yön ve kenar boşluğu seçerek tek PDF'te birleştirin."
+    },
+    "png-to-pdf": {
+      "aka": "PNG'den PDF'e",
+      "shortDesc": "PNG görsellerini sayfa boyutu, yön ve kenar boşluğu seçerek tek PDF'te birleştirin."
+    },
+    "webp-to-pdf": {
+      "aka": "WebP'den PDF'e",
+      "shortDesc": "WebP görsellerini sayfa boyutu, yön ve kenar boşluğu seçerek tek PDF'te birleştirin."
+    },
+    "gif-to-pdf": {
+      "aka": "GIF'ten PDF'e",
+      "shortDesc": "GIF görsellerini sayfa boyutu, yön ve kenar boşluğu seçerek tek PDF'te birleştirin."
+    },
+    "bmp-to-pdf": {
+      "aka": "BMP'den PDF'e",
+      "shortDesc": "BMP görsellerini sayfa boyutu, yön ve kenar boşluğu seçerek tek PDF'te birleştirin."
+    },
+    "avif-to-pdf": {
+      "aka": "AVIF'ten PDF'e",
+      "shortDesc": "AVIF görsellerini sayfa boyutu, yön ve kenar boşluğu seçerek tek PDF'te birleştirin."
+    },
+    "svg-to-pdf": {
+      "aka": "SVG'den PDF'e",
+      "shortDesc": "SVG çizimlerini sayfa boyutu, yön ve kenar boşluğu seçerek tek PDF'te birleştirin."
+    },
+    "word-to-pdf": {
+      "aka": "Word'den PDF'e",
+      "shortDesc": "Word (.docx) belgesinin metnini PDF'e aktarın. Karmaşık sayfa düzeni birebir korunmaz."
+    },
+    "powerpoint-to-pdf": {
+      "aka": "PowerPoint'ten PDF'e",
+      "shortDesc": "PowerPoint (.pptx) slayt metinlerini ve notlarını PDF'e aktarın. Tasarım birebir korunmaz."
+    },
+    "excel-to-pdf": {
+      "aka": "Excel'den PDF'e",
+      "shortDesc": "Excel (.xlsx) tablolarını cihazınızda PDF'e çevirin."
+    },
+    "csv-to-pdf": {
+      "aka": "CSV'den PDF'e",
+      "shortDesc": "CSV tablolarını cihazınızda PDF'e çevirin."
     },
     "markdown-to-pdf": {
       "aka": "Markdown'dan PDF'e",
@@ -1903,7 +1943,7 @@
       "shortDesc": "Düz metni yazı tipi, kenar boşluğu ve satır aralığı seçerek PDF yapın."
     },
     "xlsx-to-pdf": {
-      "aka": "Excel'den PDF'e",
+      "aka": "XLSX'ten PDF'e",
       "shortDesc": "XLSX ve CSV tablolarını cihazınızda PDF'e çevirin."
     },
     "pdf-attachments": {

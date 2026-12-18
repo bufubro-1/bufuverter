@@ -33,13 +33,27 @@ interface QueuedImage {
   previewUrl: string;
 }
 
+export const IMAGE_TO_PDF_FORMATS = {
+  'jpg-to-pdf': { label: 'JPG', exts: ['jpg', 'jpeg'], accept: '.jpg,.jpeg,image/jpeg' },
+  'png-to-pdf': { label: 'PNG', exts: ['png'], accept: '.png,image/png' },
+  'webp-to-pdf': { label: 'WebP', exts: ['webp'], accept: '.webp,image/webp' },
+  'gif-to-pdf': { label: 'GIF', exts: ['gif'], accept: '.gif,image/gif' },
+  'bmp-to-pdf': { label: 'BMP', exts: ['bmp'], accept: '.bmp,image/bmp' },
+  'avif-to-pdf': { label: 'AVIF', exts: ['avif'], accept: '.avif,image/avif' },
+  'svg-to-pdf': { label: 'SVG', exts: ['svg'], accept: '.svg,image/svg+xml' }
+} as const;
+export type ImageToPdfSlug = keyof typeof IMAGE_TO_PDF_FORMATS;
+
 export function ImagesToPdfTool({
   initialFile,
-  onClearInitialFile
+  onClearInitialFile,
+  slug
 }: {
   initialFile?: File | null;
   onClearInitialFile?: () => void;
+  slug: ImageToPdfSlug;
 }) {
+  const format = IMAGE_TO_PDF_FORMATS[slug];
   const { setStatusText } = useToolShell();
   const inputRef = useRef<HTMLInputElement>(null);
   const handledInitialRef = useRef<File | null>(null);
@@ -93,10 +107,18 @@ export function ImagesToPdfTool({
   const addFiles = useCallback(
     async (files: File[]) => {
       setError(null);
+      const exts: readonly string[] = format.exts;
+      const accepted = files.filter((f) => exts.includes(f.name.split('.').pop()?.toLowerCase() ?? ''));
+      const rejected = files.filter((f) => !accepted.includes(f));
+      const rejectedMessage = `Only ${format.label} files are supported here: ${rejected.map((f) => f.name).join(', ')}`;
+      if (accepted.length === 0) {
+        if (rejected.length > 0) setError(rejectedMessage);
+        return;
+      }
       const next: QueuedImage[] = [];
-      for (const f of files) {
+      for (const f of accepted) {
         const bytes = await readFileBytes(f);
-        const mime = f.type || 'image/png';
+        const mime = f.type || `image/${format.exts[0] === 'jpg' ? 'jpeg' : format.exts[0] === 'svg' ? 'svg+xml' : format.exts[0]}`;
         next.push({
           id: `${f.name}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           name: f.name || 'image.png',
@@ -108,8 +130,9 @@ export function ImagesToPdfTool({
       const merged = [...itemsRef.current, ...next];
       setItems(merged);
       await buildPdf(merged, opts);
+      if (rejected.length > 0) setError(rejectedMessage);
     },
-    [buildPdf, opts]
+    [buildPdf, opts, format]
   );
 
   useEffect(() => {
@@ -162,8 +185,8 @@ export function ImagesToPdfTool({
         ref={inputRef}
         type="file"
         multiple
-        accept=".png,.jpg,.jpeg,.webp,.gif,.bmp,image/*"
-        aria-label="Choose image files"
+        accept={format.accept}
+        aria-label={`Choose ${format.label} files`}
         className="sr-only"
         onChange={(e) => {
           const list = Array.from(e.target.files ?? []);
@@ -181,7 +204,7 @@ export function ImagesToPdfTool({
           style={{ borderRadius: 'var(--radius-sm)' }}
         >
           <FilePlus2 className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>Add Images</span>
+          <span>Add {format.label} Files</span>
         </button>
 
         <button
@@ -257,7 +280,7 @@ export function ImagesToPdfTool({
 
       {items.length === 0 ? (
         <EmptyDropPrompt
-          title="Add PNG, JPG, WebP, GIF, or BMP images to combine into a PDF"
+          title={`Add ${format.label} images to combine into a PDF`}
           subtitle="All image decoding and PDF embedding runs locally in your browser."
           sampleLabel="Load Sample Images"
           onLoadSample={() => void loadSampleImages()}

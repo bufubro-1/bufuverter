@@ -289,6 +289,7 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
   ],
   png: [
     { slug: 'image-compress', category: 'images', reason: 'Compress PNG' },
+    { slug: 'png-to-pdf', category: 'pdf', reason: 'Convert PNG to PDF' },
     { slug: 'image-resize', category: 'images', reason: 'Resize image' },
     { slug: 'png-to-jpg', category: 'images', reason: 'Convert PNG to JPG' },
     { slug: 'png-to-webp', category: 'images', reason: 'Convert PNG to WebP' },
@@ -296,6 +297,7 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
   ],
   jpeg: [
     { slug: 'image-compress', category: 'images', reason: 'Compress JPEG' },
+    { slug: 'jpg-to-pdf', category: 'pdf', reason: 'Convert JPG to PDF' },
     { slug: 'jpg-to-png', category: 'images', reason: 'Convert JPG to PNG' },
     { slug: 'jpg-to-webp', category: 'images', reason: 'Convert JPG to WebP' },
     { slug: 'exif-viewer', category: 'security', reason: 'View EXIF metadata' },
@@ -303,23 +305,28 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
   ],
   gif: [
     { slug: 'gif-frames', category: 'images', reason: 'Extract GIF frames' },
+    { slug: 'gif-to-pdf', category: 'pdf', reason: 'Convert GIF to PDF' },
     { slug: 'gif-to-png', category: 'images', reason: 'Convert GIF to PNG' },
     { slug: 'image-resize', category: 'images', reason: 'Resize GIF' }
   ],
   webp: [
     { slug: 'webp-to-png', category: 'images', reason: 'Convert WebP to PNG' },
+    { slug: 'webp-to-pdf', category: 'pdf', reason: 'Convert WebP to PDF' },
     { slug: 'webp-to-jpg', category: 'images', reason: 'Convert WebP to JPG' },
     { slug: 'image-compress', category: 'images', reason: 'Compress WebP' }
   ],
   svg: [
-    { slug: 'svg-to-png', category: 'images', reason: 'Render SVG to PNG' }
+    { slug: 'svg-to-png', category: 'images', reason: 'Render SVG to PNG' },
+    { slug: 'svg-to-pdf', category: 'pdf', reason: 'Convert SVG to PDF' }
   ],
   avif: [
     { slug: 'avif-to-png', category: 'images', reason: 'Convert AVIF to PNG' },
+    { slug: 'avif-to-pdf', category: 'pdf', reason: 'Convert AVIF to PDF' },
     { slug: 'avif-to-jpg', category: 'images', reason: 'Convert AVIF to JPG' }
   ],
   bmp: [
     { slug: 'bmp-to-png', category: 'images', reason: 'Convert BMP to PNG' },
+    { slug: 'bmp-to-pdf', category: 'pdf', reason: 'Convert BMP to PDF' },
     { slug: 'image-convert', category: 'images', reason: 'Convert image format' }
   ],
   ico: [
@@ -351,6 +358,7 @@ const FALLBACK_RECOMMENDATIONS: Record<DetectedFileKind, Array<{ slug: string; c
   ],
   csv: [
     { slug: 'csv-studio', category: 'data', reason: 'Open in CSV Studio' },
+    { slug: 'csv-to-pdf', category: 'pdf', reason: 'Convert CSV to PDF' },
     { slug: 'csv-to-json', category: 'data', reason: 'Convert CSV to JSON' },
     { slug: 'csv-analyzer', category: 'data', reason: 'Analyze CSV columns' }
   ],

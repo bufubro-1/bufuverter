@@ -1,6 +1,6 @@
 # Bufuverter
 
-464 file, text and developer tools that run in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline. One optional tool, Video Downloader, needs a small service on your server.
+474 file, text and developer tools that run in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline. One optional tool, Video Downloader, needs a small service on your server.
 
 ![Bufuverter home page](docs/screenshot.png)
 

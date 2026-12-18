@@ -11,6 +11,7 @@ import {
   MarkupTextToPdfTool,
   PptxToPdfTool
 } from './m9-2-to-pdf';
+import type { ImageToPdfSlug } from './m9-2-to-pdf';
 
 export default function BatchM92Ui({
   tool,
@@ -79,9 +80,16 @@ export default function BatchM92Ui({
           onClearInitialFile={onClearInitialFile}
         />
       );
-    case 'images-to-pdf':
+    case 'jpg-to-pdf':
+    case 'png-to-pdf':
+    case 'webp-to-pdf':
+    case 'gif-to-pdf':
+    case 'bmp-to-pdf':
+    case 'avif-to-pdf':
+    case 'svg-to-pdf':
       return (
         <ImagesToPdfTool
+          slug={tool.slug as ImageToPdfSlug}
           initialFile={initialFile}
           onClearInitialFile={onClearInitialFile}
         />
@@ -110,6 +118,7 @@ export default function BatchM92Ui({
           onClearInitialFile={onClearInitialFile}
         />
       );
+    case 'word-to-pdf':
     case 'docx-to-pdf':
       return (
         <DocxToPdfTool
@@ -117,6 +126,7 @@ export default function BatchM92Ui({
           onClearInitialFile={onClearInitialFile}
         />
       );
+    case 'powerpoint-to-pdf':
     case 'pptx-to-pdf':
       return (
         <PptxToPdfTool

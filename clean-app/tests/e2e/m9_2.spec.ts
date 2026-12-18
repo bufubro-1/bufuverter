@@ -3,7 +3,15 @@ import { expect, test } from '@playwright/test';
 const M92_SLUGS = [
   'docx-to-pdf',
   'html-to-pdf',
-  'images-to-pdf',
+  'jpg-to-pdf',
+  'png-to-pdf',
+  'webp-to-pdf',
+  'gif-to-pdf',
+  'bmp-to-pdf',
+  'avif-to-pdf',
+  'svg-to-pdf',
+  'word-to-pdf',
+  'powerpoint-to-pdf',
   'markdown-to-pdf',
   'pdf-images',
   'pdf-screenshot',
@@ -73,10 +81,15 @@ test('M9.2 serves pdf conversion routes HTTP 200 and processes PDF/images/markup
   await page.getByRole('button', { name: 'Load Sample PDF', exact: true }).first().click();
   await expect(page.getByTestId('extracted-images-summary')).toContainText('Found');
 
-  // 6. Images to PDF
-  await page.goto('/en/tools/images-to-pdf/');
+  // 6. PNG to PDF
+  await page.goto('/en/tools/png-to-pdf/');
   await page.getByRole('button', { name: 'Load Sample Images', exact: true }).first().click();
   await expect(page.getByTestId('pdf-result-summary')).toContainText('3 pages');
+
+  // 6b. Each image tool takes only its own format
+  await page.goto('/en/tools/jpg-to-pdf/');
+  await page.locator('main input[type=file]').first().setInputFiles({ name: 'wrong.png', mimeType: 'image/png', buffer: Buffer.from([0x89, 0x50, 0x4e, 0x47]) });
+  await expect(page.getByText('Only JPG files are supported here: wrong.png')).toBeVisible();
 
   // 7. Markdown to PDF
   await page.goto('/en/tools/markdown-to-pdf/');

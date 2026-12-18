@@ -1,15 +1,35 @@
 {
+  "avif-to-pdf": {
+    "name": "AVIF to PDF Converter",
+    "shortDesc": "Combine one or more AVIF images into a PDF with custom page size, orientation, and margins."
+  },
+  "bmp-to-pdf": {
+    "name": "BMP to PDF Converter",
+    "shortDesc": "Combine one or more BMP images into a PDF with custom page size, orientation, and margins."
+  },
+  "csv-to-pdf": {
+    "name": "CSV to PDF Converter",
+    "shortDesc": "Turn CSV files into PDF tables on your device."
+  },
   "docx-to-pdf": {
     "name": "DOCX to PDF Converter",
     "shortDesc": "Parse Word (.docx) files locally via Mammoth and typeset styled multi-page PDFs in your browser."
+  },
+  "excel-to-pdf": {
+    "name": "Excel to PDF Converter",
+    "shortDesc": "Turn Excel (.xlsx) spreadsheets into PDF tables on your device."
+  },
+  "gif-to-pdf": {
+    "name": "GIF to PDF Converter",
+    "shortDesc": "Combine one or more GIF images into a PDF with custom page size, orientation, and margins."
   },
   "html-to-pdf": {
     "name": "HTML to PDF Converter",
     "shortDesc": "Sanitize HTML with DOMPurify and convert headings, lists, quotes, and code blocks into a multi-page PDF."
   },
-  "images-to-pdf": {
-    "name": "Images to PDF Converter",
-    "shortDesc": "Combine PNG, JPG, WebP, and other images into a multi-page PDF with custom page size, orientation, and margins."
+  "jpg-to-pdf": {
+    "name": "JPG to PDF Converter",
+    "shortDesc": "Combine one or more JPG images into a PDF with custom page size, orientation, and margins."
   },
   "markdown-to-pdf": {
     "name": "Markdown to PDF Converter",
@@ -23,6 +43,10 @@
     "name": "PDF Page Screenshot",
     "shortDesc": "Capture high-resolution PNG, JPG, or WebP snapshots of PDF pages at 1x, 2x, or 3x scale locally."
   },
+  "pdf-to-excel": {
+    "name": "PDF to Excel",
+    "shortDesc": "Turn PDF tables into an XLSX workbook with one sheet per page."
+  },
   "pdf-to-html": {
     "name": "PDF to HTML Converter",
     "shortDesc": "Reconstruct headings, paragraphs, and lists from PDF text positions into sanitized, downloadable HTML."
@@ -34,6 +58,10 @@
   "pdf-to-jpg": {
     "name": "PDF to JPG Converter",
     "shortDesc": "Convert PDF pages into compressed JPEG images with adjustable quality and 1x/2x/3x scale plus ZIP export."
+  },
+  "pdf-to-markdown": {
+    "name": "PDF to Markdown",
+    "shortDesc": "Turn PDF text, headings, lists and simple tables into Markdown."
   },
   "pdf-to-png": {
     "name": "PDF to PNG Converter",
@@ -47,28 +75,40 @@
     "name": "PDF to WebP Converter",
     "shortDesc": "Convert PDF pages into lightweight WebP images at 1x/2x/3x scale with quality control and ZIP archive export."
   },
+  "pdf-to-word": {
+    "name": "PDF to Word",
+    "shortDesc": "Turn PDF text, headings, lists and simple tables into an editable DOCX file. Images are left out."
+  },
+  "png-to-pdf": {
+    "name": "PNG to PDF Converter",
+    "shortDesc": "Combine one or more PNG images into a PDF with custom page size, orientation, and margins."
+  },
+  "powerpoint-to-pdf": {
+    "name": "PowerPoint to PDF Converter",
+    "shortDesc": "Turn PowerPoint (.pptx) slides and notes into PDFs on your device."
+  },
   "pptx-to-pdf": {
     "name": "PPTX to PDF Converter",
     "shortDesc": "Unzip PowerPoint (.pptx) decks locally, parse slide XML and speaker notes, and export 16:9 PDF slides."
+  },
+  "svg-to-pdf": {
+    "name": "SVG to PDF Converter",
+    "shortDesc": "Combine one or more SVG images into a PDF with custom page size, orientation, and margins."
   },
   "text-to-pdf": {
     "name": "Text to PDF Converter",
     "shortDesc": "Convert plain text into a paginated A4 or US Letter PDF with selectable fonts, margins, and line spacing."
   },
+  "webp-to-pdf": {
+    "name": "WebP to PDF Converter",
+    "shortDesc": "Combine one or more WebP images into a PDF with custom page size, orientation, and margins."
+  },
+  "word-to-pdf": {
+    "name": "Word to PDF Converter",
+    "shortDesc": "Turn Word (.docx) documents into PDFs on your device."
+  },
   "xlsx-to-pdf": {
-    "name": "Excel to PDF",
+    "name": "XLSX to PDF Converter",
     "shortDesc": "Convert XLSX and CSV spreadsheets to PDF on your device."
-  },
-  "pdf-to-word": {
-    "name": "PDF to Word",
-    "shortDesc": "Turn PDF text, headings, lists and simple tables into an editable DOCX file. Images are left out."
-  },
-  "pdf-to-excel": {
-    "name": "PDF to Excel",
-    "shortDesc": "Turn PDF tables into an XLSX workbook with one sheet per page."
-  },
-  "pdf-to-markdown": {
-    "name": "PDF to Markdown",
-    "shortDesc": "Turn PDF text, headings, lists and simple tables into Markdown."
   }
 }
