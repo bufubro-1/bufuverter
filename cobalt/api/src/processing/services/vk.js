@@ -126,7 +126,7 @@ export default async function ({ ownerId, videoId, accessKey, quality, subtitleL
     if (!url) return { error: "fetch.fail" };
 
     const fileMetadata = {
-        title: video.title.trim(),
+        title: video.title?.trim(),
     }
 
     let subtitles;
@@ -147,7 +147,7 @@ export default async function ({ ownerId, videoId, accessKey, quality, subtitleL
         filenameAttributes: {
             service: "vk",
             id: `${ownerId}_${videoId}${accessKey ? `_${accessKey}` : ''}`,
-            title: fileMetadata.title,
+            title: fileMetadata.title || video.description?.trim() || `vk_${ownerId}_${videoId}`,
             resolution: `${pickedQuality}p`,
             qualityLabel: `${pickedQuality}p`,
             extension: "mp4"
