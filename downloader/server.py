@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from http.client import HTTPException
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.error import HTTPError, URLError
+from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 
@@ -72,6 +72,7 @@ COBALT_DOMAINS = frozenset({
     'rutube.ru', 'snapchat.com', 'soundcloud.com', 'streamable.com', 'tiktok.com',
     'tumblr.com', 'twitch.tv', 'vimeo.com', 'vk.com', 'vk.ru', 'vkvideo.ru',
 })
+PINTEREST = re.compile(r'(?:[a-z0-9-]+\.)*pinterest\.(?:(?:co|com)\.[a-z]{2}|[a-z]{2,6})')
 
 COBALT_ERRORS = {
     'content.post.private': 'This post is from a private account.',
@@ -111,13 +112,15 @@ def cobalt_url(link):
     text = link.strip()
     if not text or any(ch <= ' ' for ch in text):
         return None
+    if '://' not in text:
+        text = 'https://' + text
     parsed = urlsplit(text)
     if parsed.scheme not in ('http', 'https') or '@' in parsed.netloc or ':' in parsed.netloc:
         return None
     host = (parsed.hostname or '').lower().removesuffix('.')
     if not host or host.startswith('.') or '..' in host or not re.fullmatch(r'[a-z0-9.-]+', host):
         return None
-    if not any(host == domain or host.endswith('.' + domain) for domain in COBALT_DOMAINS):
+    if not (any(host == domain or host.endswith('.' + domain) for domain in COBALT_DOMAINS) or PINTEREST.fullmatch(host)):
         return None
     return f'https://{host}{parsed.path}' + (f'?{parsed.query}' if parsed.query else '')
 
@@ -216,7 +219,7 @@ def from_cobalt(url, fmt, folder):
             raise RuntimeError('The download service is not answering. Try again later.') from error
         finally:
             error.close()
-    except (URLError, HTTPException, OSError, ValueError) as error:
+    except (OSError, HTTPException, ValueError) as error:
         fail_network(error)
 
     if not isinstance(data, dict):
@@ -272,7 +275,7 @@ def from_cobalt(url, fmt, folder):
                     if total > MAX_BYTES:
                         raise RuntimeError('This video is larger than 2 GB.')
                     dest.write(chunk)
-    except (URLError, HTTPException, TimeoutError, ConnectionError) as error:
+    except (OSError, HTTPException) as error:
         fail_network(error)
     if total == 0:
         raise RuntimeError('The site sent an empty file. Try again later.')

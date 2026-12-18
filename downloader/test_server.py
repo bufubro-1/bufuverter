@@ -1,5 +1,6 @@
 import http.client
 import json
+import ssl
 import sys
 import tempfile
 import threading
@@ -69,6 +70,11 @@ class LinkTest(unittest.TestCase):
             ('https://v.redd.it/abc123', 'https://v.redd.it/abc123'),
             ('https://fb.watch/abc123/', 'https://fb.watch/abc123/'),
             ('https://b23.tv/abc123', 'https://b23.tv/abc123'),
+            ('instagram.com/reel/abc/', 'https://instagram.com/reel/abc/'),
+            ('www.tiktok.com/@a/video/1', 'https://www.tiktok.com/@a/video/1'),
+            ('https://pinterest.ca/pin/1/', 'https://pinterest.ca/pin/1/'),
+            ('https://www.pinterest.co.uk/pin/1/', 'https://www.pinterest.co.uk/pin/1/'),
+            ('https://pinterest.com.tr/pin/1/', 'https://pinterest.com.tr/pin/1/'),
         ]
         for raw, expected in cases:
             self.assertEqual(server.cobalt_url(raw), expected, raw)
@@ -83,6 +89,9 @@ class LinkTest(unittest.TestCase):
             'file:///etc/passwd',
             'http://127.0.0.1/',
             'https://notinstagram.com/reel/x',
+            'evil.test/instagram.com',
+            'https://pinterest.evil.test.com/pin/1/',
+            'https://notpinterest.ca/pin/1/',
             YT,
             'https://youtu.be/aqz-KE-bpKQ',
             'https://x.com/user/status/123',
@@ -337,6 +346,15 @@ class ApiTest(unittest.TestCase):
             _, state = self.finish('https://www.instagram.com/reel/slow/')
         self.assertEqual(state['status'], 'error')
         self.assertIn('too long', state['error'])
+
+        real_urlopen = server.urlopen
+        def ssl_on_media(req, *args, **kwargs):
+            if isinstance(req, str):
+                raise ssl.SSLError('[SSL: CERTIFICATE_VERIFY_FAILED] cert failed')
+            return real_urlopen(req, *args, **kwargs)
+        with mock.patch.object(server, 'urlopen', ssl_on_media):
+            _, state = self.finish('https://www.instagram.com/reel/tunnel/')
+        self.assertEqual(state, {'status': 'error', 'error': 'The download service is not answering. Try again later.'})
 
         self.assertEqual(list(server.WORK.iterdir()), [])
 
