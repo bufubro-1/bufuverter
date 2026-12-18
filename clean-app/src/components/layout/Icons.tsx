@@ -7,6 +7,7 @@ import {
   Image as ImageIcon,
   Shield,
   Type,
+  Video,
   Wrench
 } from 'lucide-react';
 
@@ -34,5 +35,7 @@ export function CategoryIcon({
       return <Wrench className={className} aria-hidden="true" />;
     case 'security':
       return <Shield className={className} aria-hidden="true" />;
+    case 'video':
+      return <Video className={className} aria-hidden="true" />;
   }
 }

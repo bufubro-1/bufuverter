@@ -58,6 +58,10 @@
     "security": {
       "name": "Security",
       "description": "AES-256-GCM encryption, key pair generators, TOTP, password generators, and EXIF removal."
+    },
+    "video": {
+      "name": "Video",
+      "description": "Save videos and sound from YouTube, Instagram, TikTok, X and 17 more sites."
     }
   },
   "home": {
@@ -96,7 +100,7 @@
       "title": "Privacy",
       "subtitle": "Your files are processed in this browser. There are no uploads, analytics, or trackers.",
       "promiseTitle": "Your files never leave this device",
-      "promiseBody": "Two tools use the internet, and only when you press their button. HTTP Request Client sends your request to the address you typed. Video Downloader sends the link to this app's server, which fetches the video and deletes it after 30 minutes.",
+      "promiseBody": "Only HTTP Request Client and the Video tools use the internet, and only when you press their button. HTTP Request Client sends your request to the address you typed. The Video tools send the link to this app's server, which fetches the video and deletes it after 30 minutes.",
       "storageTitle": "What is stored on this device",
       "storagePrefs": "Theme, language, and sidebar preferences.",
       "storageHistory": "Favorites and the names of your last 50 opened tools. File contents are not stored.",
@@ -127,7 +131,7 @@
     },
     "about": {
       "title": "About",
-      "body": "Bufuverter is a private set of file and text tools. Everything runs in this browser except Video Downloader, which uses the app's server.",
+      "body": "Bufuverter is a private set of file and text tools. Everything runs in this browser except the Video tools, which use the app's server.",
       "licenseTitle": "Source and license",
       "licenseBody": "Based on ToolBox by Vishal Arora, used under the MIT License. The category list follows jellykit.dev. Bufuverter is not affiliated with either project."
     }

@@ -12,7 +12,8 @@ export const CATEGORY_IDS: readonly CategoryId[] = [
   'text',
   'files',
   'utilities',
-  'security'
+  'security',
+  'video'
 ] as const;
 
 const CATEGORY_SET = new Set<string>(CATEGORY_IDS);

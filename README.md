@@ -1,6 +1,6 @@
 # Bufuverter
 
-474 file, text and developer tools that run in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline. One optional tool, Video Downloader, needs a small service on your server.
+494 file, text and developer tools that run in your browser. Files are processed on your own device and never uploaded. After the first visit, the app also works offline. The optional Video tools (one video downloader per supported site) need a small service on your server.
 
 ![Bufuverter home page](docs/screenshot.png)
 
@@ -13,15 +13,16 @@
 | Data | 25 | Format, validate and convert JSON, CSV and TSV |
 | Developer | 106 | Encoders, formatters, regex tester, JWT tools, playgrounds |
 | Text | 63 | Case conversion, word count, diff, Markdown |
-| Files | 14 | ZIP archives, hex viewer, batch rename, file comparison, video download from YouTube, Instagram, TikTok and 18 more sites |
+| Files | 13 | ZIP archives, hex viewer, batch rename, file comparison |
 | Utilities | 90 | Unit converters, calculators, timers, QR codes and barcodes |
 | Security | 21 | File encryption, password and key generators, TOTP, EXIF removal |
+| Video | 21 | One downloader per site: YouTube, Instagram, TikTok, X and 17 more |
 
 Some tools appear in more than one category.
 
 ## Features
 
-- **Private:** no uploads, accounts, analytics or external APIs. Two tools use the network, and only when you press their button: HTTP Request Client calls the address you typed, and Video Downloader sends the link to your own server, which fetches the video from the site.
+- **Private:** no uploads, accounts, analytics or external APIs. Only HTTP Request Client and the Video tools use the network, and only when you press their button: HTTP Request Client calls the address you typed, and the video downloaders (one per supported site) send the link to your own server, which fetches the video from the site.
 - **Offline:** a service worker stores the whole app (about 18 MB) on the first visit.
 - **Turkish and English:** the Turkish interface keeps tool names in English; controls inside the tools are in English in both languages. Generated PDFs support Turkish characters.
 - **Convenient:** search with <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, drop a file to see matching tools, save favorites, and switch between light and dark themes.
@@ -91,7 +92,7 @@ Then copy `cobalt/` to the server and run `docker compose up -d --build --force-
 - **Protected PDFs** must go through Unlock PDF before editing.
 - **Excel to PDF** produces image-based pages, and **Word to PDF** does not preserve complex layouts.
 - **PDF to Word, Excel and Markdown** keep text, headings, lists and simple tables, but not images, bold or italic text, or exact layout. Scanned PDFs do not work because there is no OCR. Check converted tables before relying on them.
-- **Video Downloader** handles single public videos from supported sites, up to 1080p, 2 hours and 2 GB, one at a time (for posts with several items, the first video is saved). Sites change often; the service updates yt-dlp once a day before a download, but some videos can still fail. Downloading may be against the site's terms, so keep the app behind the email allowlist.
+- **The Video tools** handle single public videos from supported sites (one downloader per site), up to 1080p, 2 hours and 2 GB, one at a time (for posts with several items, the first video is saved). Sites change often; the service updates yt-dlp once a day before a download, but some videos can still fail. Downloading may be against the site's terms, so keep the app behind the email allowlist.
 - **Large files** are limited by the memory of your device.
 - **Removed users** cannot sign in again, but the copy cached in their browser keeps working.
 
@@ -123,4 +124,4 @@ The embedded Noto fonts are licensed under the [SIL Open Font License](clean-app
 
 Unlock PDF uses [qpdf](https://github.com/qpdf/qpdf), licensed under the [Apache License 2.0](clean-app/public/licenses/qpdf.txt).
 
-Video Downloader uses [yt-dlp](https://github.com/yt-dlp/yt-dlp), [Deno](https://deno.com) and [FFmpeg](https://ffmpeg.org), which are installed when the service is built.
+The Video tools use [yt-dlp](https://github.com/yt-dlp/yt-dlp), [Deno](https://deno.com) and [FFmpeg](https://ffmpeg.org), which are installed when the service is built.

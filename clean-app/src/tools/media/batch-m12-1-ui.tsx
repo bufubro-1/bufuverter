@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, Film, Music } from 'lucide-react';
 import { useToolShell } from '../../components/shell/ToolShell';
+import type { ToolComponentProps } from '../../types/tool';
+import { SITES } from './batch-m12-1';
+import type { Format } from './batch-m12-1';
 
-type Format = 'mp4' | 'mp3';
 type State =
   | { status: 'idle' | 'queued' | 'running' }
   | { status: 'done'; format: Format; href: string }
@@ -26,7 +28,11 @@ async function readJson(res: Response): Promise<{ id?: string; status?: string; 
   return res.json().catch(() => ({}));
 }
 
-export default function VideoDownloaderTool() {
+export default function VideoDownloaderTool({ tool }: ToolComponentProps) {
+  const entry = SITES.find((s) => s.slug === tool.slug);
+  if (!entry) throw new Error(`Unknown downloader tool: ${tool.slug}`);
+  const { site, example, formats } = entry;
+
   const { setStatusText } = useToolShell();
   const [link, setLink] = useState('');
   const [state, setState] = useState<State>({ status: 'idle' });
@@ -76,11 +82,11 @@ export default function VideoDownloaderTool() {
         className="p-4 jk-surface space-y-3"
         onSubmit={(e) => {
           e.preventDefault();
-          void start('mp4');
+          void start(formats[0]);
         }}
       >
         <div>
-          <label htmlFor="video-link" className="block text-xs font-extrabold mb-1">Video link</label>
+          <label htmlFor="video-link" className="block text-xs font-extrabold mb-1">{site} link</label>
           <input
             id="video-link"
             type="text"
@@ -89,43 +95,33 @@ export default function VideoDownloaderTool() {
             required
             value={link}
             onChange={(e) => setLink(e.target.value)}
-            placeholder="https://www.instagram.com/reel/... or a YouTube, TikTok, X link"
+            placeholder={example}
             className="jk-input text-sm"
           />
         </div>
         <div className="flex flex-wrap gap-2">
-          <button
-            type="submit"
-            disabled={busy || !link.trim()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--ink)] text-[var(--bg)] jk-tactile-sm cursor-pointer disabled:opacity-50"
-            style={{ borderRadius: 'var(--radius-sm)' }}
-          >
-            <Film className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Download MP4</span>
-          </button>
-          <button
-            type="button"
-            disabled={busy || !link.trim()}
-            onClick={() => void start('mp3')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold bg-[var(--surface)] jk-tactile-sm cursor-pointer disabled:opacity-50"
-            style={{ borderRadius: 'var(--radius-sm)' }}
-          >
-            <Music className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>Download MP3</span>
-          </button>
+          {formats.map((format, i) => {
+            const Icon = format === 'mp4' ? Film : Music;
+            return (
+              <button
+                key={format}
+                type={i === 0 ? 'submit' : 'button'}
+                disabled={busy || !link.trim()}
+                onClick={i === 0 ? undefined : () => void start(format)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-extrabold ${i === 0 ? 'bg-[var(--ink)] text-[var(--bg)]' : 'bg-[var(--surface)]'} jk-tactile-sm cursor-pointer disabled:opacity-50`}
+                style={{ borderRadius: 'var(--radius-sm)' }}
+              >
+                <Icon className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Download {format.toUpperCase()}</span>
+              </button>
+            );
+          })}
         </div>
         <p className="text-xs text-[var(--ink-muted)]">
-          The link goes to this app's server, which fetches the video from YouTube, X, Instagram, TikTok and 17 more
-          sites. Up to 1080p and 2 hours; no live streams, playlists or videos that need a login; for posts with several
-          items, the first video is saved. Only download videos you have the right to save.
+          {formats.includes('mp4')
+            ? `The link goes to this app's server, which fetches it from ${site}. Up to 1080p and 2 hours; no live streams, playlists or videos that need a login; for posts with several items, the first video is saved. Only download videos you have the right to save.`
+            : `The link goes to this app's server, which fetches the track from ${site}. Up to 2 hours; no live streams, playlists or tracks that need a login. Only download tracks you have the right to save.`}
         </p>
-        <details className="text-xs text-[var(--ink-muted)]">
-          <summary className="cursor-pointer">All 21 supported sites</summary>
-          <p className="mt-1">
-            YouTube, X, Instagram, TikTok, Bilibili, Bluesky, Dailymotion, Facebook, Loom, Newgrounds, OK.ru, Pinterest,
-            Reddit, Rutube, Snapchat, SoundCloud, Streamable, Tumblr, Twitch clips, Vimeo and VK.
-          </p>
-        </details>
       </form>
 
       <div role="status">

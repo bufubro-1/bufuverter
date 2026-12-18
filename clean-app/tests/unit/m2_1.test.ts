@@ -136,6 +136,7 @@ describe('M2.1 Router, Registry & i18n', () => {
       '/files/',
       '/utilities/',
       '/security/',
+      '/video/',
       '/recent/',
       '/favorites/',
       '/about/',

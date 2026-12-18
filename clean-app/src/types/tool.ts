@@ -8,7 +8,8 @@ export type CategoryId =
   | 'text'
   | 'files'
   | 'utilities'
-  | 'security';
+  | 'security'
+  | 'video';
 
 export type LocaleCode = 'tr' | 'en';
 

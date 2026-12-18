@@ -58,6 +58,10 @@
     "security": {
       "name": "Security",
       "description": "Dosya şifreleme, anahtar ve parola üretme, TOTP ve EXIF silme."
+    },
+    "video": {
+      "name": "Video",
+      "description": "YouTube, Instagram, TikTok, X ve 17 başka siteden video ve ses kaydedin."
     }
   },
   "home": {
@@ -96,7 +100,7 @@
       "title": "Gizlilik",
       "subtitle": "Dosyalarınız bu tarayıcıda işlenir. Yükleme, istatistik veya izleyici yoktur.",
       "promiseTitle": "Dosyalarınız bu cihazdan çıkmaz",
-      "promiseBody": "İki araç, yalnızca düğmesine bastığınızda interneti kullanır. HTTP Request Client isteğinizi yazdığınız adrese gönderir. Video Downloader linki bu uygulamanın sunucusuna gönderir; sunucu videoyu indirir ve 30 dakika sonra siler.",
+      "promiseBody": "Yalnızca HTTP Request Client ve Video araçları, düğmesine bastığınızda interneti kullanır. HTTP Request Client isteğinizi yazdığınız adrese gönderir. Video araçları linki bu uygulamanın sunucusuna gönderir; sunucu videoyu indirir ve 30 dakika sonra siler.",
       "storageTitle": "Bu cihazda saklananlar",
       "storagePrefs": "Tema, dil ve kenar çubuğu tercihleri.",
       "storageHistory": "Favoriler ve açtığınız son 50 aracın adı. Dosya içerikleri saklanmaz.",
@@ -127,7 +131,7 @@
     },
     "about": {
       "title": "Hakkında",
-      "body": "Bufuverter, dosya ve metin araçlarından oluşan özel bir settir. Uygulamanın sunucusunu kullanan Video Downloader dışında her şey bu tarayıcıda çalışır.",
+      "body": "Bufuverter, dosya ve metin araçlarından oluşan özel bir settir. Uygulamanın sunucusunu kullanan Video araçları dışında her şey bu tarayıcıda çalışır.",
       "licenseTitle": "Kaynak ve lisans",
       "licenseBody": "Vishal Arora'nın MIT lisanslı ToolBox projesi temel alınmıştır. Kategori listesi jellykit.dev'i izler. Bufuverter'in bu projelerle resmi bir bağı yoktur."
     }
@@ -2062,9 +2066,89 @@
       "aka": "PDF Filigranı",
       "shortDesc": "Sayfalara çapraz, ortalı veya döşeli yazı ya da resim filigranı ekleyin."
     },
-    "video-downloader": {
-      "aka": "Video İndirici",
-      "shortDesc": "YouTube, X, Instagram, TikTok veya başka bir video linki yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    "youtube-video-downloader": {
+      "aka": "YouTube Video İndirici",
+      "shortDesc": "YouTube linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "x-video-downloader": {
+      "aka": "X Video İndirici",
+      "shortDesc": "X linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "instagram-video-downloader": {
+      "aka": "Instagram Video İndirici",
+      "shortDesc": "Instagram linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "tiktok-video-downloader": {
+      "aka": "TikTok Video İndirici",
+      "shortDesc": "TikTok linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "facebook-video-downloader": {
+      "aka": "Facebook Video İndirici",
+      "shortDesc": "Facebook linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "reddit-video-downloader": {
+      "aka": "Reddit Video İndirici",
+      "shortDesc": "Reddit linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "vimeo-video-downloader": {
+      "aka": "Vimeo Video İndirici",
+      "shortDesc": "Vimeo linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "pinterest-video-downloader": {
+      "aka": "Pinterest Video İndirici",
+      "shortDesc": "Pinterest linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "twitch-video-downloader": {
+      "aka": "Twitch Video İndirici",
+      "shortDesc": "Twitch klip linkini yapıştırın; klibi MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "bilibili-video-downloader": {
+      "aka": "Bilibili Video İndirici",
+      "shortDesc": "Bilibili linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "bluesky-video-downloader": {
+      "aka": "Bluesky Video İndirici",
+      "shortDesc": "Bluesky linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "dailymotion-video-downloader": {
+      "aka": "Dailymotion Video İndirici",
+      "shortDesc": "Dailymotion linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "loom-video-downloader": {
+      "aka": "Loom Video İndirici",
+      "shortDesc": "Loom linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "newgrounds-video-downloader": {
+      "aka": "Newgrounds Video İndirici",
+      "shortDesc": "Newgrounds linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "ok-ru-video-downloader": {
+      "aka": "OK.ru Video İndirici",
+      "shortDesc": "OK.ru linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "rutube-video-downloader": {
+      "aka": "Rutube Video İndirici",
+      "shortDesc": "Rutube linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "snapchat-video-downloader": {
+      "aka": "Snapchat Video İndirici",
+      "shortDesc": "Snapchat linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "soundcloud-downloader": {
+      "aka": "SoundCloud İndirici",
+      "shortDesc": "SoundCloud linkini yapıştırın; parçayı MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "streamable-video-downloader": {
+      "aka": "Streamable Video İndirici",
+      "shortDesc": "Streamable linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "tumblr-video-downloader": {
+      "aka": "Tumblr Video İndirici",
+      "shortDesc": "Tumblr linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
+    },
+    "vk-video-downloader": {
+      "aka": "VK Video İndirici",
+      "shortDesc": "VK linkini yapıştırın; videoyu MP4, sesini MP3 olarak kaydedin. İnternet gerekir."
     }
   }
 }

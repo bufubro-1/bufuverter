@@ -1,6 +1,86 @@
 {
-  "video-downloader": {
-    "name": "Video Downloader",
-    "shortDesc": "Paste a YouTube, X, Instagram, TikTok or other video link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  "youtube-video-downloader": {
+    "name": "YouTube Video Downloader",
+    "shortDesc": "Paste a YouTube link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "x-video-downloader": {
+    "name": "X Video Downloader",
+    "shortDesc": "Paste an X link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "instagram-video-downloader": {
+    "name": "Instagram Video Downloader",
+    "shortDesc": "Paste an Instagram link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "tiktok-video-downloader": {
+    "name": "TikTok Video Downloader",
+    "shortDesc": "Paste a TikTok link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "facebook-video-downloader": {
+    "name": "Facebook Video Downloader",
+    "shortDesc": "Paste a Facebook link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "reddit-video-downloader": {
+    "name": "Reddit Video Downloader",
+    "shortDesc": "Paste a Reddit link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "vimeo-video-downloader": {
+    "name": "Vimeo Video Downloader",
+    "shortDesc": "Paste a Vimeo link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "pinterest-video-downloader": {
+    "name": "Pinterest Video Downloader",
+    "shortDesc": "Paste a Pinterest link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "twitch-video-downloader": {
+    "name": "Twitch Video Downloader",
+    "shortDesc": "Paste a Twitch clip link (clips only) and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "bilibili-video-downloader": {
+    "name": "Bilibili Video Downloader",
+    "shortDesc": "Paste a Bilibili link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "bluesky-video-downloader": {
+    "name": "Bluesky Video Downloader",
+    "shortDesc": "Paste a Bluesky link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "dailymotion-video-downloader": {
+    "name": "Dailymotion Video Downloader",
+    "shortDesc": "Paste a Dailymotion link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "loom-video-downloader": {
+    "name": "Loom Video Downloader",
+    "shortDesc": "Paste a Loom link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "newgrounds-video-downloader": {
+    "name": "Newgrounds Video Downloader",
+    "shortDesc": "Paste a Newgrounds link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "ok-ru-video-downloader": {
+    "name": "OK.ru Video Downloader",
+    "shortDesc": "Paste an OK.ru link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "rutube-video-downloader": {
+    "name": "Rutube Video Downloader",
+    "shortDesc": "Paste a Rutube link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "snapchat-video-downloader": {
+    "name": "Snapchat Video Downloader",
+    "shortDesc": "Paste a Snapchat link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "soundcloud-downloader": {
+    "name": "SoundCloud Downloader",
+    "shortDesc": "Paste a SoundCloud link and save the track as MP3. Needs an internet connection."
+  },
+  "streamable-video-downloader": {
+    "name": "Streamable Video Downloader",
+    "shortDesc": "Paste a Streamable link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "tumblr-video-downloader": {
+    "name": "Tumblr Video Downloader",
+    "shortDesc": "Paste a Tumblr link and save the video as MP4 or its sound as MP3. Needs an internet connection."
+  },
+  "vk-video-downloader": {
+    "name": "VK Video Downloader",
+    "shortDesc": "Paste a VK link and save the video as MP4 or its sound as MP3. Needs an internet connection."
   }
 }

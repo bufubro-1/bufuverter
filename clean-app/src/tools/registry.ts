@@ -9,7 +9,8 @@ export const CATEGORY_METAS: readonly CategoryMeta[] = [
   { id: 'text', accent: '#ffd84d', accentVar: 'var(--accent-yellow)', order: 5 },
   { id: 'files', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 6 },
   { id: 'utilities', accent: '#ffa94d', accentVar: 'var(--accent-orange)', order: 7 },
-  { id: 'security', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 8 }
+  { id: 'security', accent: '#6ee7b7', accentVar: 'var(--accent-mint)', order: 8 },
+  { id: 'video', accent: '#f4b9cb', accentVar: 'var(--accent-pink)', order: 9 }
 ] as const;
 
 const CATEGORY_MAP = new Map<CategoryId, CategoryMeta>(
