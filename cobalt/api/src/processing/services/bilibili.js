@@ -1,4 +1,4 @@
-import { env } from "../../config.js";
+import { env, genericUserAgent } from "../../config.js";
 import { resolveRedirectingURL } from "../url.js";
 
 // TO-DO: higher quality downloads (currently requires an account)
@@ -36,13 +36,44 @@ async function com_download(id, partId) {
         return { error: "fetch.fail" }
     }
 
-    if (!(html.includes('<script>window.__playinfo__=') && html.includes('"video_codecid"'))) {
-        return { error: "fetch.empty" };
+    let streamData;
+    if (html.includes('<script>window.__playinfo__=') && html.includes('"video_codecid"')) {
+        streamData = JSON.parse(
+            html.split('<script>window.__playinfo__=')[1].split('</script>')[0]
+        );
+    } else if (html.includes('window.__INITIAL_STATE__=')) {
+        const stateRaw = html.split('window.__INITIAL_STATE__=')[1]?.split(';(function()')[0];
+        let initialState;
+        try {
+            initialState = JSON.parse(stateRaw);
+        } catch {}
+
+        const videoData = initialState?.videoData;
+        const bvid = videoData?.bvid || initialState?.bvid;
+        const cid = (partId && videoData?.pages?.find(p => p.page === Number(partId))?.cid)
+            || videoData?.cid;
+
+        if (!bvid || !cid) {
+            return { error: "fetch.empty" };
+        }
+
+        const playUrl = new URL('https://api.bilibili.com/x/player/playurl');
+        playUrl.searchParams.set('bvid', bvid);
+        playUrl.searchParams.set('cid', cid);
+        playUrl.searchParams.set('fnval', '16');
+        playUrl.searchParams.set('qn', '64');
+
+        streamData = await fetch(playUrl, {
+            headers: {
+                "user-agent": genericUserAgent,
+                "referer": "https://www.bilibili.com/",
+            }
+        }).then(r => r.json()).catch(() => {});
     }
 
-    const streamData = JSON.parse(
-        html.split('<script>window.__playinfo__=')[1].split('</script>')[0]
-    );
+    if (!streamData?.data?.dash) {
+        return { error: "fetch.empty" };
+    }
 
     if (streamData.data.timelength > env.durationLimit * 1000) {
         return { error: "content.too_long" };
