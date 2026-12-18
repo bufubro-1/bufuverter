@@ -57,7 +57,9 @@ const findBestForPreset = (transcodings, preset) => {
                 return entry;
             }
 
-            inferior = entry;
+            if (!inferior || (entry.quality === 'sq' && inferior.quality !== 'sq')) {
+                inferior = entry;
+            }
         }
     }
 
@@ -108,7 +110,7 @@ export default async function(obj) {
         return { error: "content.paid" };
     }
 
-    if (!json.media?.transcodings || !json.media?.transcodings.length === 0) {
+    if (!json.media?.transcodings?.length) {
         return { error: "fetch.empty" };
     }
 
@@ -121,6 +123,14 @@ export default async function(obj) {
     if (mp3Media && (obj.format === "mp3" || !selectedStream)) {
         selectedStream = mp3Media;
         bestAudio = "mp3"
+    }
+
+    if (!selectedStream) {
+        const aacMedia = findBestForPreset(json.media.transcodings, "aac");
+        if (aacMedia) {
+            selectedStream = aacMedia;
+            bestAudio = "m4a";
+        }
     }
 
     if (!selectedStream) {
