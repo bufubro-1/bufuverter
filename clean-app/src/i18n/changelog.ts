@@ -3,6 +3,20 @@ import type { LocaleCode } from '../types/tool';
 // Newest first.
 export const CHANGELOG: { version: string; date: string; notes: Record<LocaleCode, string[]> }[] = [
   {
+    version: '1.5.1',
+    date: '2026-12-18',
+    notes: {
+      tr: [
+        'Yeni Video klasörü: YouTube, Instagram, TikTok, X ve 17 site için ayrı indirici. Video Downloader bunlarla değiştirildi.',
+        'SoundCloud Downloader parçaları MP3 olarak kaydeder.'
+      ],
+      en: [
+        'New Video folder: a separate downloader for YouTube, Instagram, TikTok, X and 17 more sites. They replace Video Downloader.',
+        'SoundCloud Downloader saves tracks as MP3.'
+      ]
+    }
+  },
+  {
     version: '1.5.0',
     date: '2026-12-18',
     notes: {
