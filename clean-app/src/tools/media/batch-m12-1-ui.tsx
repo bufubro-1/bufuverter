@@ -89,7 +89,7 @@ export default function VideoDownloaderTool() {
             required
             value={link}
             onChange={(e) => setLink(e.target.value)}
-            placeholder="https://www.youtube.com/watch?v=... or https://x.com/.../status/..."
+            placeholder="https://www.instagram.com/reel/... or a YouTube, TikTok, X link"
             className="jk-input text-sm"
           />
         </div>
@@ -115,9 +115,17 @@ export default function VideoDownloaderTool() {
           </button>
         </div>
         <p className="text-xs text-[var(--ink-muted)]">
-          The link goes to this app's server, which fetches the video from YouTube or X. Up to 1080p and 2 hours; no live
-          streams, playlists or videos that need a login. Only download videos you have the right to save.
+          The link goes to this app's server, which fetches the video from YouTube, X, Instagram, TikTok and 17 more
+          sites. Up to 1080p and 2 hours; no live streams, playlists or videos that need a login; for posts with several
+          items, the first video is saved. Only download videos you have the right to save.
         </p>
+        <details className="text-xs text-[var(--ink-muted)]">
+          <summary className="cursor-pointer">All 21 supported sites</summary>
+          <p className="mt-1">
+            YouTube, X, Instagram, TikTok, Bilibili, Bluesky, Dailymotion, Facebook, Loom, Newgrounds, OK.ru, Pinterest,
+            Reddit, Rutube, Snapchat, SoundCloud, Streamable, Tumblr, Twitch clips, Vimeo and VK.
+          </p>
+        </details>
       </form>
 
       <div role="status">

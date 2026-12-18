@@ -6,7 +6,10 @@ const TOOLS: readonly ToolDefinition[] = [
     category: 'files',
     milestone: 'M12.1',
     online: true,
-    keywords: ['video', 'download', 'youtube', 'shorts', 'twitter', 'x', 'mp4', 'mp3', 'link', 'music'],
+    keywords: [
+      'video', 'download', 'youtube', 'shorts', 'twitter', 'x', 'instagram', 'reels', 'tiktok',
+      'facebook', 'reddit', 'vimeo', 'pinterest', 'soundcloud', 'twitch', 'bluesky', 'mp4', 'mp3', 'link', 'music'
+    ],
     load: () => import('./batch-m12-1-ui')
   }
 ];

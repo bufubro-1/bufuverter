@@ -30,10 +30,10 @@ test('Video Downloader shows why a download failed', async ({ page }) => {
   const link = page.getByLabel('Video link');
   const alert = page.getByRole('alert');
 
-  await page.route('**/api/download', (route) => route.fulfill({ status: 400, json: { error: 'Paste a link to a single YouTube or X video.' } }));
+  await page.route('**/api/download', (route) => route.fulfill({ status: 400, json: { error: 'Paste a link to a single video from a supported site.' } }));
   await link.fill('https://example.com');
   await page.getByRole('button', { name: 'Download MP4' }).click();
-  await expect(alert).toHaveText('Paste a link to a single YouTube or X video.');
+  await expect(alert).toHaveText('Paste a link to a single video from a supported site.');
 
   // Caddy answers an empty 502 when the download service is not running.
   await page.route('**/api/download', (route) => route.fulfill({ status: 502, body: '' }));

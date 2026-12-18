@@ -13,7 +13,7 @@
 | Data | 25 | Format, validate and convert JSON, CSV and TSV |
 | Developer | 106 | Encoders, formatters, regex tester, JWT tools, playgrounds |
 | Text | 63 | Case conversion, word count, diff, Markdown |
-| Files | 14 | ZIP archives, hex viewer, batch rename, file comparison, YouTube and X video download |
+| Files | 14 | ZIP archives, hex viewer, batch rename, file comparison, video download from YouTube, Instagram, TikTok and 18 more sites |
 | Utilities | 90 | Unit converters, calculators, timers, QR codes and barcodes |
 | Security | 21 | File encryption, password and key generators, TOTP, EXIF removal |
 
@@ -21,7 +21,7 @@ Some tools appear in more than one category.
 
 ## Features
 
-- **Private:** no uploads, accounts, analytics or external APIs. Two tools use the network, and only when you press their button: HTTP Request Client calls the address you typed, and Video Downloader sends the link to your own server, which fetches the video from YouTube or X.
+- **Private:** no uploads, accounts, analytics or external APIs. Two tools use the network, and only when you press their button: HTTP Request Client calls the address you typed, and Video Downloader sends the link to your own server, which fetches the video from the site.
 - **Offline:** a service worker stores the whole app (about 18 MB) on the first visit.
 - **Turkish and English:** the Turkish interface keeps tool names in English; controls inside the tools are in English in both languages. Generated PDFs support Turkish characters.
 - **Convenient:** search with <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd>, drop a file to see matching tools, save favorites, and switch between light and dark themes.
@@ -48,7 +48,7 @@ The server delivers static files and runs the small download service, so a Raspb
 
 You need a domain on Cloudflare and a dashboard-managed `cloudflared` tunnel running on the server with host networking.
 
-1. Put `compose.yaml`, `Caddyfile`, the `downloader/` folder and the built `dist-web/` folder in one directory on the server, then start it there. The first start builds the download service, which needs about 1 GB of disk space and a 64-bit system:
+1. Put `compose.yaml`, `Caddyfile`, the `downloader/` and `cobalt/` folders and the built `dist-web/` folder in one directory on the server, then start it there. The first start builds both the download service and the cobalt service, which takes longer and needs about 2 GB of disk space in total on a 64-bit system:
 
    ```bash
    docker compose up -d
@@ -66,13 +66,23 @@ You need a domain on Cloudflare and a dashboard-managed `cloudflared` tunnel run
 
 ### Update
 
-Rebuild the app and copy the new files. The server needs a restart only when `compose.yaml`, `Caddyfile` or `downloader/` changed: copy them too, then run `docker compose up -d --build --force-recreate`.
+Rebuild the app and copy the new files. The server needs a restart only when `compose.yaml`, `Caddyfile`, `downloader/` or `cobalt/` changed: copy them too, then run `docker compose up -d --build --force-recreate`.
 
 ```bash
 rsync -a --delete clean-app/dist-web/ <server>:<app-directory>/dist-web/
 ```
 
 Browsers load the new version on the next reload. Tabs that stay open show a notice with a Reload button when you return to them.
+
+### Updating cobalt
+
+Pull upstream updates into the vendored `cobalt/` folder:
+
+```bash
+git subtree pull --prefix=cobalt https://github.com/imputnet/cobalt main --squash
+```
+
+Then copy `cobalt/` to the server and run `docker compose up -d --build --force-recreate`.
 
 ## Known limitations
 
@@ -81,7 +91,7 @@ Browsers load the new version on the next reload. Tabs that stay open show a not
 - **Protected PDFs** must go through Unlock PDF before editing.
 - **Excel to PDF** produces image-based pages, and **Word to PDF** does not preserve complex layouts.
 - **PDF to Word, Excel and Markdown** keep text, headings, lists and simple tables, but not images, bold or italic text, or exact layout. Scanned PDFs do not work because there is no OCR. Check converted tables before relying on them.
-- **Video Downloader** handles single public videos from YouTube and X, up to 1080p, 2 hours and 2 GB, one at a time. YouTube changes often; the service updates yt-dlp once a day before a download, but some videos can still fail. Downloading may be against the site's terms, so keep the app behind the email allowlist.
+- **Video Downloader** handles single public videos from supported sites, up to 1080p, 2 hours and 2 GB, one at a time (for posts with several items, the first video is saved). Sites change often; the service updates yt-dlp once a day before a download, but some videos can still fail. Downloading may be against the site's terms, so keep the app behind the email allowlist.
 - **Large files** are limited by the memory of your device.
 - **Removed users** cannot sign in again, but the copy cached in their browser keeps working.
 
@@ -105,7 +115,9 @@ Built with React, TypeScript, Vite and Tailwind CSS. The conversion code is in `
 
 ## License and credits
 
-Released under the [MIT License](LICENSE). Bufuverter is based on [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) by Vishal Arora, and its category list follows [jellykit.dev](https://jellykit.dev). It is not affiliated with either project.
+The app is released under the [MIT License](LICENSE). Bufuverter is based on [ToolBox](https://github.com/jellykitsite/jellykitsite.github.io) by Vishal Arora, and its category list follows [jellykit.dev](https://jellykit.dev). It is not affiliated with either project.
+
+The `cobalt/` folder is [cobalt](https://github.com/imputnet/cobalt) by imput, licensed under [AGPL-3.0](cobalt/LICENSE).
 
 The embedded Noto fonts are licensed under the [SIL Open Font License](clean-app/src/assets/fonts/OFL.txt).
 
