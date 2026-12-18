@@ -135,7 +135,7 @@ export default function instagram(obj) {
         return mediaInfo?.items?.[0];
     }
 
-    async function requestHTML(id, cookie) {
+    async function requestHTML(id, cookie, onPhotoFallback) {
         const data = await fetch(`https://www.instagram.com/p/${id}/embed/captioned/`, {
             headers: {
                 ...embedHeaders,
@@ -144,13 +144,29 @@ export default function instagram(obj) {
             dispatcher
         }).then(r => r.text()).catch(() => {});
 
-        let embedData = JSON.parse(data?.match(/"init",\[\],\[(.*?)\]\],/)[1]);
+        const embedMatch = data?.match(/"init",\[\],\[(.*?)\]\],/)?.[1];
+        if (!embedMatch) return false;
 
-        if (!embedData || !embedData?.contextJSON) return false;
+        const embedData = JSON.parse(embedMatch);
 
-        embedData = JSON.parse(embedData.contextJSON);
+        if (embedData?.contextJSON) {
+            const parsed = JSON.parse(embedData.contextJSON);
+            const media = parsed?.gql_data?.shortcode_media;
+            // Copyright-blocked video embeds omit video_url; let GraphQL fallbacks fetch the video
+            if (media?.is_video && !media?.video_url) return false;
+            return parsed;
+        }
 
-        return embedData;
+        if (
+            onPhotoFallback
+            && !embedData?.isSidecar
+            && !/EmbedVideo|VideoSpritePlayButton|WatchOnInstagram|GraphVideo|"is_video"\s*:\s*true/.test(data)
+        ) {
+            const img = data.match(/<img class="EmbeddedMediaImage"[^>]*?src="([^"]+)"/)?.[1];
+            if (img) onPhotoFallback(img.replaceAll('&amp;', '&'));
+        }
+
+        return false;
     }
 
     async function getGQLParams(id, cookie) {
@@ -180,6 +196,7 @@ export default function instagram(obj) {
         ].filter(a => a).join('; ');
 
         return {
+            mediaId: html.match(/"media_id":"(\d+)"/)?.[1],
             headers: {
                 'x-ig-app-id': webConfig?.appId || '936619743392459',
                 'X-FB-LSD': lsd,
@@ -212,8 +229,44 @@ export default function instagram(obj) {
         };
     }
 
-    async function requestGQL(id, cookie) {
-        const { headers, body } = await getGQLParams(id, cookie);
+    async function requestGQL(id, cookie, mediaId) {
+        const { mediaId: pageMediaId, headers, body } = await getGQLParams(id, cookie);
+        const pk = mediaId?.split('_')[0] || pageMediaId;
+
+        if (pk) {
+            const mediaReq = await fetch('https://www.instagram.com/api/graphql', {
+                method: 'POST',
+                dispatcher,
+                headers: {
+                    ...commonHeaders,
+                    ...headers,
+                    ...(cookie && { cookie }),
+                    'accept': '*/*',
+                    'origin': 'https://www.instagram.com',
+                    'referer': `https://www.instagram.com/p/${id}/`,
+                    'sec-fetch-dest': 'empty',
+                    'sec-fetch-mode': 'cors',
+                    'content-type': 'application/x-www-form-urlencoded',
+                    'X-FB-Friendly-Name': 'PolarisLoggedOutDesktopWWWPostRootContentQuery',
+                },
+                body: new URLSearchParams({
+                    ...body,
+                    fb_api_caller_class: 'RelayModern',
+                    fb_api_req_friendly_name: 'PolarisLoggedOutDesktopWWWPostRootContentQuery',
+                    variables: JSON.stringify({ media_id: pk }),
+                    server_timestamps: true,
+                    doc_id: '29422440010712451'
+                }).toString()
+            });
+
+            const media = await mediaReq.json()
+                .then(r => r?.data?.xig_polaris_media?.if_not_gated_logged_out)
+                .catch(() => null);
+
+            if (media?.video_versions || media?.image_versions2 || media?.carousel_media) {
+                return media;
+            }
+        }
 
         const req = await fetch('https://www.instagram.com/graphql/query', {
             method: 'POST',
@@ -221,7 +274,7 @@ export default function instagram(obj) {
             headers: {
                 ...embedHeaders,
                 ...headers,
-                cookie,
+                ...(cookie && { cookie }),
                 'content-type': 'application/x-www-form-urlencoded',
                 'X-FB-Friendly-Name': 'PolarisPostActionLoadPostQueryQuery',
             },
@@ -242,7 +295,7 @@ export default function instagram(obj) {
 
         return {
             gql_data: await req.json()
-                        .then(r => r.data)
+                        .then(r => r.data ?? null)
                         .catch(() => null)
         };
     }
@@ -349,7 +402,7 @@ export default function instagram(obj) {
             }
         }
 
-        if (shortcodeMedia?.display_url) {
+        if (shortcodeMedia?.display_url && !shortcodeMedia?.is_video) {
             return {
                 urls: shortcodeMedia.display_url,
                 isPhoto: true,
@@ -417,7 +470,8 @@ export default function instagram(obj) {
         const hasData = (data) => data
                                     && data.gql_data !== null
                                     && data?.gql_data?.xdt_shortcode_media !== null;
-        let data, result;
+        let data, result, embedPhoto;
+        const onPhotoFallback = (url) => { embedPhoto ??= url; };
         try {
             const cookie = getCookie('instagram');
 
@@ -437,13 +491,18 @@ export default function instagram(obj) {
             if (media_id && cookie && !hasData(data)) data = await requestMobileApi(media_id, { cookie });
 
             // html embed (no cookie, cookie)
-            if (!hasData(data)) data = await requestHTML(id);
-            if (!hasData(data) && cookie) data = await requestHTML(id, cookie);
+            if (!hasData(data)) data = await requestHTML(id, undefined, onPhotoFallback);
+            if (!hasData(data) && cookie) data = await requestHTML(id, cookie, onPhotoFallback);
 
             // web app graphql api (no cookie, cookie)
-            if (!hasData(data)) data = await requestGQL(id);
-            if (!hasData(data) && cookie) data = await requestGQL(id, cookie);
+            if (!hasData(data)) data = await requestGQL(id, undefined, media_id);
+            if (!hasData(data) && cookie) data = await requestGQL(id, cookie, media_id);
         } catch {}
+
+        // last resort for single-photo embeds when GraphQL is unavailable
+        if (!hasData(data) && embedPhoto) {
+            data = { gql_data: { shortcode_media: { display_url: embedPhoto } } };
+        }
 
         if (!hasData(data)) {
             return getErrorContext(id);
