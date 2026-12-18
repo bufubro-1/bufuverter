@@ -18,3 +18,15 @@ services:
     init: true
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
+
+  # YouTube ve X dışındaki siteler için cobalt API. Port açmaz; yalnızca downloader ulaşır.
+  cobalt:
+    build: ./cobalt
+    container_name: bufuverter-cobalt
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      API_URL: "http://cobalt:9000/"

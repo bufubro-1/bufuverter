@@ -5,7 +5,7 @@ import tempfile
 import threading
 import time
 import unittest
-from http.server import ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from unittest import mock
 
@@ -57,6 +57,115 @@ class LinkTest(unittest.TestCase):
         self.assertEqual(command[command.index('--use-extractors') + 1], 'youtube,twitter')
         self.assertEqual(command[-2:], ['--', YT])
 
+    def test_cobalt_url_accepts_supported_sites(self):
+        cases = [
+            (' https://www.instagram.com/reel/abc/?igsh=x#frag ', 'https://www.instagram.com/reel/abc/?igsh=x'),
+            ('https://vm.tiktok.com/ZMabc/', 'https://vm.tiktok.com/ZMabc/'),
+            ('https://www.tiktok.com/@a.b/video/123', 'https://www.tiktok.com/@a.b/video/123'),
+            ('https://www.reddit.com/r/python/comments/abc123/title/', 'https://www.reddit.com/r/python/comments/abc123/title/'),
+            ('http://vimeo.com./123', 'https://vimeo.com/123'),
+            ('https://pin.it/abc', 'https://pin.it/abc'),
+            ('https://bsky.app/profile/alice.bsky.social/post/3k2', 'https://bsky.app/profile/alice.bsky.social/post/3k2'),
+            ('https://v.redd.it/abc123', 'https://v.redd.it/abc123'),
+            ('https://fb.watch/abc123/', 'https://fb.watch/abc123/'),
+            ('https://b23.tv/abc123', 'https://b23.tv/abc123'),
+        ]
+        for raw, expected in cases:
+            self.assertEqual(server.cobalt_url(raw), expected, raw)
+
+    def test_cobalt_url_refuses_unsafe_or_yt_dlp_links(self):
+        for link in [
+            'instagram.com.evil.test/reel/x',
+            'https://instagram.com.evil.test/reel/x',
+            'https://tiktok.com@evil.test/x',
+            'https://evil.test/?u=https://vm.tiktok.com/x',
+            'https://www.instagram.com:8443/reel/x',
+            'file:///etc/passwd',
+            'http://127.0.0.1/',
+            'https://notinstagram.com/reel/x',
+            YT,
+            'https://youtu.be/aqz-KE-bpKQ',
+            'https://x.com/user/status/123',
+            'https://twitter.com/user/status/123',
+            None,
+            5,
+        ]:
+            self.assertIsNone(server.cobalt_url(link), link)
+
+
+class FakeCobalt(BaseHTTPRequestHandler):
+    def log_message(self, format, *args):
+        pass
+
+    def send_json(self, status, data):
+        body = json.dumps(data).encode()
+        self.send_response(status)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        assert self.headers.get('Accept') == 'application/json'
+        assert self.headers.get('Content-Type') == 'application/json'
+        body = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+        self.server.last_request = body
+        host, port = self.server.server_address
+        base = f'http://{host}:{port}'
+        url = body['url']
+        cdn = getattr(self.server, 'cdn_base', base)
+        if 'tunnel-ssrf' in url:
+            return self.send_json(200, {'status': 'tunnel', 'url': f'{cdn}/reel.mp4', 'filename': 'reel.mp4'})
+        if 'tunnel-empty' in url:
+            return self.send_json(200, {'status': 'tunnel', 'url': f'{base}/empty', 'filename': 'clip.mp3'})
+        if 'tunnel-jpg' in url:
+            return self.send_json(200, {'status': 'tunnel', 'url': f'{base}/media', 'filename': 'x.jpg'})
+        if 'tunnel-webm' in url:
+            return self.send_json(200, {'status': 'tunnel', 'url': f'{base}/media', 'filename': 'clip.webm'})
+        if 'tunnel' in url:
+            return self.send_json(200, {'status': 'tunnel', 'url': f'{base}/media', 'filename': '../reel.mp4'})
+        if 'picker-ssrf' in url:
+            return self.send_json(200, {
+                'status': 'picker',
+                'picker': [{'type': 'video', 'url': f'{cdn}/clip.mp4'}],
+            })
+        if 'picker-audio' in url:
+            return self.send_json(200, {
+                'status': 'picker',
+                'url': f'{base}/audio',
+                'picker': [{'type': 'photo', 'url': f'{base}/photo.jpg'}],
+            })
+        if 'picker-video' in url:
+            return self.send_json(200, {
+                'status': 'picker',
+                'picker': [
+                    {'type': 'photo', 'url': f'{cdn}/photo.jpg'},
+                    {'type': 'video', 'url': f'{cdn}/clip.mp4'},
+                ],
+            })
+        if 'picker-photo' in url:
+            return self.send_json(200, {
+                'status': 'picker',
+                'picker': [{'type': 'photo', 'url': f'{base}/photo.jpg'}],
+            })
+        if 'private' in url:
+            return self.send_json(400, {'status': 'error', 'error': {'code': 'error.api.content.post.private'}})
+        if 'slow' in url:
+            return self.send_json(200, {'status': 'tunnel', 'url': f'{base}/slow', 'filename': 'slow.mp4'})
+        return self.send_json(400, {'status': 'error', 'error': {'code': 'error.api.unknown'}})
+
+    def do_GET(self):
+        if self.path == '/slow':
+            time.sleep(2)
+        payload = b'' if self.path == '/empty' else b'cobalt-video'
+        try:
+            self.send_response(200)
+            self.send_header('Content-Length', str(len(payload)))
+            self.end_headers()
+            self.wfile.write(payload)
+        except ConnectionError:
+            pass
+
 
 class ApiTest(unittest.TestCase):
     def setUp(self):
@@ -86,8 +195,8 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(response.status, 202, body)
         return '/api/download/' + json.loads(body)['id']
 
-    def finish(self, link):
-        path = self.start(link)
+    def finish(self, link, fmt='mp4'):
+        path = self.start(link, fmt)
         for _ in range(200):
             state = json.loads(self.call('GET', path)[1])
             if state['status'] in ('done', 'error'):
@@ -141,6 +250,100 @@ class ApiTest(unittest.TestCase):
             response, body = self.call('POST', '/api/download', json.dumps({'url': YT, 'format': 'mp4'}))
         self.assertEqual(response.status, 507)
         self.assertIn('disk space', body.decode())
+
+    def start_cobalt(self):
+        cobalt = ThreadingHTTPServer(('127.0.0.1', 0), FakeCobalt)
+        cdn = ThreadingHTTPServer(('127.0.0.1', 0), FakeCobalt)
+        for srv in (cobalt, cdn):
+            threading.Thread(target=srv.serve_forever, daemon=True).start()
+            self.addCleanup(srv.server_close)
+            self.addCleanup(srv.shutdown)
+        cobalt.cdn_base = f'http://{cdn.server_address[0]}:{cdn.server_address[1]}'
+        host, port = cobalt.server_address
+        patch = mock.patch.object(server, 'COBALT', f'http://{host}:{port}/')
+        patch.start()
+        self.addCleanup(patch.stop)
+        return cobalt
+
+    def test_cobalt_tunnel_and_picker_downloads(self):
+        cobalt = self.start_cobalt()
+        update_mock = mock.Mock()
+        with mock.patch.object(server, 'update', update_mock):
+            path, state = self.finish('https://www.instagram.com/reel/tunnel/?igsh=x')
+            self.assertEqual(state, {'status': 'done'})
+            response, body = self.call('GET', path + '/file')
+            self.assertEqual((response.status, body), (200, b'cobalt-video'))
+            self.assertEqual(response.headers['Content-Type'], 'video/mp4')
+            self.assertIn("filename*=UTF-8''reel.mp4", response.headers['Content-Disposition'])
+            self.assertEqual(cobalt.last_request['downloadMode'], 'auto')
+            self.assertIs(cobalt.last_request['alwaysProxy'], True)
+
+            path, state = self.finish('https://www.instagram.com/reel/tunnel-webm/')
+            self.assertEqual(state, {'status': 'done'})
+            response, body = self.call('GET', path + '/file')
+            self.assertEqual((response.status, body), (200, b'cobalt-video'))
+            self.assertEqual(response.headers['Content-Type'], 'video/webm')
+
+            with mock.patch.object(server, 'is_public_https', return_value=True):
+                path, state = self.finish('https://www.instagram.com/p/picker-video/')
+            self.assertEqual(state, {'status': 'done'})
+            response, body = self.call('GET', path + '/file')
+            self.assertEqual((response.status, body), (200, b'cobalt-video'))
+            self.assertIn("filename*=UTF-8''clip.mp4", response.headers['Content-Disposition'])
+
+            path, state = self.finish('https://www.tiktok.com/@a.b/video/picker-audio', 'mp3')
+            self.assertEqual(state, {'status': 'done'})
+            self.assertEqual(cobalt.last_request['downloadMode'], 'audio')
+            response, body = self.call('GET', path + '/file')
+            self.assertEqual((response.status, body), (200, b'cobalt-video'))
+            self.assertEqual(response.headers['Content-Type'], 'audio/mpeg')
+
+            update_mock.assert_not_called()
+
+    def test_cobalt_errors_and_limits(self):
+        self.start_cobalt()
+        _, state = self.finish('https://www.instagram.com/reel/tunnel-empty/', 'mp3')
+        self.assertEqual(state, {'status': 'error', 'error': 'The site sent an empty file. Try again later.'})
+
+        _, state = self.finish('https://www.instagram.com/reel/tunnel-jpg/')
+        self.assertEqual(state, {'status': 'error', 'error': 'This post has no video.'})
+
+        _, state = self.finish('https://www.instagram.com/p/picker-photo/')
+        self.assertEqual(state, {'status': 'error', 'error': 'This post has no video.'})
+
+        _, state = self.finish('https://www.instagram.com/p/picker-video/', 'mp3')
+        self.assertEqual(state, {'status': 'error', 'error': 'This post has several items. Download it as MP4.'})
+
+        _, state = self.finish('https://www.instagram.com/p/picker-ssrf/')
+        self.assertEqual(state, {'status': 'error', 'error': 'The download service is not answering. Try again later.'})
+        self.assertFalse(server.is_public_https('https://127.0.0.1/clip.mp4'))
+
+        _, state = self.finish('https://www.instagram.com/reel/tunnel-ssrf/')
+        self.assertEqual(state, {'status': 'error', 'error': 'The download service is not answering. Try again later.'})
+
+        _, state = self.finish('https://www.instagram.com/p/private/')
+        self.assertEqual(state['status'], 'error')
+        self.assertIn('private', state['error'].lower())
+
+        _, state = self.finish('https://www.instagram.com/p/unknown/')
+        self.assertEqual(state, {'status': 'error', 'error': 'The site refused this link.'})
+
+        with mock.patch.object(server, 'MAX_BYTES', 4):
+            _, state = self.finish('https://www.instagram.com/reel/tunnel/')
+        self.assertEqual(state['status'], 'error')
+        self.assertIn('2 GB', state['error'])
+
+        with mock.patch.object(server, 'JOB_SECONDS', 0.3):
+            _, state = self.finish('https://www.instagram.com/reel/slow/')
+        self.assertEqual(state['status'], 'error')
+        self.assertIn('too long', state['error'])
+
+        self.assertEqual(list(server.WORK.iterdir()), [])
+
+    def test_bad_request_error_mentions_supported_site(self):
+        response, body = self.call('POST', '/api/download', '{"url": "http://127.0.0.1/", "format": "mp4"}')
+        self.assertEqual(response.status, 400)
+        self.assertEqual(json.loads(body)['error'], 'Paste a link to a single video from a supported site.')
 
 
 if __name__ == '__main__':
