@@ -3,6 +3,22 @@ import type { LocaleCode } from '../types/tool';
 // Newest first.
 export const CHANGELOG: { version: string; date: string; notes: Record<LocaleCode, string[]> }[] = [
   {
+    version: '1.4.0',
+    date: '2026-12-18',
+    notes: {
+      tr: [
+        "JPG, PNG, WebP, GIF, BMP, AVIF ve SVG to PDF ayrı araçlar oldu; Images to PDF kaldırıldı.",
+        "Word, PowerPoint, Excel ve CSV to PDF eklendi.",
+        "\"jpeg to pdf\" gibi aramalar doğru aracı buluyor; bırakılan görsellere PDF'e çevirme öneriliyor."
+      ],
+      en: [
+        'JPG, PNG, WebP, GIF, BMP, AVIF and SVG to PDF are now separate tools; Images to PDF was removed.',
+        'Added Word, PowerPoint, Excel and CSV to PDF.',
+        'Searches like "jpeg to pdf" find the right tool, and dropped images suggest converting to PDF.'
+      ]
+    }
+  },
+  {
     version: '1.3.1',
     date: '2026-12-17',
     notes: {
