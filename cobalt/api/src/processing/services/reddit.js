@@ -48,20 +48,86 @@ async function getAccessToken() {
     return access_token;
 }
 
+async function resolveFromDash(videoId, sourceId, dispatcher) {
+    const mpd = await fetch(`https://v.redd.it/${videoId}/DASHPlaylist.mpd`, {
+        dispatcher
+    }).then(r => r.ok ? r.text() : null).catch(() => {});
+
+    if (!mpd) return { error: "fetch.fail" };
+
+    const durMatch = mpd.match(/mediaPresentationDuration="PT(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?"/);
+    if (durMatch) {
+        const duration = Number(durMatch[1] || 0) * 3600 + Number(durMatch[2] || 0) * 60 + Number(durMatch[3] || 0);
+        if (duration > env.durationLimit) return { error: "content.too_long" };
+    }
+
+    let bestVideo, bestAudio;
+    for (const [, setAttrs, setBody] of mpd.matchAll(/<AdaptationSet\b([^>]*)>([\s\S]*?)<\/AdaptationSet>/g)) {
+        for (const [, repAttrs, baseUrl] of setBody.matchAll(/<Representation\b([^>]*)>[\s\S]*?<BaseURL>([^<]+)<\/BaseURL>[\s\S]*?<\/Representation>/g)) {
+            const bandwidth = Number(repAttrs.match(/bandwidth="(\d+)"/)?.[1] || 0);
+            const isAudio = /mimeType="audio/i.test(repAttrs) || /contentType="audio"|mimeType="audio/i.test(setAttrs);
+            const isVideo = !isAudio && (/mimeType="video/i.test(repAttrs) || /contentType="video"|mimeType="video/i.test(setAttrs));
+
+            if (isVideo && (!bestVideo || bandwidth > bestVideo.bandwidth)) {
+                bestVideo = { bandwidth, baseUrl };
+            } else if (isAudio && (!bestAudio || bandwidth > bestAudio.bandwidth)) {
+                bestAudio = { bandwidth, baseUrl };
+            }
+        }
+    }
+
+    if (!bestVideo) return { error: "fetch.empty" };
+
+    const video = `https://v.redd.it/${videoId}/${bestVideo.baseUrl}`;
+    if (!bestAudio) return {
+        typeId: "redirect",
+        urls: video
+    };
+
+    return {
+        typeId: "tunnel",
+        type: "merge",
+        urls: [video, `https://v.redd.it/${videoId}/${bestAudio.baseUrl}`],
+        audioFilename: `reddit_${sourceId}_audio`,
+        filename: `reddit_${sourceId}.mp4`
+    };
+}
+
+async function resolveFromEmbed(params, sourceId, headers, dispatcher) {
+    const path = params.sub
+        ? `r/${params.sub}/comments/${params.id}/`
+        : `r/all/comments/${params.id}/`;
+    const html = await fetch(`https://embed.reddit.com/${path}`, {
+        headers: { 'user-agent': headers['user-agent'] },
+        dispatcher
+    }).then(r => r.ok ? r.text() : null).catch(() => {});
+
+    if (!html) return { error: "fetch.fail" };
+
+    const gif = html.match(/https?:\/\/i\.redd\.it\/[a-zA-Z0-9]+\.gif/)?.[0];
+    if (gif) return {
+        typeId: "redirect",
+        urls: gif,
+        filename: `reddit_${sourceId}.gif`,
+    };
+
+    const videoId = html.match(/v\.redd\.it\/([a-zA-Z0-9]+)/)?.[1];
+    if (videoId) return resolveFromDash(videoId, sourceId, dispatcher);
+
+    return { error: "fetch.empty" };
+}
+
 export default async function(obj) {
     let params = obj;
     const accessToken = await getAccessToken();
     const headers = {
         'user-agent': genericUserAgent,
-        authorization: accessToken && `Bearer ${accessToken}`,
+        ...(accessToken && { authorization: `Bearer ${accessToken}` }),
         accept: 'application/json'
     };
 
     if (params.shortId) {
-        params = await resolveRedirectingURL(
-            `https://www.reddit.com/video/${params.shortId}`,
-            obj.dispatcher, headers
-        );
+        return resolveFromDash(params.shortId, params.shortId, obj.dispatcher);
     }
 
     if (!params.id && params.shareId) {
@@ -73,6 +139,13 @@ export default async function(obj) {
 
     if (!params?.id) return { error: "fetch.short_link" };
 
+    let sourceId;
+    if (params.sub || params.user) {
+        sourceId = `${String(params.sub || params.user).toLowerCase()}_${params.id}`;
+    } else {
+        sourceId = params.id;
+    }
+
     const url = new URL(`https://www.reddit.com/comments/${params.id}.json`);
 
     if (accessToken) url.hostname = 'oauth.reddit.com';
@@ -82,17 +155,10 @@ export default async function(obj) {
     ).then(r => r.json()).catch(() => {});
 
     if (!data || !Array.isArray(data)) {
-        return { error: "fetch.fail" }
+        return resolveFromEmbed(params, sourceId, headers, obj.dispatcher);
     }
 
     data = data[0]?.data?.children[0]?.data;
-
-    let sourceId;
-    if (params.sub || params.user) {
-        sourceId = `${String(params.sub || params.user).toLowerCase()}_${params.id}`;
-    } else {
-        sourceId = params.id;
-    }
 
     if (data?.url?.endsWith('.gif')) return {
         typeId: "redirect",
