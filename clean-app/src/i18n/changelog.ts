@@ -3,6 +3,20 @@ import type { LocaleCode } from '../types/tool';
 // Newest first.
 export const CHANGELOG: { version: string; date: string; notes: Record<LocaleCode, string[]> }[] = [
   {
+    version: '1.5.0',
+    date: '2026-12-18',
+    notes: {
+      tr: [
+        "Video Downloader artık Instagram, TikTok, Reddit, Vimeo, Facebook ve 14 siteden daha video indiriyor.",
+        "https:// olmadan yapıştırılan linkler de kabul ediliyor."
+      ],
+      en: [
+        'Video Downloader now saves videos from Instagram, TikTok, Reddit, Vimeo, Facebook and 14 more sites.',
+        'Links pasted without https:// are accepted too.'
+      ]
+    }
+  },
+  {
     version: '1.4.0',
     date: '2026-12-18',
     notes: {
