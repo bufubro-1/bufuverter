@@ -23,7 +23,10 @@ function transformObject(streamInfo, hlsObject) {
     }
 
     if (fullUrl.hostname !== '127.0.0.1') {
-        hlsObject.uri = createInternalStream(fullUrl.toString(), streamInfo);
+        hlsObject.uri = createInternalStream(fullUrl.toString(), {
+            ...streamInfo,
+            headers: streamInfo.baseHeaders ?? streamInfo.headers
+        });
 
         if (hlsObject.map) {
             hlsObject.map = transformObject(streamInfo, hlsObject.map);

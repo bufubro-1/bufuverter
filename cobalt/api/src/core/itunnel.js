@@ -30,12 +30,15 @@ const streamTunnel = (req, res) => {
         return;
     }
 
-    streamInfo.headers = new Map([
+    const headers = new Map([
         ...(streamInfo.headers || []),
         ...Object.entries(req.headers)
     ]);
 
-    return stream(res, { type: 'internal', data: streamInfo });
+    return stream(res, {
+        type: 'internal',
+        data: { ...streamInfo, headers, baseHeaders: streamInfo.headers }
+    });
 }
 
 export const setupTunnelHandler = () => {

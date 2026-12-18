@@ -154,7 +154,9 @@ export function createInternalStream(url, obj = {}, isSubtitles) {
 
     let headers;
     if (obj.headers) {
-        headers = new Map(Object.entries(obj.headers));
+        headers = obj.headers instanceof Map
+            ? new Map(obj.headers)
+            : new Map(Object.entries(obj.headers));
     }
 
     // subtitles don't need special treatment unlike big media files

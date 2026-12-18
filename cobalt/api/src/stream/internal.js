@@ -6,7 +6,7 @@ import { handleHlsPlaylist, isHlsResponse, probeInternalHLSTunnel } from "./inte
 const CHUNK_SIZE = BigInt(8e6); // 8 MB
 const min = (a, b) => a < b ? a : b;
 
-const serviceNeedsChunks = new Set(["youtube", "vk"]);
+const serviceNeedsChunks = new Set(["youtube", "vk", "bilibili"]);
 
 async function* readChunks(streamInfo, size) {
     let read = 0n, chunksSinceTransplant = 0;
@@ -15,10 +15,11 @@ async function* readChunks(streamInfo, size) {
             throw new Error("controller aborted");
         }
 
+        const end = min(read + CHUNK_SIZE - 1n, size - 1n);
         const chunk = await request(streamInfo.url, {
             headers: {
                 ...getHeaders(streamInfo.service),
-                Range: `bytes=${read}-${read + CHUNK_SIZE}`
+                Range: `bytes=${read}-${end}`
             },
             dispatcher: streamInfo.dispatcher,
             signal: streamInfo.controller.signal,
@@ -74,9 +75,24 @@ async function handleChunkedStream(streamInfo, res) {
             } else break;
         }
 
-        const size = BigInt(req.headers.get('content-length'));
+        if (req.status !== 200) {
+            // Some CDNs (e.g. Bilibili Akamai) reject HEAD and open-ended ranges; probe total size with 1-byte range
+            req = await fetch(streamInfo.url, {
+                headers: {
+                    ...getHeaders(streamInfo.service),
+                    Range: 'bytes=0-0'
+                },
+                dispatcher: streamInfo.dispatcher,
+                signal
+            });
+            await req.body?.cancel().catch(() => {});
+        }
 
-        if (req.status !== 200 || !size) {
+        const size = req.status === 200
+            ? BigInt(req.headers.get('content-length') || 0)
+            : BigInt(req.headers.get('content-range')?.split('/')[1] || 0);
+
+        if ((req.status !== 200 && req.status !== 206) || !size) {
             return cleanup();
         }
 
@@ -91,10 +107,9 @@ async function handleChunkedStream(streamInfo, res) {
 
         const stream = Readable.from(generator);
 
-        for (const headerName of ['content-type', 'content-length']) {
-            const headerValue = req.headers.get(headerName);
-            if (headerValue) res.setHeader(headerName, headerValue);
-        }
+        const contentType = req.headers.get('content-type');
+        if (contentType) res.setHeader('content-type', contentType);
+        res.setHeader('content-length', size.toString());
 
         pipe(stream, res, cleanup);
     } catch {
@@ -119,15 +134,21 @@ async function handleGenericStream(streamInfo, res) {
             maxRedirections: 16
         });
 
-        res.status(fileResponse.statusCode);
-        fileResponse.body.on('error', () => {});
-
         const isHls = isHlsResponse(fileResponse, streamInfo);
 
+        res.status(isHls && fileResponse.statusCode === 206 ? 200 : fileResponse.statusCode);
+        fileResponse.body.on('error', () => {});
+
         for (const [ name, value ] of Object.entries(fileResponse.headers)) {
-            if (!isHls || name.toLowerCase() !== 'content-length') {
-                res.setHeader(name, value);
+            const lower = name.toLowerCase();
+            if (isHls && (lower === 'content-length' || lower === 'content-range' || lower === 'content-type')) {
+                continue;
             }
+            res.setHeader(name, value);
+        }
+
+        if (isHls) {
+            res.setHeader('content-type', 'application/vnd.apple.mpegurl');
         }
 
         if (fileResponse.statusCode < 200 || fileResponse.statusCode > 299) {
